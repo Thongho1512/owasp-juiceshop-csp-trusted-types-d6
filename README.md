@@ -110,7 +110,12 @@ python scripts/generate_30slides_presentation.py
 
 ## 4. Kiểm thử Tự động (Verification)
 
-Chạy toàn bộ kiểm thử của lab, biểu đồ, báo cáo Word, slide thuyết trình và sổ trích dẫn:
+Chạy toàn bộ kiểm thử của lab, biểu đồ, báo cáo Word, slide thuyết trình và sổ trích dẫn (khi cài đủ `requirements.txt` ở root vào `.venv` chung hoặc chạy từng môi trường):
 ```bash
+# Nếu dùng 1 môi trường ảo đã cài đầy đủ root requirements.txt:
 pytest owasp_juiceshop_csp_lab/tests tests/ -q
+
+# Hoặc tách riêng môi trường lab (.venv) và môi trường báo cáo/slide:
+owasp_juiceshop_csp_lab\.venv\Scripts\python.exe -m pytest owasp_juiceshop_csp_lab/tests tests/test_python_charts.py tests/test_30slides_charts.py -q
+python -m pytest tests/test_30slides_presentation.py tests/test_core_papers_ledger.py tests/test_humanize_report.py tests/test_ppt_visual_assets.py tests/test_scrapling_lit_search.py tests/test_sync_report_validation_and_refs.py -q
 ```

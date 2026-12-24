@@ -1,7 +1,7 @@
 {
   "datasets": {
     "dataset_a_juiceshop": {
-      "csv_path": "D:\\AT&HTTT\\giua ki\\owasp_juiceshop_csp_lab_ban_chay_nhanh\\owasp_juiceshop_csp_lab\\juiceshop_csp_experimental_results.csv",
+      "csv_path": "owasp_juiceshop_csp_lab/juiceshop_csp_experimental_results.csv",
       "seeds": [
         42,
         100,
@@ -247,7 +247,7 @@
       ]
     },
     "dataset_b_owasp_evasion": {
-      "csv_path": "D:\\AT&HTTT\\giua ki\\owasp_juiceshop_csp_lab_ban_chay_nhanh\\owasp_juiceshop_csp_lab\\dataset_b_experimental_results.csv",
+      "csv_path": "owasp_juiceshop_csp_lab/dataset_b_experimental_results.csv",
       "seeds": [
         42,
         100,
@@ -493,7 +493,7 @@
       ]
     },
     "dataset_c_portswigger_csp": {
-      "csv_path": "D:\\AT&HTTT\\giua ki\\owasp_juiceshop_csp_lab_ban_chay_nhanh\\owasp_juiceshop_csp_lab\\dataset_c_experimental_results.csv",
+      "csv_path": "owasp_juiceshop_csp_lab/dataset_c_experimental_results.csv",
       "seeds": [
         42,
         100,

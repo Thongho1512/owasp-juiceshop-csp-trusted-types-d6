@@ -5,7 +5,7 @@ MÔ HÌNH HÓA DỮ LIỆU & TRỰC QUAN HÓA BIỂU ĐỒ BẰNG PYTHON
 Đề tài: Đánh giá CSP Variants (L1, L2, L3), Context-Aware Output Encoding
         và W3C Trusted Types trong OWASP Juice Shop App Lab (v20.2.0 Architecture)
 Tác giả: Hồ Ngọc Thái Thông (MSSV: 1150080077) - Lớp: 11CNPM1
-Tài liệu nguồn: slide_bao_cao_giua_ki_ho_ngoc_thai_thong.pptx (3 mô hình thực nghiệm)
+Tài liệu nguồn: ../report/1150080077_HoNgocThaiThong.pptx (Slide báo cáo cuối kỳ)
 ================================================================================
 
 Chức năng:

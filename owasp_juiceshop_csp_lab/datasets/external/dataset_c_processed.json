@@ -578,7 +578,7 @@
     "cross_overlap_removed": 0,
     "clean_attack_count": 42,
     "clean_regression_count": 12,
-    "reference_bench_path": "D:\\AT&HTTT\\giua ki\\owasp_juiceshop_csp_lab_ban_chay_nhanh\\owasp_juiceshop_csp_lab\\juiceshop_benchmark_dataset.json",
+    "reference_bench_path": "owasp_juiceshop_csp_lab/juiceshop_benchmark_dataset.json",
     "removed_internal_duplicates": [],
     "removed_cross_overlaps": [],
     "zero_train_test_leakage_verified": true

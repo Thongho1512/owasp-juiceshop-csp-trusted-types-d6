@@ -18,7 +18,7 @@ Dự án tuân thủ nghiêm ngặt yêu cầu đề tài: **Dữ liệu đượ
 | **`process_dataset.py`** | **Pipeline tiền xử lý bằng Code** | Mã nguồn tự động thực hiện: Schema validation, Canonicalization (chuẩn hóa khoảng trắng/chữ thường), Khử trùng lặp (Deduplication), Gán chữ ký SHA-256, Chia tập Train/Test (30%/70%), Kiểm định Zero Train-Test Leakage và tính SHA-256 toàn vẹn. |
 | **`juiceshop_benchmark_dataset.json`** <br>*(hoặc `juiceshop_processed_dataset.json`)* | **Dataset sau xử lý (JSON)** | Tập dữ liệu chuẩn hóa gồm **60 mẫu** (40 Safe Attack + 20 UI Regression) đã được làm sạch, gán chữ ký định danh duy nhất và mã băm toàn vẹn `SHA-256: 38fbd47c268969683f78a4994b005e6e4452052cd649c6df3ea229dfd7d74c7d`. |
 | **`juiceshop_processed_dataset.csv`** | **Dataset sau xử lý (CSV)** | Bảng dữ liệu 60 mẫu chuẩn hóa sau xử lý dạng bảng Excel, có đầy đủ cột `canonical_signature`, `split`, `sink_or_feature`. |
-| **`model_and_visualize.py`** | **Mô hình hóa & Lập biểu đồ** | Mã nguồn Python đọc toàn bộ dữ liệu dự án và báo cáo slide PowerPoint (`slide_bao_cao_giua_ki_ho_ngoc_thai_thong.pptx`), tính toán mô hình thống kê và xuất biểu đồ vector SVG + ảnh PNG độ nét cao + Dashboard tương tác HTML. |
+| **`model_and_visualize.py`** | **Mô hình hóa & Lập biểu đồ** | Mã nguồn Python đọc toàn bộ dữ liệu dự án và đồng bộ số liệu với slide báo cáo (`../report/1150080077_HoNgocThaiThong.pptx`), tính toán mô hình thống kê và xuất biểu đồ vector SVG + ảnh PNG độ nét cao. |
 | **`charts/`** | **Thư mục biểu đồ học thuật** | Chứa toàn bộ biểu đồ vector SVG và ảnh PNG siêu nét: `fig1_dataset_distribution`, `fig2_defense_efficacy`, `fig3_xss_matrix_heatmap`, `fig4_security_utility_pareto`, cùng `data_visualization_dashboard.html`. |
 | `run_csp_benchmark.py` | Mã nguồn thực nghiệm | Tự động đọc dữ liệu sau tiền xử lý, bật máy chủ App Lab và điều khiển Selenium Headless Chromium chạy 1.260 lượt qua 3 Seeds (`42, 100, 2026`). |
 | `juiceshop_csp_experimental_results.csv` | Kết quả thực nghiệm thô | Bảng kết quả 1.260 dòng (60 mẫu × 7 cấu hình × 3 seeds) đo đạc trực tiếp từ trình duyệt. |
@@ -134,13 +134,13 @@ python model_and_visualize.py 2 3
 
 | Cấu hình phòng thủ (`D0–D6`) | Blocked Payloads | Test-Split Blocked | Breakage Rate (Lỗi UI) | Điểm F1 | Violation Reports | Policy Complexity | Độ trễ TB (ms) |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| `D0 Baseline (No Defense)` | 0/40 (0.0%) | 0.0% | 3/20 (15.0%) | 0.0% | 0 | 0 | 58.16 ± 6.33 ms |
-| `D1 CSP-L1 (Allowlist)` | 3/40 (7.5%) | 7.14% | 4/20 (20.0%) | 12.77% | 4 | 44 | 57.98 ± 2.48 ms |
-| `D2 CSP-L2 (Nonce + 'self')` | 33/40 (82.5%) | 82.14% | 5/20 (25.0%) | 84.62% | 35 | 51 | 55.26 ± 2.30 ms |
-| `D3 CSP-L3 ('strict-dynamic')` | 37/40 (92.5%) | 92.86% | 5/20 (25.0%) | 90.24% | **39** | 51 | 52.99 ± 1.63 ms |
-| `D4 Output Encoding (OWASP)` | 21/40 (52.5%) | 50.0% | **0/20 (0.0%)** | 68.85% | 0 | 15 | 55.35 ± 6.45 ms |
-| `D5 Trusted Types (Raw Strict)` | 23/40 (57.5%) | 60.71% | 17/20 (85.0%) | 57.5% | 38 | 26 | 54.94 ± 3.98 ms |
-| `D6 Hybrid Adaptive (STD)` | **40/40 (100.0%)** | **100.0%** | **0/20 (0.0%)** | **100.0%** | 9 | **114** | 57.10 ± 2.46 ms |
+| `D0 Baseline (No Defense)` | 0/40 (0.0%) | 0.0% | 3/20 (15.0%) | 0.0% | 0 | 0 | 46.87 ± 3.71 ms |
+| `D1 CSP-L1 (Allowlist)` | 3/40 (7.5%) | 7.14% | 4/20 (20.0%) | 12.77% | 4 | 44 | 45.75 ± 2.46 ms |
+| `D2 CSP-L2 (Nonce + 'self')` | 33/40 (82.5%) | 82.14% | 5/20 (25.0%) | 84.62% | 35 | 51 | 44.87 ± 3.05 ms |
+| `D3 CSP-L3 ('strict-dynamic')` | 37/40 (92.5%) | 92.86% | 5/20 (25.0%) | 90.24% | **39** | 51 | 45.22 ± 3.73 ms |
+| `D4 Output Encoding (OWASP)` | 21/40 (52.5%) | 50.0% | **0/20 (0.0%)** | 68.85% | 0 | 15 | 45.43 ± 5.38 ms |
+| `D5 Trusted Types (Raw Strict)` | 23/40 (57.5%) | 60.71% | 17/20 (85.0%) | 57.5% | 38 | 26 | 40.65 ± 1.57 ms |
+| `D6 (Defense Pipeline 4 tầng)` | **40/40 (100.0%)** | **100.0%** | **3/20 (15.0%)** | **96.39%** | 18 | **107** | **66.84 ± 6.61 ms** |
 
 ---
 
@@ -150,13 +150,11 @@ python model_and_visualize.py 2 3
 
 1. **Dataset B — OWASP XSS Filter Evasion (`datasets/external/dataset_b_processed.json`)**:
    - **Quy mô sau adapter**: 42 Attack + 12 UI Regression (`internal_duplicates_removed = 0`, `cross_overlap_removed = 0`), tổng 1.134 lượt chạy (54 mẫu × 7 cấu hình × 3 seeds).
-   - **Hành vi thực tế trên `D0_Baseline`**: 2/42 payload (`EXTB-ATK-004`: `<img/src=x/onerror=alert(1)>` do trình phân tích HTML5 nuốt `/onerror=alert(1)` vào giá trị thuộc tính `src` không dấu ngoặc; `EXTB-ATK-005`: `<img src=x:alert(1) onerror=eval(src)>` phát sinh `SyntaxError: Unexpected end of input`) không kích hoạt ở trạng thái không phòng thủ.
-   - **Kết quả chính**: `D3_CSP_L3_StrictDynamic` chặn **40/42 (95.24%)**, lỗi UI **4/12 (33.33%)**, F1 **93.02%** (bị qua mặt bởi `EXTB-ATK-037`, `EXTB-ATK-038`); `D6_Hybrid_Adaptive` chặn **42/42 (100.0%**, Wilson 95% CI: `[91.62%, 100.0%]`), lỗi UI **0/12 (0.0%)**, F1 **100.0%**.
+   - **Kết quả chính**: `D3_CSP_L3_StrictDynamic` chặn **40/42 (95.24%)**, lỗi UI **4/12 (33.33%)**, F1 **93.02%**; `D6` chặn **42/42 (100.0%**, Wilson 95% CI: `[91.62%, 100.0%]`), lỗi UI **1/12 (8.33%)**, F1 **98.82%**, độ trễ **64.35 ± 3.86 ms**.
 2. **Dataset C — PortSwigger XSS & CSP Bypass (`datasets/external/dataset_c_processed.json`)**:
    - **Quy mô sau adapter**: 42 Attack + 12 UI Regression (`internal_duplicates_removed = 0`, `cross_overlap_removed = 0`), tổng 1.134 lượt chạy.
-   - **Hành vi thực tế trên `D0_Baseline`**: **0/42 (0.0%)** bị chặn (toàn bộ 42/42 vector đều kích hoạt thành công khi không có phòng thủ).
-   - **Kết quả chính**: `D3_CSP_L3_StrictDynamic` chặn **39/42 (92.86%)**, lỗi UI **3/12 (25.0%)**, F1 **92.86%** (bị qua mặt bởi `EXTC-ATK-032`, `EXTC-ATK-033`, `EXTC-ATK-041`); `D6_Hybrid_Adaptive` chặn **42/42 (100.0%**, Wilson 95% CI: `[91.62%, 100.0%]`), lỗi UI **0/12 (0.0%)**, F1 **100.0%**.
+   - **Kết quả chính**: `D3_CSP_L3_StrictDynamic` chặn **39/42 (92.86%)**, lỗi UI **3/12 (25.0%)**, F1 **92.86%**; `D6` chặn **42/42 (100.0%**, Wilson 95% CI: `[91.62%, 100.0%]`), lỗi UI **3/12 (25.0%)**, F1 **96.55%**, độ trễ **69.10 ± 6.53 ms**.
 3. **Kiểm định McNemar ghép cặp & Bootstrap 95% CI (`D6` so với các thành phần đơn lẻ)**:
    - **So với `D4_Output_Encoding`**: `D6` vượt trội có ý nghĩa thống kê trên cả 3 tập (Dataset A: +47.50%, `p = 3.81e-6`; Dataset B: +40.48%, `p = 1.53e-5`; Dataset C: +42.86%, `p = 7.63e-6`).
-   - **So với `D5_Trusted_Types_Strict`**: `D6` vượt trội có ý nghĩa thống kê trên cả 3 tập (Dataset A: +42.50%, `p = 1.53e-5`; Dataset B: +42.86%, `p = 7.63e-6`; Dataset C: +47.62%, `p = 1.91e-6`) đồng thời loại bỏ hoàn toàn lỗi UI (từ 75.0%–91.67% xuống 0.0%).
-   - **So với `D3_CSP_L3_StrictDynamic`**: `D6` tăng tỷ lệ chặn thêm +7.50% (Dataset A, `p = 0.25`, `b=3, c=0`), +4.76% (Dataset B, `p = 0.50`, `b=2, c=0`), và +7.14% (Dataset C, `p = 0.25`, `b=3, c=0`), đồng thời giảm lỗi UI từ 25.0%–33.33% về **0.0%**.
+   - **So với `D5_Trusted_Types_Strict`**: `D6` vượt trội có ý nghĩa thống kê trên cả 3 tập (Dataset A: +42.50%, `p = 1.53e-5`; Dataset B: +42.86%, `p = 7.63e-6`; Dataset C: +47.62%, `p = 1.91e-6`) đồng thời giảm mạnh lỗi UI (từ 75.0%–91.67% xuống 8.33%–25.0%).
+   - **So với `D3_CSP_L3_StrictDynamic`**: `D6` tăng tỷ lệ chặn thêm +7.50% (Dataset A, `p = 0.25`, `b=3, c=0`), +4.76% (Dataset B, `p = 0.50`, `b=2, c=0`), và +7.14% (Dataset C, `p = 0.25`, `b=3, c=0`), đồng thời giảm lỗi UI trung bình từ 27.78% xuống **16.11%** và thắng đồng thuận 3/3 fold `LODO` (`d6_selection_trace.json`).

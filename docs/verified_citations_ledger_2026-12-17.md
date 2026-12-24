@@ -1,7 +1,7 @@
 # Bảng Chứng Cứ Trích Dẫn Đã Xác Minh (100% Verifiable Citation Ledger)
 
 **Ngày xác minh:** 2026-12-17  
-**Phương pháp xác minh:** Trích xuất nguyên văn từ tệp PDF gốc trong `bai_bao_tham_khao/` và mở trực tiếp từng URL chính thức qua `/browser` (Chrome DevTools). Tuyệt đối không sử dụng nguồn chưa kiểm chứng.
+**Phương pháp xác minh:** Trích xuất nguyên văn từ tệp PDF gốc trong `docs/references/` và mở trực tiếp từng URL chính thức qua `/browser` (Chrome DevTools). Tuyệt đối không sử dụng nguồn chưa kiểm chứng.
 
 ---
 
@@ -18,7 +18,7 @@
 
 ### `[2]` Roth et al. (NDSS 2020)
 - **Trích dẫn chuẩn:** S. Roth, T. Barron, S. Calzavara, N. Nikiforakis, and B. Stock, "Complex Security Policy? A Longitudinal Analysis of Deployed Content Security Policies," *Proceedings of the Network and Distributed System Security Symposium (NDSS 2020)*, Feb. 2020, doi: `10.14722/ndss.2020.23046`.
-- **Nguồn xác minh:** Local PDF `bai_bao_tham_khao/roth_ndss2020.pdf` (18 pages).
+- **Nguồn xác minh:** Local PDF `docs/references/roth_ndss2020.pdf` (18 pages).
 - **Sự kiện & số liệu đã xác minh nguyên văn:**
   - Phân tích theo chiều dọc (longitudinal) trên tập **10.000** domain xếp hạng cao qua Internet Archive (PDF p.1, p.3).
   - Trong **1.032** website áp dụng cưỡng chế CSP ở cuối giai đoạn phân tích, chỉ **421 (~41%)** đặt chính sách hạn chế nội dung script, và gần **90%** trong số đó vẫn chứa `'unsafe-inline'` không có nonce/hash (PDF p.5).
@@ -26,7 +26,7 @@
 
 ### `[3]` Roth et al. (USENIX Security 2024)
 - **Trích dẫn chuẩn:** S. Roth, L. Gröber, P. Baus, K. Krombholz, and B. Stock, "Trust Me If You Can – How Usable Is Trusted Types In Practice?," *Proceedings of the 33rd USENIX Security Symposium (USENIX Security '24)*, pp. 6003–6020, Aug. 2024, ISBN `978-1-939133-44-1`.
-- **Nguồn xác minh:** Local PDF `bai_bao_tham_khao/roth_usenix2024.pdf` (19 pages).
+- **Nguồn xác minh:** Local PDF `docs/references/roth_usenix2024.pdf` (19 pages).
 - **Sự kiện & số liệu đã xác minh nguyên văn:**
   - Nghiên cứu khả năng sử dụng với **N = 13** lập trình viên web; điểm System Usability Scale (SUS) trung bình đạt **58,75** (cao nhất 80, thấp nhất 32,5), chỉ ở mức chấp nhận cận biên (PDF p.12).
   - **7/13** lập trình viên sử dụng thư viện làm sạch bên thứ ba như **DOMPurify**; tuy nhiên **6** người trong số đó ban đầu dùng nhầm nó cho cả JS và URL trước khi phát hiện không hoạt động (PDF p.13, Sec. 5.2). Các bộ lọc `createHTML` tự viết không dùng DOMPurify thất bại, trong khi các thí sinh `P4, P7, P8, P11, P12` triển khai `createHTML` thành công nhờ DOMPurify (PDF p.10).
@@ -36,7 +36,7 @@
 
 ### `[4]` Kaleli et al. (SecureComm 2024 — EasyCSPeasy)
 - **Trích dẫn chuẩn:** B. Kaleli, M. Egele, and G. Stringhini, "EasyCSPeasy: A Server-Side and Language-Agnostic XSS Mitigation by Devising and Ensuring Compliance with CSP," *Security and Privacy in Communication Networks (SecureComm 2024)*, Springer LNICST, vol. 629, pp. 320–346, 2024, doi: `10.1007/978-3-031-94455-0_15`.
-- **Nguồn xác minh:** Local PDF `bai_bao_tham_khao/easycspeasy_securecomm2024.pdf` (27 pages).
+- **Nguồn xác minh:** Local PDF `docs/references/easycspeasy_securecomm2024.pdf` (27 pages).
 - **Sự kiện & số liệu đã xác minh nguyên văn:**
   - Kiến trúc phía máy chủ, độc lập ngôn ngữ, gồm hai pha (học cấu hình + viết lại nội dung HTML trong phản hồi HTTP) nhằm loại bỏ `'unsafe-inline'` (PDF p.1, p.15–16).
   - Tự động chuyển đổi các trình xử lý sự kiện nội tuyến (`inline event handlers`) sang hàm `addEventListener` gắn định danh phần tử (kèm script hợp lệ và Mutation Observer theo dõi DOM động) (PDF p.15).
@@ -55,7 +55,7 @@
 
 ### `[6]` Sabino et al. (NDSS 2026 — SWIPE)
 - **Trích dẫn chuẩn:** N. Sabino, D. Cassel, R. Abreu, P. Adão, L. Bauer, and L. Jia, "DOM-XSS Detection via Webpage Interaction Fuzzing and URL Component Synthesis," *Proceedings of the Network and Distributed System Security Symposium (NDSS 2026)*, Feb. 2026, doi: `10.14722/ndss.2026.231467`.
-- **Nguồn xác minh:** Local PDF `bai_bao_tham_khao/sabino_ndss2026.pdf` (20 pages).
+- **Nguồn xác minh:** Local PDF `docs/references/sabino_ndss2026.pdf` (20 pages).
 - **Sự kiện & số liệu đã xác minh nguyên văn:**
   - Dẫn thống kê NVD cho biết **12,25%** tổng số lỗ hổng được báo cáo là XSS (PDF p.1, Sec. I).
   - Đánh giá công cụ **SWIPE** (kết hợp fuzzing tương tác giao diện và thực thi tượng trưng động DSE tổng hợp tham số GET/fragment) trên **44.480 URL** từ Tranco top 30.000 domain (PDF p.1, p.7).
