@@ -42,6 +42,7 @@ def _assert_imrad_paper_facts(text: str) -> None:
         "TrustyMon",
         "Dataset B",
         "Dataset C",
+        "https://github.com/Thongho1512/owasp-juiceshop-csp-trusted-types-d6",
     ):
         assert required in text, f"Missing required fact: {required}"
     for doi in CORE_DOIS:

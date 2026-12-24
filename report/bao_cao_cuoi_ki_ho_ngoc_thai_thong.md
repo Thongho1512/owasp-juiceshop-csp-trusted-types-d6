@@ -14,6 +14,7 @@
 **Mã số sinh viên:** 1150080077  
 **Lớp sinh hoạt:** 11CNPM1  
 **Thời gian thực hiện:** Học kỳ I – Năm học 2025–2026  
+**Mã nguồn GitHub:** https://github.com/Thongho1512/owasp-juiceshop-csp-trusted-types-d6  
 
 ***
 
