@@ -43,3 +43,15 @@ def test_python_charts_uses_pure_python_and_generates_only_essential_charts(tmp_
     assert "dashboard_overview.png" not in report_src
     assert "mo_hinh_5_latency_rail.png" in report_src
     assert "mo_hinh_6_da_tap_du_lieu.png" in report_src
+
+
+def test_generate_ppt_pipeline_assets_default_dir_targets_repo_docs():
+    sys.path.insert(0, str(LAB_DIR))
+    import python_charts as pc
+
+    outputs = pc.generate_ppt_pipeline_assets()
+    expected_dir = ROOT / "docs" / "ppt_assets"
+    for fname, out_path in outputs.items():
+        p = Path(out_path).resolve()
+        assert p.parent == expected_dir, f"{fname} wrote outside repo docs/ppt_assets: {p}"
+        assert p.is_file()

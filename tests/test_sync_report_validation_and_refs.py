@@ -95,3 +95,33 @@ def test_docx_report_has_verified_dois_imrad_tables_and_tnr_styles():
         for r in p.runs:
             if r.text.strip():
                 assert r.font.name in (None, "Times New Roman"), f"Non-TNR font {r.font.name} in {p.text}"
+
+
+def test_docx_xml_enforces_times_new_roman_in_theme_styles_and_toc():
+    import xml.etree.ElementTree as ET
+    import zipfile
+
+    W_NS = "http://schemas.openxmlformats.org/wordprocessingml/2006/main"
+    A_NS = "http://schemas.openxmlformats.org/drawingml/2006/main"
+
+    with zipfile.ZipFile(DOCX_PATH) as z:
+        t_root = ET.fromstring(z.read("word/theme/theme1.xml"))
+        for tag in ("majorFont", "minorFont"):
+            for el in t_root.iter(f"{{{A_NS}}}{tag}"):
+                latin = el.find(f"{{{A_NS}}}latin")
+                assert latin is not None and latin.get("typeface") == "Times New Roman"
+
+        s_root = ET.fromstring(z.read("word/styles.xml"))
+        dd = s_root.find(f"{{{W_NS}}}docDefaults")
+        assert dd is not None
+        for rf in dd.iter(f"{{{W_NS}}}rFonts"):
+            assert not any(k.endswith("Theme") or k.endswith("theme") for k in rf.attrib)
+            assert rf.get(f"{{{W_NS}}}ascii") == "Times New Roman"
+
+        d_root = ET.fromstring(z.read("word/document.xml"))
+        for rf in d_root.iter(f"{{{W_NS}}}rFonts"):
+            assert not any(k.endswith("Theme") or k.endswith("theme") for k in rf.attrib), f"Theme font override left in document.xml: {rf.attrib}"
+            for attr in ("ascii", "hAnsi", "cs", "eastAsia"):
+                val = rf.get(f"{{{W_NS}}}{attr}")
+                if val:
+                    assert val == "Times New Roman", f"Non-TNR font in document.xml: {attr}={val}"

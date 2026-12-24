@@ -219,14 +219,14 @@ def generate_all_charts(out_dir: str | None = None, lab_dir: str = LAB_DIR) -> D
 
 def generate_ppt_pipeline_assets(assets_dir: str | None = None) -> Dict[str, str]:
     """Sinh so do Defense Pipeline D6 (4 tang) + Chon loc Da tap A/B/C (LODO) va cong thuc McNemar."""
-    target = Path(assets_dir) if assets_dir else (Path(LAB_DIR).resolve().parents[1] / "docs" / "ppt_assets")
+    target = Path(assets_dir) if assets_dir else (Path(LAB_DIR).resolve().parent / "docs" / "ppt_assets")
     target.mkdir(parents=True, exist_ok=True)
     pipeline_png = str(target / "pipeline_5_stages.png")
     mcnemar_png = str(target / "pipeline_mcnemar_exact.png")
 
     # Read live LODO & multi-dataset metrics from d6_selection_trace.json when available
     trace_path = Path(LAB_DIR) / "d6_selection_trace.json"
-    mean_brk, mean_f1, mean_lat = 16.11, 97.25, 62.69
+    mean_brk, mean_f1, mean_lat = 16.11, 97.25, 66.76
     strict_f1 = 95.74
     compat_min_blk, compat_mean_brk = 97.5, 15.56
     if trace_path.exists():
