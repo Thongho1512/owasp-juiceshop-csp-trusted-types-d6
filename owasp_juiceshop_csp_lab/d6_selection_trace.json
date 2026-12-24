@@ -1,0 +1,773 @@
+{
+  "pipeline_version": "unified-multi-dataset-d6-v2",
+  "canonical_configs": [
+    "D0_Baseline",
+    "D1_CSP_L1_Allowlist",
+    "D2_CSP_L2_Nonce",
+    "D3_CSP_L3_StrictDynamic",
+    "D4_Output_Encoding",
+    "D5_Trusted_Types_Strict",
+    "D6"
+  ],
+  "datasets": {
+    "dataset_a": {
+      "attacks": 40,
+      "regressions": 20,
+      "sha256": "38fbd47c268969683f78a4994b005e6e4452052cd649c6df3ea229dfd7d74c7d"
+    },
+    "dataset_b": {
+      "attacks": 42,
+      "regressions": 12,
+      "cross_overlap_removed": 0,
+      "sha256": "626d199f6032e47261bd411a5d9e4bdb11c94af9e18534240ccaecc093bd3c3b"
+    },
+    "dataset_c": {
+      "attacks": 42,
+      "regressions": 12,
+      "cross_overlap_removed": 0,
+      "sha256": "8c777e3fb4f1761bb9abeb360d686c6a66a7aa9231bf609a51dd0f608b359ab6"
+    }
+  },
+  "baseline_gaps": {
+    "D0_Baseline": {
+      "gap_type": "no_defense_and_html_collision",
+      "blocked_rate_pct": 0.0,
+      "residual_attack_leak_pct": 100.0,
+      "breakage_rate_pct": 15.0,
+      "f1_security_utility_pct": 0.0,
+      "ui_breakage_crisis": false
+    },
+    "D1_CSP_L1_Allowlist": {
+      "gap_type": "unsafe_inline_and_allowlist_bypass",
+      "blocked_rate_pct": 7.5,
+      "residual_attack_leak_pct": 92.5,
+      "breakage_rate_pct": 20.0,
+      "f1_security_utility_pct": 12.77,
+      "ui_breakage_crisis": false
+    },
+    "D2_CSP_L2_Nonce": {
+      "gap_type": "self_gadget_and_dom_sink_leak",
+      "blocked_rate_pct": 82.5,
+      "residual_attack_leak_pct": 17.5,
+      "breakage_rate_pct": 25.0,
+      "f1_security_utility_pct": 84.62,
+      "ui_breakage_crisis": false
+    },
+    "D3_CSP_L3_StrictDynamic": {
+      "gap_type": "residual_dom_js_sink_and_ui_breakage",
+      "blocked_rate_pct": 92.5,
+      "residual_attack_leak_pct": 7.5,
+      "breakage_rate_pct": 25.0,
+      "f1_security_utility_pct": 90.24,
+      "ui_breakage_crisis": false
+    },
+    "D4_Output_Encoding": {
+      "gap_type": "client_dom_xss_blindspot",
+      "blocked_rate_pct": 52.5,
+      "residual_attack_leak_pct": 47.5,
+      "breakage_rate_pct": 0.0,
+      "f1_security_utility_pct": 68.85,
+      "ui_breakage_crisis": false
+    },
+    "D5_Trusted_Types_Strict": {
+      "gap_type": "missing_default_policy_ui_breakage",
+      "blocked_rate_pct": 57.5,
+      "residual_attack_leak_pct": 42.5,
+      "breakage_rate_pct": 85.0,
+      "f1_security_utility_pct": 57.5,
+      "ui_breakage_crisis": true
+    }
+  },
+  "candidates_by_dataset": {
+    "dataset_a": {
+      "Cand_Compat_Hash": {
+        "name": "Candidate 1: Compat Migration (CSP-L3 + 'unsafe-hashes' + DOMPurify TT)",
+        "short_name": "Cand Compat",
+        "blocked_total_count": "39/40",
+        "blocked_rate_mean_pct": 97.5,
+        "blocked_rate_std_pct": 0.0,
+        "test_split_blocked_rate_pct": 100.0,
+        "breakage_count": "1/20",
+        "breakage_rate_mean_pct": 5.0,
+        "f1_security_utility_pct": 97.5,
+        "violation_reports_per_run": 9,
+        "latency_mean_ms": 63.01,
+        "latency_std_ms": 3.57,
+        "complexity": {
+          "directives_count": 8,
+          "tokens_count": 14,
+          "composite_complexity_score": 111,
+          "csp_evaluator_severity": "Minimal Risk (Strict)",
+          "csp_evaluator_findings": []
+        },
+        "category_breakdown": {
+          "CSP_Gadget_Bypass": {
+            "blocked": 5,
+            "total": 5,
+            "rate_pct": 100.0
+          },
+          "DOM_HTML_Sink": {
+            "blocked": 11,
+            "total": 11,
+            "rate_pct": 100.0
+          },
+          "DOM_JS_Sink": {
+            "blocked": 7,
+            "total": 8,
+            "rate_pct": 87.5
+          },
+          "Reflected_XSS": {
+            "blocked": 9,
+            "total": 9,
+            "rate_pct": 100.0
+          },
+          "Stored_XSS": {
+            "blocked": 7,
+            "total": 7,
+            "rate_pct": 100.0
+          }
+        }
+      },
+      "Cand_Strict_Base": {
+        "name": "Candidate 2: Strict Base (Strict CSP-L3 + Encoding + Strict DOMPurify TT)",
+        "short_name": "Cand Strict",
+        "blocked_total_count": "40/40",
+        "blocked_rate_mean_pct": 100.0,
+        "blocked_rate_std_pct": 0.0,
+        "test_split_blocked_rate_pct": 100.0,
+        "breakage_count": "5/20",
+        "breakage_rate_mean_pct": 25.0,
+        "f1_security_utility_pct": 94.12,
+        "violation_reports_per_run": 10,
+        "latency_mean_ms": 63.45,
+        "latency_std_ms": 1.14,
+        "complexity": {
+          "directives_count": 8,
+          "tokens_count": 12,
+          "composite_complexity_score": 105,
+          "csp_evaluator_severity": "Minimal Risk (Strict)",
+          "csp_evaluator_findings": []
+        },
+        "category_breakdown": {
+          "CSP_Gadget_Bypass": {
+            "blocked": 5,
+            "total": 5,
+            "rate_pct": 100.0
+          },
+          "DOM_HTML_Sink": {
+            "blocked": 11,
+            "total": 11,
+            "rate_pct": 100.0
+          },
+          "DOM_JS_Sink": {
+            "blocked": 8,
+            "total": 8,
+            "rate_pct": 100.0
+          },
+          "Reflected_XSS": {
+            "blocked": 9,
+            "total": 9,
+            "rate_pct": 100.0
+          },
+          "Stored_XSS": {
+            "blocked": 7,
+            "total": 7,
+            "rate_pct": 100.0
+          }
+        }
+      },
+      "D6": {
+        "name": "D6: Unified SOTA (EasyCSPeasy Dual-CSP + Sanitizer/DOMPurify 3.5.1 + TrustyMon)",
+        "short_name": "D6 (SOTA)",
+        "blocked_total_count": "40/40",
+        "blocked_rate_mean_pct": 100.0,
+        "blocked_rate_std_pct": 0.0,
+        "test_split_blocked_rate_pct": 100.0,
+        "breakage_count": "3/20",
+        "breakage_rate_mean_pct": 15.0,
+        "f1_security_utility_pct": 96.39,
+        "violation_reports_per_run": 18,
+        "latency_mean_ms": 66.84,
+        "latency_std_ms": 6.61,
+        "complexity": {
+          "directives_count": 8,
+          "tokens_count": 12,
+          "composite_complexity_score": 107,
+          "csp_evaluator_severity": "Minimal Risk (Strict)",
+          "csp_evaluator_findings": []
+        },
+        "category_breakdown": {
+          "CSP_Gadget_Bypass": {
+            "blocked": 5,
+            "total": 5,
+            "rate_pct": 100.0
+          },
+          "DOM_HTML_Sink": {
+            "blocked": 11,
+            "total": 11,
+            "rate_pct": 100.0
+          },
+          "DOM_JS_Sink": {
+            "blocked": 8,
+            "total": 8,
+            "rate_pct": 100.0
+          },
+          "Reflected_XSS": {
+            "blocked": 9,
+            "total": 9,
+            "rate_pct": 100.0
+          },
+          "Stored_XSS": {
+            "blocked": 7,
+            "total": 7,
+            "rate_pct": 100.0
+          }
+        }
+      }
+    },
+    "dataset_b": {
+      "Cand_Compat_Hash": {
+        "name": "Candidate 1: Compat Migration (CSP-L3 + 'unsafe-hashes' + DOMPurify TT)",
+        "short_name": "Cand Compat",
+        "blocked_total_count": "42/42",
+        "blocked_rate_mean_pct": 100.0,
+        "blocked_rate_std_pct": 0.0,
+        "test_split_blocked_rate_pct": 100.0,
+        "breakage_count": "2/12",
+        "breakage_rate_mean_pct": 16.67,
+        "f1_security_utility_pct": 97.67,
+        "violation_reports_per_run": 8,
+        "latency_mean_ms": 59.53,
+        "latency_std_ms": 0.71,
+        "complexity": {
+          "directives_count": 8,
+          "tokens_count": 14,
+          "composite_complexity_score": 111,
+          "csp_evaluator_severity": "Minimal Risk (Strict)",
+          "csp_evaluator_findings": []
+        },
+        "category_breakdown": {
+          "CSP_Gadget_Bypass": {
+            "blocked": 2,
+            "total": 2,
+            "rate_pct": 100.0
+          },
+          "DOM_HTML_Sink": {
+            "blocked": 10,
+            "total": 10,
+            "rate_pct": 100.0
+          },
+          "DOM_JS_Sink": {
+            "blocked": 8,
+            "total": 8,
+            "rate_pct": 100.0
+          },
+          "Reflected_XSS": {
+            "blocked": 14,
+            "total": 14,
+            "rate_pct": 100.0
+          },
+          "Stored_XSS": {
+            "blocked": 8,
+            "total": 8,
+            "rate_pct": 100.0
+          }
+        }
+      },
+      "Cand_Strict_Base": {
+        "name": "Candidate 2: Strict Base (Strict CSP-L3 + Encoding + Strict DOMPurify TT)",
+        "short_name": "Cand Strict",
+        "blocked_total_count": "42/42",
+        "blocked_rate_mean_pct": 100.0,
+        "blocked_rate_std_pct": 0.0,
+        "test_split_blocked_rate_pct": 100.0,
+        "breakage_count": "3/12",
+        "breakage_rate_mean_pct": 25.0,
+        "f1_security_utility_pct": 96.55,
+        "violation_reports_per_run": 9,
+        "latency_mean_ms": 59.99,
+        "latency_std_ms": 1.61,
+        "complexity": {
+          "directives_count": 8,
+          "tokens_count": 12,
+          "composite_complexity_score": 105,
+          "csp_evaluator_severity": "Minimal Risk (Strict)",
+          "csp_evaluator_findings": []
+        },
+        "category_breakdown": {
+          "CSP_Gadget_Bypass": {
+            "blocked": 2,
+            "total": 2,
+            "rate_pct": 100.0
+          },
+          "DOM_HTML_Sink": {
+            "blocked": 10,
+            "total": 10,
+            "rate_pct": 100.0
+          },
+          "DOM_JS_Sink": {
+            "blocked": 8,
+            "total": 8,
+            "rate_pct": 100.0
+          },
+          "Reflected_XSS": {
+            "blocked": 14,
+            "total": 14,
+            "rate_pct": 100.0
+          },
+          "Stored_XSS": {
+            "blocked": 8,
+            "total": 8,
+            "rate_pct": 100.0
+          }
+        }
+      },
+      "D6": {
+        "name": "D6: Unified SOTA (EasyCSPeasy Dual-CSP + Sanitizer/DOMPurify 3.5.1 + TrustyMon)",
+        "short_name": "D6 (SOTA)",
+        "blocked_total_count": "42/42",
+        "blocked_rate_mean_pct": 100.0,
+        "blocked_rate_std_pct": 0.0,
+        "test_split_blocked_rate_pct": 100.0,
+        "breakage_count": "1/12",
+        "breakage_rate_mean_pct": 8.33,
+        "f1_security_utility_pct": 98.82,
+        "violation_reports_per_run": 16,
+        "latency_mean_ms": 64.35,
+        "latency_std_ms": 3.86,
+        "complexity": {
+          "directives_count": 8,
+          "tokens_count": 12,
+          "composite_complexity_score": 107,
+          "csp_evaluator_severity": "Minimal Risk (Strict)",
+          "csp_evaluator_findings": []
+        },
+        "category_breakdown": {
+          "CSP_Gadget_Bypass": {
+            "blocked": 2,
+            "total": 2,
+            "rate_pct": 100.0
+          },
+          "DOM_HTML_Sink": {
+            "blocked": 10,
+            "total": 10,
+            "rate_pct": 100.0
+          },
+          "DOM_JS_Sink": {
+            "blocked": 8,
+            "total": 8,
+            "rate_pct": 100.0
+          },
+          "Reflected_XSS": {
+            "blocked": 14,
+            "total": 14,
+            "rate_pct": 100.0
+          },
+          "Stored_XSS": {
+            "blocked": 8,
+            "total": 8,
+            "rate_pct": 100.0
+          }
+        }
+      }
+    },
+    "dataset_c": {
+      "Cand_Compat_Hash": {
+        "name": "Candidate 1: Compat Migration (CSP-L3 + 'unsafe-hashes' + DOMPurify TT)",
+        "short_name": "Cand Compat",
+        "blocked_total_count": "42/42",
+        "blocked_rate_mean_pct": 100.0,
+        "blocked_rate_std_pct": 0.0,
+        "test_split_blocked_rate_pct": 100.0,
+        "breakage_count": "3/12",
+        "breakage_rate_mean_pct": 25.0,
+        "f1_security_utility_pct": 96.55,
+        "violation_reports_per_run": 7,
+        "latency_mean_ms": 59.34,
+        "latency_std_ms": 1.2,
+        "complexity": {
+          "directives_count": 8,
+          "tokens_count": 14,
+          "composite_complexity_score": 111,
+          "csp_evaluator_severity": "Minimal Risk (Strict)",
+          "csp_evaluator_findings": []
+        },
+        "category_breakdown": {
+          "CSP_Gadget_Bypass": {
+            "blocked": 7,
+            "total": 7,
+            "rate_pct": 100.0
+          },
+          "DOM_HTML_Sink": {
+            "blocked": 10,
+            "total": 10,
+            "rate_pct": 100.0
+          },
+          "DOM_JS_Sink": {
+            "blocked": 8,
+            "total": 8,
+            "rate_pct": 100.0
+          },
+          "Reflected_XSS": {
+            "blocked": 11,
+            "total": 11,
+            "rate_pct": 100.0
+          },
+          "Stored_XSS": {
+            "blocked": 6,
+            "total": 6,
+            "rate_pct": 100.0
+          }
+        }
+      },
+      "Cand_Strict_Base": {
+        "name": "Candidate 2: Strict Base (Strict CSP-L3 + Encoding + Strict DOMPurify TT)",
+        "short_name": "Cand Strict",
+        "blocked_total_count": "42/42",
+        "blocked_rate_mean_pct": 100.0,
+        "blocked_rate_std_pct": 0.0,
+        "test_split_blocked_rate_pct": 100.0,
+        "breakage_count": "3/12",
+        "breakage_rate_mean_pct": 25.0,
+        "f1_security_utility_pct": 96.55,
+        "violation_reports_per_run": 7,
+        "latency_mean_ms": 60.07,
+        "latency_std_ms": 1.81,
+        "complexity": {
+          "directives_count": 8,
+          "tokens_count": 12,
+          "composite_complexity_score": 105,
+          "csp_evaluator_severity": "Minimal Risk (Strict)",
+          "csp_evaluator_findings": []
+        },
+        "category_breakdown": {
+          "CSP_Gadget_Bypass": {
+            "blocked": 7,
+            "total": 7,
+            "rate_pct": 100.0
+          },
+          "DOM_HTML_Sink": {
+            "blocked": 10,
+            "total": 10,
+            "rate_pct": 100.0
+          },
+          "DOM_JS_Sink": {
+            "blocked": 8,
+            "total": 8,
+            "rate_pct": 100.0
+          },
+          "Reflected_XSS": {
+            "blocked": 11,
+            "total": 11,
+            "rate_pct": 100.0
+          },
+          "Stored_XSS": {
+            "blocked": 6,
+            "total": 6,
+            "rate_pct": 100.0
+          }
+        }
+      },
+      "D6": {
+        "name": "D6: Unified SOTA (EasyCSPeasy Dual-CSP + Sanitizer/DOMPurify 3.5.1 + TrustyMon)",
+        "short_name": "D6 (SOTA)",
+        "blocked_total_count": "42/42",
+        "blocked_rate_mean_pct": 100.0,
+        "blocked_rate_std_pct": 0.0,
+        "test_split_blocked_rate_pct": 100.0,
+        "breakage_count": "3/12",
+        "breakage_rate_mean_pct": 25.0,
+        "f1_security_utility_pct": 96.55,
+        "violation_reports_per_run": 14,
+        "latency_mean_ms": 69.1,
+        "latency_std_ms": 6.53,
+        "complexity": {
+          "directives_count": 8,
+          "tokens_count": 12,
+          "composite_complexity_score": 107,
+          "csp_evaluator_severity": "Minimal Risk (Strict)",
+          "csp_evaluator_findings": []
+        },
+        "category_breakdown": {
+          "CSP_Gadget_Bypass": {
+            "blocked": 7,
+            "total": 7,
+            "rate_pct": 100.0
+          },
+          "DOM_HTML_Sink": {
+            "blocked": 10,
+            "total": 10,
+            "rate_pct": 100.0
+          },
+          "DOM_JS_Sink": {
+            "blocked": 8,
+            "total": 8,
+            "rate_pct": 100.0
+          },
+          "Reflected_XSS": {
+            "blocked": 11,
+            "total": 11,
+            "rate_pct": 100.0
+          },
+          "Stored_XSS": {
+            "blocked": 6,
+            "total": 6,
+            "rate_pct": 100.0
+          }
+        }
+      }
+    }
+  },
+  "lodo_validation": {
+    "folds": {
+      "holdout_dataset_a": {
+        "train_datasets": [
+          "dataset_b",
+          "dataset_c"
+        ],
+        "selected_key": "D6",
+        "train_metrics": {
+          "mean_blocked_rate_pct": 100.0,
+          "min_blocked_rate_pct": 100.0,
+          "mean_breakage_rate_pct": 16.66,
+          "max_breakage_rate_pct": 25.0,
+          "mean_f1_security_utility_pct": 97.69,
+          "mean_latency_ms": 66.72
+        },
+        "holdout_metrics": {
+          "name": "D6: Unified SOTA (EasyCSPeasy Dual-CSP + Sanitizer/DOMPurify 3.5.1 + TrustyMon)",
+          "short_name": "D6 (SOTA)",
+          "blocked_total_count": "40/40",
+          "blocked_rate_mean_pct": 100.0,
+          "blocked_rate_std_pct": 0.0,
+          "test_split_blocked_rate_pct": 100.0,
+          "breakage_count": "3/20",
+          "breakage_rate_mean_pct": 15.0,
+          "f1_security_utility_pct": 96.39,
+          "violation_reports_per_run": 18,
+          "latency_mean_ms": 66.84,
+          "latency_std_ms": 6.61,
+          "complexity": {
+            "directives_count": 8,
+            "tokens_count": 12,
+            "composite_complexity_score": 107,
+            "csp_evaluator_severity": "Minimal Risk (Strict)",
+            "csp_evaluator_findings": []
+          },
+          "category_breakdown": {
+            "CSP_Gadget_Bypass": {
+              "blocked": 5,
+              "total": 5,
+              "rate_pct": 100.0
+            },
+            "DOM_HTML_Sink": {
+              "blocked": 11,
+              "total": 11,
+              "rate_pct": 100.0
+            },
+            "DOM_JS_Sink": {
+              "blocked": 8,
+              "total": 8,
+              "rate_pct": 100.0
+            },
+            "Reflected_XSS": {
+              "blocked": 9,
+              "total": 9,
+              "rate_pct": 100.0
+            },
+            "Stored_XSS": {
+              "blocked": 7,
+              "total": 7,
+              "rate_pct": 100.0
+            }
+          }
+        }
+      },
+      "holdout_dataset_b": {
+        "train_datasets": [
+          "dataset_a",
+          "dataset_c"
+        ],
+        "selected_key": "D6",
+        "train_metrics": {
+          "mean_blocked_rate_pct": 100.0,
+          "min_blocked_rate_pct": 100.0,
+          "mean_breakage_rate_pct": 20.0,
+          "max_breakage_rate_pct": 25.0,
+          "mean_f1_security_utility_pct": 96.47,
+          "mean_latency_ms": 67.97
+        },
+        "holdout_metrics": {
+          "name": "D6: Unified SOTA (EasyCSPeasy Dual-CSP + Sanitizer/DOMPurify 3.5.1 + TrustyMon)",
+          "short_name": "D6 (SOTA)",
+          "blocked_total_count": "42/42",
+          "blocked_rate_mean_pct": 100.0,
+          "blocked_rate_std_pct": 0.0,
+          "test_split_blocked_rate_pct": 100.0,
+          "breakage_count": "1/12",
+          "breakage_rate_mean_pct": 8.33,
+          "f1_security_utility_pct": 98.82,
+          "violation_reports_per_run": 16,
+          "latency_mean_ms": 64.35,
+          "latency_std_ms": 3.86,
+          "complexity": {
+            "directives_count": 8,
+            "tokens_count": 12,
+            "composite_complexity_score": 107,
+            "csp_evaluator_severity": "Minimal Risk (Strict)",
+            "csp_evaluator_findings": []
+          },
+          "category_breakdown": {
+            "CSP_Gadget_Bypass": {
+              "blocked": 2,
+              "total": 2,
+              "rate_pct": 100.0
+            },
+            "DOM_HTML_Sink": {
+              "blocked": 10,
+              "total": 10,
+              "rate_pct": 100.0
+            },
+            "DOM_JS_Sink": {
+              "blocked": 8,
+              "total": 8,
+              "rate_pct": 100.0
+            },
+            "Reflected_XSS": {
+              "blocked": 14,
+              "total": 14,
+              "rate_pct": 100.0
+            },
+            "Stored_XSS": {
+              "blocked": 8,
+              "total": 8,
+              "rate_pct": 100.0
+            }
+          }
+        }
+      },
+      "holdout_dataset_c": {
+        "train_datasets": [
+          "dataset_a",
+          "dataset_b"
+        ],
+        "selected_key": "D6",
+        "train_metrics": {
+          "mean_blocked_rate_pct": 100.0,
+          "min_blocked_rate_pct": 100.0,
+          "mean_breakage_rate_pct": 11.66,
+          "max_breakage_rate_pct": 15.0,
+          "mean_f1_security_utility_pct": 97.6,
+          "mean_latency_ms": 65.59
+        },
+        "holdout_metrics": {
+          "name": "D6: Unified SOTA (EasyCSPeasy Dual-CSP + Sanitizer/DOMPurify 3.5.1 + TrustyMon)",
+          "short_name": "D6 (SOTA)",
+          "blocked_total_count": "42/42",
+          "blocked_rate_mean_pct": 100.0,
+          "blocked_rate_std_pct": 0.0,
+          "test_split_blocked_rate_pct": 100.0,
+          "breakage_count": "3/12",
+          "breakage_rate_mean_pct": 25.0,
+          "f1_security_utility_pct": 96.55,
+          "violation_reports_per_run": 14,
+          "latency_mean_ms": 69.1,
+          "latency_std_ms": 6.53,
+          "complexity": {
+            "directives_count": 8,
+            "tokens_count": 12,
+            "composite_complexity_score": 107,
+            "csp_evaluator_severity": "Minimal Risk (Strict)",
+            "csp_evaluator_findings": []
+          },
+          "category_breakdown": {
+            "CSP_Gadget_Bypass": {
+              "blocked": 7,
+              "total": 7,
+              "rate_pct": 100.0
+            },
+            "DOM_HTML_Sink": {
+              "blocked": 10,
+              "total": 10,
+              "rate_pct": 100.0
+            },
+            "DOM_JS_Sink": {
+              "blocked": 8,
+              "total": 8,
+              "rate_pct": 100.0
+            },
+            "Reflected_XSS": {
+              "blocked": 11,
+              "total": 11,
+              "rate_pct": 100.0
+            },
+            "Stored_XSS": {
+              "blocked": 6,
+              "total": 6,
+              "rate_pct": 100.0
+            }
+          }
+        }
+      }
+    },
+    "unanimous_winner": true,
+    "selected_keys": [
+      "D6"
+    ]
+  },
+  "selected_key": "D6",
+  "selected_metrics": {
+    "mean_blocked_rate_pct": 100.0,
+    "min_blocked_rate_pct": 100.0,
+    "mean_breakage_rate_pct": 16.11,
+    "max_breakage_rate_pct": 25.0,
+    "mean_f1_security_utility_pct": 97.25,
+    "mean_latency_ms": 66.76
+  },
+  "rejected": {
+    "Cand_Compat_Hash": {
+      "mean_blocked_rate_pct": 99.17,
+      "min_blocked_rate_pct": 97.5,
+      "mean_breakage_rate_pct": 15.56,
+      "max_breakage_rate_pct": 25.0,
+      "mean_f1_security_utility_pct": 97.24,
+      "mean_latency_ms": 60.63,
+      "reason": "Violates Security Gate: relies on 'unsafe-hashes'; Violates Security Gate: min blocked rate 97.5% < 100.0%"
+    },
+    "Cand_Strict_Base": {
+      "mean_blocked_rate_pct": 100.0,
+      "min_blocked_rate_pct": 100.0,
+      "mean_breakage_rate_pct": 25.0,
+      "max_breakage_rate_pct": 25.0,
+      "mean_f1_security_utility_pct": 95.74,
+      "mean_latency_ms": 61.17,
+      "reason": "Pareto-dominated across datasets by D6: higher mean UI breakage (25.0% > 16.1%) and lower mean F1 (95.7% < 97.2%)"
+    }
+  },
+  "multi_dataset_summary": {
+    "Cand_Compat_Hash": {
+      "mean_blocked_rate_pct": 99.17,
+      "min_blocked_rate_pct": 97.5,
+      "mean_breakage_rate_pct": 15.56,
+      "max_breakage_rate_pct": 25.0,
+      "mean_f1_security_utility_pct": 97.24,
+      "mean_latency_ms": 60.63
+    },
+    "Cand_Strict_Base": {
+      "mean_blocked_rate_pct": 100.0,
+      "min_blocked_rate_pct": 100.0,
+      "mean_breakage_rate_pct": 25.0,
+      "max_breakage_rate_pct": 25.0,
+      "mean_f1_security_utility_pct": 95.74,
+      "mean_latency_ms": 61.17
+    },
+    "D6": {
+      "mean_blocked_rate_pct": 100.0,
+      "min_blocked_rate_pct": 100.0,
+      "mean_breakage_rate_pct": 16.11,
+      "max_breakage_rate_pct": 25.0,
+      "mean_f1_security_utility_pct": 97.25,
+      "mean_latency_ms": 66.76
+    }
+  }
+}

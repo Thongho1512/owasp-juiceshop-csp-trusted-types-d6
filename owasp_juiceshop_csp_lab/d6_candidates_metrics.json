@@ -1,0 +1,440 @@
+{
+  "dataset_a": {
+    "Cand_Compat_Hash": {
+      "name": "Candidate 1: Compat Migration (CSP-L3 + 'unsafe-hashes' + DOMPurify TT)",
+      "short_name": "Cand Compat",
+      "blocked_total_count": "39/40",
+      "blocked_rate_mean_pct": 97.5,
+      "blocked_rate_std_pct": 0.0,
+      "test_split_blocked_rate_pct": 100.0,
+      "breakage_count": "1/20",
+      "breakage_rate_mean_pct": 5.0,
+      "f1_security_utility_pct": 97.5,
+      "violation_reports_per_run": 9,
+      "latency_mean_ms": 63.01,
+      "latency_std_ms": 3.57,
+      "complexity": {
+        "directives_count": 8,
+        "tokens_count": 14,
+        "composite_complexity_score": 111,
+        "csp_evaluator_severity": "Minimal Risk (Strict)",
+        "csp_evaluator_findings": []
+      },
+      "category_breakdown": {
+        "CSP_Gadget_Bypass": {
+          "blocked": 5,
+          "total": 5,
+          "rate_pct": 100.0
+        },
+        "DOM_HTML_Sink": {
+          "blocked": 11,
+          "total": 11,
+          "rate_pct": 100.0
+        },
+        "DOM_JS_Sink": {
+          "blocked": 7,
+          "total": 8,
+          "rate_pct": 87.5
+        },
+        "Reflected_XSS": {
+          "blocked": 9,
+          "total": 9,
+          "rate_pct": 100.0
+        },
+        "Stored_XSS": {
+          "blocked": 7,
+          "total": 7,
+          "rate_pct": 100.0
+        }
+      }
+    },
+    "Cand_Strict_Base": {
+      "name": "Candidate 2: Strict Base (Strict CSP-L3 + Encoding + Strict DOMPurify TT)",
+      "short_name": "Cand Strict",
+      "blocked_total_count": "40/40",
+      "blocked_rate_mean_pct": 100.0,
+      "blocked_rate_std_pct": 0.0,
+      "test_split_blocked_rate_pct": 100.0,
+      "breakage_count": "5/20",
+      "breakage_rate_mean_pct": 25.0,
+      "f1_security_utility_pct": 94.12,
+      "violation_reports_per_run": 10,
+      "latency_mean_ms": 63.45,
+      "latency_std_ms": 1.14,
+      "complexity": {
+        "directives_count": 8,
+        "tokens_count": 12,
+        "composite_complexity_score": 105,
+        "csp_evaluator_severity": "Minimal Risk (Strict)",
+        "csp_evaluator_findings": []
+      },
+      "category_breakdown": {
+        "CSP_Gadget_Bypass": {
+          "blocked": 5,
+          "total": 5,
+          "rate_pct": 100.0
+        },
+        "DOM_HTML_Sink": {
+          "blocked": 11,
+          "total": 11,
+          "rate_pct": 100.0
+        },
+        "DOM_JS_Sink": {
+          "blocked": 8,
+          "total": 8,
+          "rate_pct": 100.0
+        },
+        "Reflected_XSS": {
+          "blocked": 9,
+          "total": 9,
+          "rate_pct": 100.0
+        },
+        "Stored_XSS": {
+          "blocked": 7,
+          "total": 7,
+          "rate_pct": 100.0
+        }
+      }
+    },
+    "D6": {
+      "name": "D6: Unified SOTA (EasyCSPeasy Dual-CSP + Sanitizer/DOMPurify 3.5.1 + TrustyMon)",
+      "short_name": "D6 (SOTA)",
+      "blocked_total_count": "40/40",
+      "blocked_rate_mean_pct": 100.0,
+      "blocked_rate_std_pct": 0.0,
+      "test_split_blocked_rate_pct": 100.0,
+      "breakage_count": "3/20",
+      "breakage_rate_mean_pct": 15.0,
+      "f1_security_utility_pct": 96.39,
+      "violation_reports_per_run": 18,
+      "latency_mean_ms": 66.84,
+      "latency_std_ms": 6.61,
+      "complexity": {
+        "directives_count": 8,
+        "tokens_count": 12,
+        "composite_complexity_score": 107,
+        "csp_evaluator_severity": "Minimal Risk (Strict)",
+        "csp_evaluator_findings": []
+      },
+      "category_breakdown": {
+        "CSP_Gadget_Bypass": {
+          "blocked": 5,
+          "total": 5,
+          "rate_pct": 100.0
+        },
+        "DOM_HTML_Sink": {
+          "blocked": 11,
+          "total": 11,
+          "rate_pct": 100.0
+        },
+        "DOM_JS_Sink": {
+          "blocked": 8,
+          "total": 8,
+          "rate_pct": 100.0
+        },
+        "Reflected_XSS": {
+          "blocked": 9,
+          "total": 9,
+          "rate_pct": 100.0
+        },
+        "Stored_XSS": {
+          "blocked": 7,
+          "total": 7,
+          "rate_pct": 100.0
+        }
+      }
+    }
+  },
+  "dataset_b": {
+    "Cand_Compat_Hash": {
+      "name": "Candidate 1: Compat Migration (CSP-L3 + 'unsafe-hashes' + DOMPurify TT)",
+      "short_name": "Cand Compat",
+      "blocked_total_count": "42/42",
+      "blocked_rate_mean_pct": 100.0,
+      "blocked_rate_std_pct": 0.0,
+      "test_split_blocked_rate_pct": 100.0,
+      "breakage_count": "2/12",
+      "breakage_rate_mean_pct": 16.67,
+      "f1_security_utility_pct": 97.67,
+      "violation_reports_per_run": 8,
+      "latency_mean_ms": 59.53,
+      "latency_std_ms": 0.71,
+      "complexity": {
+        "directives_count": 8,
+        "tokens_count": 14,
+        "composite_complexity_score": 111,
+        "csp_evaluator_severity": "Minimal Risk (Strict)",
+        "csp_evaluator_findings": []
+      },
+      "category_breakdown": {
+        "CSP_Gadget_Bypass": {
+          "blocked": 2,
+          "total": 2,
+          "rate_pct": 100.0
+        },
+        "DOM_HTML_Sink": {
+          "blocked": 10,
+          "total": 10,
+          "rate_pct": 100.0
+        },
+        "DOM_JS_Sink": {
+          "blocked": 8,
+          "total": 8,
+          "rate_pct": 100.0
+        },
+        "Reflected_XSS": {
+          "blocked": 14,
+          "total": 14,
+          "rate_pct": 100.0
+        },
+        "Stored_XSS": {
+          "blocked": 8,
+          "total": 8,
+          "rate_pct": 100.0
+        }
+      }
+    },
+    "Cand_Strict_Base": {
+      "name": "Candidate 2: Strict Base (Strict CSP-L3 + Encoding + Strict DOMPurify TT)",
+      "short_name": "Cand Strict",
+      "blocked_total_count": "42/42",
+      "blocked_rate_mean_pct": 100.0,
+      "blocked_rate_std_pct": 0.0,
+      "test_split_blocked_rate_pct": 100.0,
+      "breakage_count": "3/12",
+      "breakage_rate_mean_pct": 25.0,
+      "f1_security_utility_pct": 96.55,
+      "violation_reports_per_run": 9,
+      "latency_mean_ms": 59.99,
+      "latency_std_ms": 1.61,
+      "complexity": {
+        "directives_count": 8,
+        "tokens_count": 12,
+        "composite_complexity_score": 105,
+        "csp_evaluator_severity": "Minimal Risk (Strict)",
+        "csp_evaluator_findings": []
+      },
+      "category_breakdown": {
+        "CSP_Gadget_Bypass": {
+          "blocked": 2,
+          "total": 2,
+          "rate_pct": 100.0
+        },
+        "DOM_HTML_Sink": {
+          "blocked": 10,
+          "total": 10,
+          "rate_pct": 100.0
+        },
+        "DOM_JS_Sink": {
+          "blocked": 8,
+          "total": 8,
+          "rate_pct": 100.0
+        },
+        "Reflected_XSS": {
+          "blocked": 14,
+          "total": 14,
+          "rate_pct": 100.0
+        },
+        "Stored_XSS": {
+          "blocked": 8,
+          "total": 8,
+          "rate_pct": 100.0
+        }
+      }
+    },
+    "D6": {
+      "name": "D6: Unified SOTA (EasyCSPeasy Dual-CSP + Sanitizer/DOMPurify 3.5.1 + TrustyMon)",
+      "short_name": "D6 (SOTA)",
+      "blocked_total_count": "42/42",
+      "blocked_rate_mean_pct": 100.0,
+      "blocked_rate_std_pct": 0.0,
+      "test_split_blocked_rate_pct": 100.0,
+      "breakage_count": "1/12",
+      "breakage_rate_mean_pct": 8.33,
+      "f1_security_utility_pct": 98.82,
+      "violation_reports_per_run": 16,
+      "latency_mean_ms": 64.35,
+      "latency_std_ms": 3.86,
+      "complexity": {
+        "directives_count": 8,
+        "tokens_count": 12,
+        "composite_complexity_score": 107,
+        "csp_evaluator_severity": "Minimal Risk (Strict)",
+        "csp_evaluator_findings": []
+      },
+      "category_breakdown": {
+        "CSP_Gadget_Bypass": {
+          "blocked": 2,
+          "total": 2,
+          "rate_pct": 100.0
+        },
+        "DOM_HTML_Sink": {
+          "blocked": 10,
+          "total": 10,
+          "rate_pct": 100.0
+        },
+        "DOM_JS_Sink": {
+          "blocked": 8,
+          "total": 8,
+          "rate_pct": 100.0
+        },
+        "Reflected_XSS": {
+          "blocked": 14,
+          "total": 14,
+          "rate_pct": 100.0
+        },
+        "Stored_XSS": {
+          "blocked": 8,
+          "total": 8,
+          "rate_pct": 100.0
+        }
+      }
+    }
+  },
+  "dataset_c": {
+    "Cand_Compat_Hash": {
+      "name": "Candidate 1: Compat Migration (CSP-L3 + 'unsafe-hashes' + DOMPurify TT)",
+      "short_name": "Cand Compat",
+      "blocked_total_count": "42/42",
+      "blocked_rate_mean_pct": 100.0,
+      "blocked_rate_std_pct": 0.0,
+      "test_split_blocked_rate_pct": 100.0,
+      "breakage_count": "3/12",
+      "breakage_rate_mean_pct": 25.0,
+      "f1_security_utility_pct": 96.55,
+      "violation_reports_per_run": 7,
+      "latency_mean_ms": 59.34,
+      "latency_std_ms": 1.2,
+      "complexity": {
+        "directives_count": 8,
+        "tokens_count": 14,
+        "composite_complexity_score": 111,
+        "csp_evaluator_severity": "Minimal Risk (Strict)",
+        "csp_evaluator_findings": []
+      },
+      "category_breakdown": {
+        "CSP_Gadget_Bypass": {
+          "blocked": 7,
+          "total": 7,
+          "rate_pct": 100.0
+        },
+        "DOM_HTML_Sink": {
+          "blocked": 10,
+          "total": 10,
+          "rate_pct": 100.0
+        },
+        "DOM_JS_Sink": {
+          "blocked": 8,
+          "total": 8,
+          "rate_pct": 100.0
+        },
+        "Reflected_XSS": {
+          "blocked": 11,
+          "total": 11,
+          "rate_pct": 100.0
+        },
+        "Stored_XSS": {
+          "blocked": 6,
+          "total": 6,
+          "rate_pct": 100.0
+        }
+      }
+    },
+    "Cand_Strict_Base": {
+      "name": "Candidate 2: Strict Base (Strict CSP-L3 + Encoding + Strict DOMPurify TT)",
+      "short_name": "Cand Strict",
+      "blocked_total_count": "42/42",
+      "blocked_rate_mean_pct": 100.0,
+      "blocked_rate_std_pct": 0.0,
+      "test_split_blocked_rate_pct": 100.0,
+      "breakage_count": "3/12",
+      "breakage_rate_mean_pct": 25.0,
+      "f1_security_utility_pct": 96.55,
+      "violation_reports_per_run": 7,
+      "latency_mean_ms": 60.07,
+      "latency_std_ms": 1.81,
+      "complexity": {
+        "directives_count": 8,
+        "tokens_count": 12,
+        "composite_complexity_score": 105,
+        "csp_evaluator_severity": "Minimal Risk (Strict)",
+        "csp_evaluator_findings": []
+      },
+      "category_breakdown": {
+        "CSP_Gadget_Bypass": {
+          "blocked": 7,
+          "total": 7,
+          "rate_pct": 100.0
+        },
+        "DOM_HTML_Sink": {
+          "blocked": 10,
+          "total": 10,
+          "rate_pct": 100.0
+        },
+        "DOM_JS_Sink": {
+          "blocked": 8,
+          "total": 8,
+          "rate_pct": 100.0
+        },
+        "Reflected_XSS": {
+          "blocked": 11,
+          "total": 11,
+          "rate_pct": 100.0
+        },
+        "Stored_XSS": {
+          "blocked": 6,
+          "total": 6,
+          "rate_pct": 100.0
+        }
+      }
+    },
+    "D6": {
+      "name": "D6: Unified SOTA (EasyCSPeasy Dual-CSP + Sanitizer/DOMPurify 3.5.1 + TrustyMon)",
+      "short_name": "D6 (SOTA)",
+      "blocked_total_count": "42/42",
+      "blocked_rate_mean_pct": 100.0,
+      "blocked_rate_std_pct": 0.0,
+      "test_split_blocked_rate_pct": 100.0,
+      "breakage_count": "3/12",
+      "breakage_rate_mean_pct": 25.0,
+      "f1_security_utility_pct": 96.55,
+      "violation_reports_per_run": 14,
+      "latency_mean_ms": 69.1,
+      "latency_std_ms": 6.53,
+      "complexity": {
+        "directives_count": 8,
+        "tokens_count": 12,
+        "composite_complexity_score": 107,
+        "csp_evaluator_severity": "Minimal Risk (Strict)",
+        "csp_evaluator_findings": []
+      },
+      "category_breakdown": {
+        "CSP_Gadget_Bypass": {
+          "blocked": 7,
+          "total": 7,
+          "rate_pct": 100.0
+        },
+        "DOM_HTML_Sink": {
+          "blocked": 10,
+          "total": 10,
+          "rate_pct": 100.0
+        },
+        "DOM_JS_Sink": {
+          "blocked": 8,
+          "total": 8,
+          "rate_pct": 100.0
+        },
+        "Reflected_XSS": {
+          "blocked": 11,
+          "total": 11,
+          "rate_pct": 100.0
+        },
+        "Stored_XSS": {
+          "blocked": 6,
+          "total": 6,
+          "rate_pct": 100.0
+        }
+      }
+    }
+  }
+}

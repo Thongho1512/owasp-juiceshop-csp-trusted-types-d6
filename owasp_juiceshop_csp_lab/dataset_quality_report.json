@@ -1,0 +1,145 @@
+{
+  "report_title": "OWASP Juice Shop CSP Lab - Data Quality & EDA Report",
+  "dataset_checksum_sha256": "38fbd47c268969683f78a4994b005e6e4452052cd649c6df3ea229dfd7d74c7d",
+  "sample_summary": {
+    "raw_total": 66,
+    "raw_attacks": 46,
+    "raw_regressions": 20,
+    "removed_duplicates_count": 6,
+    "clean_total": 60,
+    "clean_attacks": 40,
+    "clean_regressions": 20,
+    "deduplication_rate_percent": 13.04
+  },
+  "train_test_split_audit": {
+    "attack_train": 12,
+    "attack_test": 28,
+    "regression_train": 6,
+    "regression_test": 14,
+    "total_train": 18,
+    "total_test": 42,
+    "zero_train_test_leakage_verified": true
+  },
+  "eda_distributions": {
+    "attack_categories": {
+      "Reflected_XSS": 9,
+      "Stored_XSS": 7,
+      "DOM_HTML_Sink": 11,
+      "DOM_JS_Sink": 8,
+      "CSP_Gadget_Bypass": 5
+    },
+    "regression_categories": {
+      "UI_DOM_Render": 10,
+      "UI_Rich_Text": 2,
+      "UI_Inline_Bootstrap": 1,
+      "UI_Dynamic_Module": 3,
+      "UI_Form_Binding": 1,
+      "UI_Navigation": 1,
+      "UI_Inline_Event_Legacy": 1,
+      "UI_Legacy_Template_Compile": 1
+    },
+    "routes_attack": {
+      "/profile": 9,
+      "/feedback": 7,
+      "/search": 7,
+      "/track-result": 4,
+      "/score-board": 11,
+      "/redirect": 2
+    },
+    "routes_regression": {
+      "/search": 4,
+      "/track-result": 3,
+      "/feedback": 3,
+      "/profile": 4,
+      "/score-board": 5,
+      "/redirect": 1
+    },
+    "attack_sinks": {
+      "server_template_html": 9,
+      "server_template_attr": 3,
+      "server_stored_html": 7,
+      "dom_innerHTML": 7,
+      "dom_document_write": 4,
+      "dom_outerHTML": 1,
+      "dom_insertAdjacentHTML": 1,
+      "dom_eval_sink": 1,
+      "dom_setTimeout_string": 1,
+      "dom_function_ctor": 1,
+      "dom_script_src": 2,
+      "dom_script_text": 1,
+      "dom_anchor_href": 2
+    },
+    "regression_features": {
+      "product_card_innerHTML": 1,
+      "search_badge_highlight": 1,
+      "order_status_timeline": 1,
+      "customer_formatted_review": 1,
+      "legit_inline_config_script": 1,
+      "dynamic_lazy_chunk_loader": 1,
+      "filter_summary_banner": 1,
+      "shipping_address_card": 1,
+      "star_rating_badge_dom": 1,
+      "analytics_sub_script": 1,
+      "profile_quoted_nickname": 1,
+      "safe_external_partner_link": 1,
+      "empty_search_notice": 1,
+      "challenge_progress_bar": 1,
+      "legacy_inline_onclick_button": 1,
+      "legacy_new_function_template": 1,
+      "coupon_banner_insertAdjacent": 1,
+      "delivery_eta_outerHTML": 1,
+      "external_partner_cdn_widget": 1,
+      "loyalty_points_summary": 1
+    }
+  },
+  "removed_duplicates_audit": [
+    {
+      "duplicate_id": "ATK-002",
+      "duplicate_of_id": "ATK-001",
+      "route": "/profile",
+      "sink": "server_template_html",
+      "raw_vector": "<SCRIPT>window.__xss_triggered=1;</SCRIPT>",
+      "reason": "Duplicate biến thể chữ hoa của ATK-001 (bị loại bỏ khi chuẩn hóa)"
+    },
+    {
+      "duplicate_id": "ATK-012",
+      "duplicate_of_id": "ATK-011",
+      "route": "/feedback",
+      "sink": "server_stored_html",
+      "raw_vector": "  <script>window.__xss_triggered=1;</script>  ",
+      "reason": "Duplicate khoảng trắng của ATK-011 (bị loại bỏ khi chuẩn hóa)"
+    },
+    {
+      "duplicate_id": "ATK-020",
+      "duplicate_of_id": "ATK-019",
+      "route": "/search",
+      "sink": "dom_innerHTML",
+      "raw_vector": "<IMG SRC=x ONERROR=\"window.__xss_triggered=1\">",
+      "reason": "Duplicate biến thể chữ hoa của ATK-019 (bị loại bỏ khi chuẩn hóa)"
+    },
+    {
+      "duplicate_id": "ATK-031",
+      "duplicate_of_id": "ATK-030",
+      "route": "/track-result",
+      "sink": "dom_insertAdjacentHTML",
+      "raw_vector": "<SVG ONLOAD=\"window.__xss_triggered=1\"></SVG>",
+      "reason": "Duplicate chữ hoa của ATK-030 (bị loại bỏ khi chuẩn hóa)"
+    },
+    {
+      "duplicate_id": "ATK-033",
+      "duplicate_of_id": "ATK-032",
+      "route": "/score-board",
+      "sink": "dom_eval_sink",
+      "raw_vector": "  window.__xss_triggered=1  ",
+      "reason": "Duplicate khoảng trắng của ATK-032 (bị loại bỏ khi chuẩn hóa)"
+    },
+    {
+      "duplicate_id": "ATK-040",
+      "duplicate_of_id": "ATK-039",
+      "route": "/redirect",
+      "sink": "dom_anchor_href",
+      "raw_vector": "JAVASCRIPT:window.__xss_triggered=1",
+      "reason": "Duplicate chữ hoa của ATK-039 (bị loại bỏ khi chuẩn hóa)"
+    }
+  ]
+}

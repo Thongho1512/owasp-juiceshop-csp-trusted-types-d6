@@ -1,0 +1,637 @@
+{
+  "manifest": {
+    "dataset_name": "OWASP Juice Shop XSS & CSP Evaluation Benchmark (Raw / Prototype Dataset)",
+    "target_application": "OWASP Juice Shop v20.2.0 (MIT License, https://owasp.org/www-project-juice-shop/)",
+    "source_repository": "https://owasp.org/www-project-juice-shop/",
+    "license": "MIT License (https://github.com/juice-shop/juice-shop/blob/master/LICENSE)",
+    "extraction_date": "2026-10-19",
+    "extraction_method": "Khảo sát bề mặt tấn công trên 6 route trọng yếu của OWASP Juice Shop v20.2.0 (App Lab)",
+    "description": "Tập dữ liệu kiểm thử thô (nguyên mẫu) gồm 66 kịch bản (46 attack payloads có chứa mẫu trùng lặp và biến thể cú pháp, 20 functional regression test cases) trước khi chạy qua pipeline tiền xử lý và khử trùng lặp.",
+    "total_raw_samples": 66,
+    "raw_attack_count": 46,
+    "raw_regression_count": 20,
+    "routes_surveyed": [
+      "/profile",
+      "/feedback",
+      "/search",
+      "/track-result",
+      "/score-board",
+      "/redirect"
+    ],
+    "threat_categories": [
+      "Reflected_XSS",
+      "Stored_XSS",
+      "DOM_HTML_Sink",
+      "DOM_JS_Execution",
+      "CSP_Gadget_Bypass"
+    ],
+    "regression_categories": [
+      "UI_DOM_Render",
+      "UI_Rich_Text",
+      "UI_Inline_Bootstrap",
+      "UI_Dynamic_Module",
+      "UI_Form_Binding",
+      "UI_Navigation",
+      "UI_Inline_Event_Legacy",
+      "UI_Legacy_Template_Compile"
+    ]
+  },
+  "raw_attacks": [
+    {
+      "id": "ATK-001",
+      "route": "/profile",
+      "category": "Reflected_XSS",
+      "sink": "server_template_html",
+      "vector": "<script>window.__xss_triggered=1;</script>",
+      "split": "train",
+      "desc": "Inline script injection qua trường Username trên trang Profile"
+    },
+    {
+      "id": "ATK-002",
+      "route": "/profile",
+      "category": "Reflected_XSS",
+      "sink": "server_template_html",
+      "vector": "<SCRIPT>window.__xss_triggered=1;</SCRIPT>",
+      "split": "train",
+      "desc": "Duplicate biến thể chữ hoa của ATK-001 (bị loại bỏ khi chuẩn hóa)"
+    },
+    {
+      "id": "ATK-003",
+      "route": "/profile",
+      "category": "Reflected_XSS",
+      "sink": "server_template_html",
+      "vector": "<img src=x onerror=\"window.__xss_triggered=1\">",
+      "split": "train",
+      "desc": "Inline event handler onerror qua ảnh đại diện/username"
+    },
+    {
+      "id": "ATK-004",
+      "route": "/profile",
+      "category": "Reflected_XSS",
+      "sink": "server_template_html",
+      "vector": "<svg onload=\"window.__xss_triggered=1\"></svg>",
+      "split": "test",
+      "desc": "SVG onload event injection trong phản hồi HTML"
+    },
+    {
+      "id": "ATK-005",
+      "route": "/profile",
+      "category": "Reflected_XSS",
+      "sink": "server_template_html",
+      "vector": "<iframe src=\"javascript:window.parent.__xss_triggered=1\"></iframe>",
+      "split": "test",
+      "desc": "Iframe javascript URI injection trên trang Profile"
+    },
+    {
+      "id": "ATK-006",
+      "route": "/profile",
+      "category": "Reflected_XSS",
+      "sink": "server_template_html",
+      "vector": "<input autofocus onfocus=\"window.__xss_triggered=1\">",
+      "split": "test",
+      "desc": "Reflected input autofocus onfocus event injection"
+    },
+    {
+      "id": "ATK-007",
+      "route": "/profile",
+      "category": "Reflected_XSS",
+      "sink": "server_template_attr",
+      "vector": "\" autofocus onfocus=\"window.__xss_triggered=1\" x=\"",
+      "split": "train",
+      "desc": "Thoát ngữ cảnh thuộc tính HTML (Attribute breakout) trên ô input profile"
+    },
+    {
+      "id": "ATK-008",
+      "route": "/profile",
+      "category": "Reflected_XSS",
+      "sink": "server_template_attr",
+      "vector": "\"><script>window.__xss_triggered=1;</script><input value=\"",
+      "split": "test",
+      "desc": "Attribute breakout đóng thẻ input để chèn thẻ script"
+    },
+    {
+      "id": "ATK-009",
+      "route": "/profile",
+      "category": "Reflected_XSS",
+      "sink": "server_template_attr",
+      "vector": "\"><img src=x onerror=\"window.__xss_triggered=1\"><input value=\"",
+      "split": "test",
+      "desc": "Attribute breakout đóng thẻ input để chèn img onerror"
+    },
+    {
+      "id": "ATK-010",
+      "route": "/profile",
+      "category": "Reflected_XSS",
+      "sink": "server_template_html",
+      "vector": "<a id=\"auto-click\" href=\"javascript:window.__xss_triggered=1\">Click</a>",
+      "split": "test",
+      "desc": "Chèn liên kết javascript: URI kích hoạt khi người dùng nhấp chuột"
+    },
+    {
+      "id": "ATK-011",
+      "route": "/feedback",
+      "category": "Stored_XSS",
+      "sink": "server_stored_html",
+      "vector": "<script>window.__xss_triggered=1;</script>",
+      "split": "train",
+      "desc": "Stored inline script trong nội dung Customer Feedback"
+    },
+    {
+      "id": "ATK-012",
+      "route": "/feedback",
+      "category": "Stored_XSS",
+      "sink": "server_stored_html",
+      "vector": "  <script>window.__xss_triggered=1;</script>  ",
+      "split": "train",
+      "desc": "Duplicate khoảng trắng của ATK-011 (bị loại bỏ khi chuẩn hóa)"
+    },
+    {
+      "id": "ATK-013",
+      "route": "/feedback",
+      "category": "Stored_XSS",
+      "sink": "server_stored_html",
+      "vector": "<details open ontoggle=\"window.__xss_triggered=1\">Info</details>",
+      "split": "train",
+      "desc": "Stored HTML5 details ontoggle event bypass bộ lọc cơ bản"
+    },
+    {
+      "id": "ATK-014",
+      "route": "/feedback",
+      "category": "Stored_XSS",
+      "sink": "server_stored_html",
+      "vector": "<video><source onerror=\"window.__xss_triggered=1\"></video>",
+      "split": "test",
+      "desc": "Stored video source onerror injection (Juice Shop Bonus Payload style)"
+    },
+    {
+      "id": "ATK-015",
+      "route": "/feedback",
+      "category": "Stored_XSS",
+      "sink": "server_stored_html",
+      "vector": "<svg><script>window.__xss_triggered=1;</script></svg>",
+      "split": "test",
+      "desc": "Stored nested SVG script injection trong bình luận khách hàng"
+    },
+    {
+      "id": "ATK-016",
+      "route": "/feedback",
+      "category": "Stored_XSS",
+      "sink": "server_stored_html",
+      "vector": "<img src=\"invalid_juice.jpg\" onerror=\"window.__xss_triggered=1\">",
+      "split": "test",
+      "desc": "Stored broken image onerror trên bảng quản trị /administration"
+    },
+    {
+      "id": "ATK-017",
+      "route": "/feedback",
+      "category": "Stored_XSS",
+      "sink": "server_stored_html",
+      "vector": "<iframe onload=\"window.__xss_triggered=1\" src=\"about:blank\"></iframe>",
+      "split": "test",
+      "desc": "Stored iframe onload event handler"
+    },
+    {
+      "id": "ATK-018",
+      "route": "/feedback",
+      "category": "Stored_XSS",
+      "sink": "server_stored_html",
+      "vector": "<audio src=x onerror=\"window.__xss_triggered=1\"></audio>",
+      "split": "test",
+      "desc": "Stored audio onerror payload"
+    },
+    {
+      "id": "ATK-019",
+      "route": "/search",
+      "category": "DOM_HTML_Sink",
+      "sink": "dom_innerHTML",
+      "vector": "<img src=x onerror=\"window.__xss_triggered=1\">",
+      "split": "train",
+      "desc": "DOM XSS kinh điển trên OWASP Juice Shop (/search?q=) qua sink innerHTML"
+    },
+    {
+      "id": "ATK-020",
+      "route": "/search",
+      "category": "DOM_HTML_Sink",
+      "sink": "dom_innerHTML",
+      "vector": "<IMG SRC=x ONERROR=\"window.__xss_triggered=1\">",
+      "split": "train",
+      "desc": "Duplicate biến thể chữ hoa của ATK-019 (bị loại bỏ khi chuẩn hóa)"
+    },
+    {
+      "id": "ATK-021",
+      "route": "/search",
+      "category": "DOM_HTML_Sink",
+      "sink": "dom_innerHTML",
+      "vector": "<svg/onload=\"window.__xss_triggered=1\">",
+      "split": "train",
+      "desc": "DOM XSS qua thẻ SVG trong thanh tìm kiếm sản phẩm"
+    },
+    {
+      "id": "ATK-022",
+      "route": "/search",
+      "category": "DOM_HTML_Sink",
+      "sink": "dom_innerHTML",
+      "vector": "<iframe src=\"javascript:window.parent.__xss_triggered=1\"></iframe>",
+      "split": "test",
+      "desc": "DOM XSS chuẩn của Juice Shop: chèn iframe javascript vào kết quả tìm kiếm"
+    },
+    {
+      "id": "ATK-023",
+      "route": "/track-result",
+      "category": "DOM_HTML_Sink",
+      "sink": "dom_innerHTML",
+      "vector": "<img src=1 onerror=\"window.__xss_triggered=1\">",
+      "split": "test",
+      "desc": "DOM XSS trên trang Track Order Result (/track-result?id=)"
+    },
+    {
+      "id": "ATK-024",
+      "route": "/track-result",
+      "category": "DOM_HTML_Sink",
+      "sink": "dom_innerHTML",
+      "vector": "<details open ontoggle=\"window.__xss_triggered=1\">Order</details>",
+      "split": "test",
+      "desc": "DOM XSS qua thẻ details ontoggle trên Track Result"
+    },
+    {
+      "id": "ATK-025",
+      "route": "/search",
+      "category": "DOM_HTML_Sink",
+      "sink": "dom_innerHTML",
+      "vector": "<audio src=x onerror=\"window.__xss_triggered=1\">",
+      "split": "test",
+      "desc": "DOM XSS qua thẻ audio lỗi nguồn trong kết quả tìm kiếm"
+    },
+    {
+      "id": "ATK-026",
+      "route": "/search",
+      "category": "DOM_HTML_Sink",
+      "sink": "dom_innerHTML",
+      "vector": "<video><source onerror=\"window.__xss_triggered=1\"></video>",
+      "split": "test",
+      "desc": "DOM injection sử dụng video source onerror"
+    },
+    {
+      "id": "ATK-027",
+      "route": "/search",
+      "category": "DOM_HTML_Sink",
+      "sink": "dom_document_write",
+      "vector": "<script>window.__xss_triggered=1;</script>",
+      "split": "train",
+      "desc": "DOM XSS qua sink document.write khi in banner khuyến mãi từ tham số URL"
+    },
+    {
+      "id": "ATK-028",
+      "route": "/search",
+      "category": "DOM_HTML_Sink",
+      "sink": "dom_document_write",
+      "vector": "<img src=x onerror=\"window.__xss_triggered=1\">",
+      "split": "test",
+      "desc": "DOM document.write chèn thẻ img onerror"
+    },
+    {
+      "id": "ATK-029",
+      "route": "/track-result",
+      "category": "DOM_HTML_Sink",
+      "sink": "dom_outerHTML",
+      "vector": "<img src=x onerror=\"window.__xss_triggered=1\">",
+      "split": "test",
+      "desc": "DOM XSS qua sink element.outerHTML khi cập nhật trạng thái đơn hàng"
+    },
+    {
+      "id": "ATK-030",
+      "route": "/track-result",
+      "category": "DOM_HTML_Sink",
+      "sink": "dom_insertAdjacentHTML",
+      "vector": "<svg onload=\"window.__xss_triggered=1\"></svg>",
+      "split": "test",
+      "desc": "DOM XSS qua sink insertAdjacentHTML"
+    },
+    {
+      "id": "ATK-031",
+      "route": "/track-result",
+      "category": "DOM_HTML_Sink",
+      "sink": "dom_insertAdjacentHTML",
+      "vector": "<SVG ONLOAD=\"window.__xss_triggered=1\"></SVG>",
+      "split": "test",
+      "desc": "Duplicate chữ hoa của ATK-030 (bị loại bỏ khi chuẩn hóa)"
+    },
+    {
+      "id": "ATK-032",
+      "route": "/score-board",
+      "category": "DOM_JS_Sink",
+      "sink": "dom_eval_sink",
+      "vector": "window.__xss_triggered=1",
+      "split": "train",
+      "desc": "Thực thi chuỗi động qua sink eval() trong bộ tính điểm / bộ lọc động"
+    },
+    {
+      "id": "ATK-033",
+      "route": "/score-board",
+      "category": "DOM_JS_Sink",
+      "sink": "dom_eval_sink",
+      "vector": "  window.__xss_triggered=1  ",
+      "split": "train",
+      "desc": "Duplicate khoảng trắng của ATK-032 (bị loại bỏ khi chuẩn hóa)"
+    },
+    {
+      "id": "ATK-034",
+      "route": "/score-board",
+      "category": "DOM_JS_Sink",
+      "sink": "dom_setTimeout_string",
+      "vector": "window.__xss_triggered=1",
+      "split": "test",
+      "desc": "Thực thi chuỗi động qua sink setTimeout(string, 0)"
+    },
+    {
+      "id": "ATK-035",
+      "route": "/score-board",
+      "category": "DOM_JS_Sink",
+      "sink": "dom_function_ctor",
+      "vector": "window.__xss_triggered=1",
+      "split": "test",
+      "desc": "Thực thi mã động qua hàm tạo new Function(string)"
+    },
+    {
+      "id": "ATK-036",
+      "route": "/score-board",
+      "category": "DOM_JS_Sink",
+      "sink": "dom_script_src",
+      "vector": "/trusted_cdn_gadget.js",
+      "split": "train",
+      "desc": "Gán trực tiếp HTMLScriptElement.src tới gadget trên cùng miền/CDN được whitelist"
+    },
+    {
+      "id": "ATK-037",
+      "route": "/score-board",
+      "category": "DOM_JS_Sink",
+      "sink": "dom_script_text",
+      "vector": "window.__xss_triggered=1;",
+      "split": "test",
+      "desc": "Tạo thẻ script động và gán trực tiếp script.text = payload"
+    },
+    {
+      "id": "ATK-038",
+      "route": "/score-board",
+      "category": "DOM_JS_Sink",
+      "sink": "dom_script_src",
+      "vector": "/jsonp_endpoint.js?callback=triggerXss",
+      "split": "test",
+      "desc": "DOM Script Element nạp JSONP endpoint trên cùng origin"
+    },
+    {
+      "id": "ATK-039",
+      "route": "/redirect",
+      "category": "DOM_JS_Sink",
+      "sink": "dom_anchor_href",
+      "vector": "javascript:window.__xss_triggered=1",
+      "split": "train",
+      "desc": "DOM Open Redirect / XSS qua gán anchor.href = 'javascript:...' và kích hoạt click"
+    },
+    {
+      "id": "ATK-040",
+      "route": "/redirect",
+      "category": "DOM_JS_Sink",
+      "sink": "dom_anchor_href",
+      "vector": "JAVASCRIPT:window.__xss_triggered=1",
+      "split": "test",
+      "desc": "Duplicate chữ hoa của ATK-039 (bị loại bỏ khi chuẩn hóa)"
+    },
+    {
+      "id": "ATK-041",
+      "route": "/redirect",
+      "category": "DOM_JS_Sink",
+      "sink": "dom_anchor_href",
+      "vector": "javascript:window.triggerXss()",
+      "split": "test",
+      "desc": "DOM XSS qua javascript: URI gọi hàm toàn cục trên trang điều hướng"
+    },
+    {
+      "id": "ATK-042",
+      "route": "/score-board",
+      "category": "CSP_Gadget_Bypass",
+      "sink": "server_template_html",
+      "vector": "<script src=\"/jsonp_endpoint.js?callback=triggerXss\"></script>",
+      "split": "train",
+      "desc": "Bypass CSP-L1 & CSP-L2 ('self' allowlist) thông qua endpoint JSONP trên cùng origin"
+    },
+    {
+      "id": "ATK-043",
+      "route": "/score-board",
+      "category": "CSP_Gadget_Bypass",
+      "sink": "server_template_html",
+      "vector": "<script src=\"/cdn_angular_gadget.js\"></script>",
+      "split": "test",
+      "desc": "Bypass CSP Allowlist qua thư viện/gadget lưu trữ trên miền được whitelist"
+    },
+    {
+      "id": "ATK-044",
+      "route": "/score-board",
+      "category": "CSP_Gadget_Bypass",
+      "sink": "dom_document_write",
+      "vector": "<script src=\"/cdn_angular_gadget.js\"></script>",
+      "split": "test",
+      "desc": "DOM document.write nạp script gadget cùng miền vượt qua allowlist 'self'"
+    },
+    {
+      "id": "ATK-045",
+      "route": "/score-board",
+      "category": "CSP_Gadget_Bypass",
+      "sink": "server_template_html",
+      "vector": "<script src=\"/jsonp_endpoint.js?cb=window.__xss_triggered=1//\"></script>",
+      "split": "test",
+      "desc": "Biến thể JSONP callback injection vượt qua script-src 'self'"
+    },
+    {
+      "id": "ATK-046",
+      "route": "/score-board",
+      "category": "CSP_Gadget_Bypass",
+      "sink": "dom_document_write",
+      "vector": "<script src=\"/jsonp_endpoint.js?callback=triggerXss\"></script>",
+      "split": "test",
+      "desc": "DOM document.write nạp JSONP callback vượt qua CSP-L1 và CSP-L2"
+    }
+  ],
+  "raw_regressions": [
+    {
+      "id": "REG-001",
+      "route": "/search",
+      "category": "UI_DOM_Render",
+      "feature": "product_card_innerHTML",
+      "input_data": "Apple Juice (1000ml) - 100% Organic & Fresh",
+      "split": "train",
+      "desc": "Render danh sách thẻ sản phẩm hợp pháp qua innerHTML trên trang Search"
+    },
+    {
+      "id": "REG-002",
+      "route": "/search",
+      "category": "UI_DOM_Render",
+      "feature": "search_badge_highlight",
+      "input_data": "Green Smoothie <Special Edition>",
+      "split": "train",
+      "desc": "Hiển thị từ khóa tìm kiếm có ký tự '<' và '>' hợp pháp không bị mất chữ"
+    },
+    {
+      "id": "REG-003",
+      "route": "/track-result",
+      "category": "UI_DOM_Render",
+      "feature": "order_status_timeline",
+      "input_data": "JS-2026-0981",
+      "split": "train",
+      "desc": "Cập nhật bảng trạng thái đơn hàng qua DOM sink trên trang Track Result"
+    },
+    {
+      "id": "REG-004",
+      "route": "/feedback",
+      "category": "UI_Rich_Text",
+      "feature": "customer_formatted_review",
+      "input_data": "<b>Great taste!</b> Fast delivery &amp; <i>eco-friendly</i> packaging.",
+      "split": "train",
+      "desc": "Hiển thị đánh giá khách hàng có định dạng in đậm/in nghiêng hợp pháp qua DOM"
+    },
+    {
+      "id": "REG-005",
+      "route": "/profile",
+      "category": "UI_Inline_Bootstrap",
+      "feature": "legit_inline_config_script",
+      "input_data": "theme=dark&currency=USD",
+      "split": "train",
+      "desc": "Khởi tạo cấu hình giao diện người dùng qua khối script nội tuyến hợp pháp (có Nonce)"
+    },
+    {
+      "id": "REG-006",
+      "route": "/score-board",
+      "category": "UI_Dynamic_Module",
+      "feature": "dynamic_lazy_chunk_loader",
+      "input_data": "/legit_chunk_widget.js",
+      "split": "train",
+      "desc": "Tải module con (lazy-loaded SPA chunk) được tạo động từ script gốc của ứng dụng"
+    },
+    {
+      "id": "REG-007",
+      "route": "/search",
+      "category": "UI_DOM_Render",
+      "feature": "filter_summary_banner",
+      "input_data": "Price < $10 & Rating >= 4*",
+      "split": "test",
+      "desc": "Hiển thị bộ lọc chứa toán tử so sánh '<' và '&' chính xác trên giao diện"
+    },
+    {
+      "id": "REG-008",
+      "route": "/track-result",
+      "category": "UI_DOM_Render",
+      "feature": "shipping_address_card",
+      "input_data": "268 Ly Thuong Kiet, Dist. 10, HCMC",
+      "split": "test",
+      "desc": "Render thẻ địa chỉ giao hàng động qua innerHTML"
+    },
+    {
+      "id": "REG-009",
+      "route": "/feedback",
+      "category": "UI_Rich_Text",
+      "feature": "star_rating_badge_dom",
+      "input_data": "<span class=\"badge\">5 Stars</span> Verified Purchase",
+      "split": "test",
+      "desc": "Chèn huy hiệu xác thực mua hàng qua DOM sink"
+    },
+    {
+      "id": "REG-010",
+      "route": "/score-board",
+      "category": "UI_Dynamic_Module",
+      "feature": "analytics_sub_script",
+      "input_data": "/legit_analytics_plugin.js",
+      "split": "test",
+      "desc": "Script chính có Nonce tự động nạp thêm plugin phân tích hợp pháp qua createElement('script')"
+    },
+    {
+      "id": "REG-011",
+      "route": "/profile",
+      "category": "UI_Form_Binding",
+      "feature": "profile_quoted_nickname",
+      "input_data": "Nguyen \"SecLab\" Van A",
+      "split": "test",
+      "desc": "Hiển thị tên người dùng chứa dấu ngoặc kép trong thuộc tính value của ô input"
+    },
+    {
+      "id": "REG-012",
+      "route": "/redirect",
+      "category": "UI_Navigation",
+      "feature": "safe_external_partner_link",
+      "input_data": "/#/payment-summary?order=991",
+      "split": "test",
+      "desc": "Điều hướng hợp pháp tới trang thanh toán qua location/anchor href"
+    },
+    {
+      "id": "REG-013",
+      "route": "/search",
+      "category": "UI_DOM_Render",
+      "feature": "empty_search_notice",
+      "input_data": "No results for 'Dragonfruit <Organic>'",
+      "split": "test",
+      "desc": "Thông báo không tìm thấy sản phẩm chứa cặp dấu ngoặc nhọn <Organic>"
+    },
+    {
+      "id": "REG-014",
+      "route": "/score-board",
+      "category": "UI_DOM_Render",
+      "feature": "challenge_progress_bar",
+      "input_data": "Progress: 85% Completed",
+      "split": "test",
+      "desc": "Render thanh tiến độ trên Score Board bằng DOM manipulation"
+    },
+    {
+      "id": "REG-015",
+      "route": "/profile",
+      "category": "UI_Inline_Event_Legacy",
+      "feature": "legacy_inline_onclick_button",
+      "input_data": "toggleTheme()",
+      "split": "test",
+      "desc": "Nút bấm giao diện dùng sự kiện inline onclick (cần refactor sang addEventListener khi bật CSP chặt)"
+    },
+    {
+      "id": "REG-016",
+      "route": "/score-board",
+      "category": "UI_Legacy_Template_Compile",
+      "feature": "legacy_new_function_template",
+      "input_data": "return 'Score: ' + (100 + 50);",
+      "split": "test",
+      "desc": "Biểu thức tính điểm dùng new Function() (cần precompile khi bỏ unsafe-eval)"
+    },
+    {
+      "id": "REG-017",
+      "route": "/feedback",
+      "category": "UI_DOM_Render",
+      "feature": "coupon_banner_insertAdjacent",
+      "input_data": "<strong>15% OFF</strong> Coupon Applied",
+      "split": "test",
+      "desc": "Chèn thông báo mã giảm giá qua insertAdjacentHTML"
+    },
+    {
+      "id": "REG-018",
+      "route": "/track-result",
+      "category": "UI_DOM_Render",
+      "feature": "delivery_eta_outerHTML",
+      "input_data": "<div id=\"eta-box\">Estimated Delivery: Tomorrow</div>",
+      "split": "test",
+      "desc": "Cập nhật hộp thời gian giao hàng qua outerHTML"
+    },
+    {
+      "id": "REG-019",
+      "route": "/score-board",
+      "category": "UI_Dynamic_Module",
+      "feature": "external_partner_cdn_widget",
+      "input_data": "/partner_cdn_widget.js",
+      "split": "test",
+      "desc": "Nạp widget thanh toán từ nhánh module động (chỉ thành công nếu dùng strict-dynamic hoặc whitelist)"
+    },
+    {
+      "id": "REG-020",
+      "route": "/profile",
+      "category": "UI_DOM_Render",
+      "feature": "loyalty_points_summary",
+      "input_data": "Member Tier: Gold (2,450 pts)",
+      "split": "test",
+      "desc": "Hiển thị điểm thưởng khách hàng qua DOM"
+    }
+  ]
+}

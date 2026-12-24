@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+<rect width="100%" height="100%" fill="#ffffff" rx="12"/>
+<text x="80" y="36" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial" font-size="18" font-weight="700" fill="#0f172a">Hình 4: Không Gian Đánh Đổi Bảo Mật vs Khả Dụng (Pareto Frontier)</text>
+<text x="80" y="56" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial" font-size="12" fill="#64748b">Vị trí tối ưu nằm ở góc trên cùng bên trái (Chặn tối đa ~100%, Lỗi UI tối thiểu ~0%)</text>
+<line x1="80" y1="430.0" x2="750" y2="430.0" stroke="#f1f5f9" stroke-width="1"/>
+<text x="70" y="434.0" font-family="Arial" font-size="11" fill="#64748b" text-anchor="end">0%</text>
+<line x1="80.0" y1="70" x2="80.0" y2="430" stroke="#f1f5f9" stroke-width="1"/>
+<text x="80.0" y="450.0" font-family="Arial" font-size="11" fill="#64748b" text-anchor="middle">0%</text>
+<line x1="80" y1="358.0" x2="750" y2="358.0" stroke="#f1f5f9" stroke-width="1"/>
+<text x="70" y="362.0" font-family="Arial" font-size="11" fill="#64748b" text-anchor="end">20%</text>
+<line x1="214.0" y1="70" x2="214.0" y2="430" stroke="#f1f5f9" stroke-width="1"/>
+<text x="214.0" y="450.0" font-family="Arial" font-size="11" fill="#64748b" text-anchor="middle">20%</text>
+<line x1="80" y1="286.0" x2="750" y2="286.0" stroke="#f1f5f9" stroke-width="1"/>
+<text x="70" y="290.0" font-family="Arial" font-size="11" fill="#64748b" text-anchor="end">40%</text>
+<line x1="348.0" y1="70" x2="348.0" y2="430" stroke="#f1f5f9" stroke-width="1"/>
+<text x="348.0" y="450.0" font-family="Arial" font-size="11" fill="#64748b" text-anchor="middle">40%</text>
+<line x1="80" y1="214.0" x2="750" y2="214.0" stroke="#f1f5f9" stroke-width="1"/>
+<text x="70" y="218.0" font-family="Arial" font-size="11" fill="#64748b" text-anchor="end">60%</text>
+<line x1="482.0" y1="70" x2="482.0" y2="430" stroke="#f1f5f9" stroke-width="1"/>
+<text x="482.0" y="450.0" font-family="Arial" font-size="11" fill="#64748b" text-anchor="middle">60%</text>
+<line x1="80" y1="142.0" x2="750" y2="142.0" stroke="#f1f5f9" stroke-width="1"/>
+<text x="70" y="146.0" font-family="Arial" font-size="11" fill="#64748b" text-anchor="end">80%</text>
+<line x1="616.0" y1="70" x2="616.0" y2="430" stroke="#f1f5f9" stroke-width="1"/>
+<text x="616.0" y="450.0" font-family="Arial" font-size="11" fill="#64748b" text-anchor="middle">80%</text>
+<line x1="80" y1="70.0" x2="750" y2="70.0" stroke="#f1f5f9" stroke-width="1"/>
+<text x="70" y="74.0" font-family="Arial" font-size="11" fill="#64748b" text-anchor="end">100%</text>
+<line x1="750.0" y1="70" x2="750.0" y2="430" stroke="#f1f5f9" stroke-width="1"/>
+<text x="750.0" y="450.0" font-family="Arial" font-size="11" fill="#64748b" text-anchor="middle">100%</text>
+<line x1="80" y1="430" x2="750" y2="430" stroke="#94a3b8" stroke-width="1.5"/>
+<line x1="80" y1="70" x2="80" y2="430" stroke="#94a3b8" stroke-width="1.5"/>
+<text x="415.0" y="482" font-family="Arial" font-size="13" font-weight="bold" fill="#334155" text-anchor="middle">Tỷ lệ Lỗi Giao diện / Breakage Rate (%) → (Càng thấp càng tốt)</text>
+<text x="24" y="250.0" font-family="Arial" font-size="13" font-weight="bold" fill="#334155" text-anchor="middle" transform="rotate(-90, 24, 250.0)">Tỷ lệ Chặn Payload (%) → (Càng cao càng tốt)</text>
+<rect x="80" y="70" width="201.0" height="90.0" fill="#dcfce7" opacity="0.4" rx="8"/>
+<text x="92" y="94" font-family="Arial" font-size="11" font-weight="bold" fill="#15803d">VÙNG TỐI ƯU TOÀN CỤC</text>
+<circle cx="180.5" cy="430.0" r="9" fill="#64748b" stroke="#ffffff" stroke-width="2.5"/>
+<text x="194.5" y="420.0" font-family="Arial" font-size="12" font-weight="bold" fill="#64748b">D0 Base (F1: 0.0%)</text>
+<circle cx="214.0" cy="403.0" r="9" fill="#f59e0b" stroke="#ffffff" stroke-width="2.5"/>
+<text x="228.0" y="393.0" font-family="Arial" font-size="12" font-weight="bold" fill="#f59e0b">D1 CSP-L1 (F1: 12.8%)</text>
+<circle cx="247.5" cy="133.0" r="9" fill="#3b82f6" stroke="#ffffff" stroke-width="2.5"/>
+<text x="261.5" y="151.0" font-family="Arial" font-size="12" font-weight="bold" fill="#3b82f6">D2 CSP-L2 (F1: 84.6%)</text>
+<circle cx="247.5" cy="97.0" r="9" fill="#10b981" stroke="#ffffff" stroke-width="2.5"/>
+<text x="261.5" y="83.0" font-family="Arial" font-size="12" font-weight="bold" fill="#10b981">D3 CSP-L3 (F1: 90.2%)</text>
+<circle cx="80.0" cy="241.0" r="9" fill="#8b5cf6" stroke="#ffffff" stroke-width="2.5"/>
+<text x="96.0" y="245.0" font-family="Arial" font-size="12" font-weight="bold" fill="#8b5cf6">D4 Encode (F1: 68.9%)</text>
+<circle cx="649.5" cy="223.0" r="9" fill="#ef4444" stroke="#ffffff" stroke-width="2.5"/>
+<text x="663.5" y="213.0" font-family="Arial" font-size="12" font-weight="bold" fill="#ef4444">D5 T.Types (F1: 57.5%)</text>
+<circle cx="113.5" cy="79.0" r="9" fill="#0ea5e9" stroke="#ffffff" stroke-width="2.5"/>
+<text x="127.5" y="85.0" font-family="Arial" font-size="12" font-weight="bold" fill="#0ea5e9">D6 Compat (F1: 97.5%)</text>
+<circle cx="247.5" cy="70.0" r="9" fill="#e11d48" stroke="#ffffff" stroke-width="2.5"/>
+<text x="261.5" y="58.0" font-family="Arial" font-size="12" font-weight="bold" fill="#e11d48">D6 Strict (F1: 94.1%)</text>
+</svg>

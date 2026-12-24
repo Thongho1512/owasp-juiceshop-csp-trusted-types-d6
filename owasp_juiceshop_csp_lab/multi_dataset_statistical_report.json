@@ -1,0 +1,742 @@
+{
+  "datasets": {
+    "dataset_a_juiceshop": {
+      "csv_path": "D:\\AT&HTTT\\giua ki\\owasp_juiceshop_csp_lab_ban_chay_nhanh\\owasp_juiceshop_csp_lab\\juiceshop_csp_experimental_results.csv",
+      "seeds": [
+        42,
+        100,
+        2026
+      ],
+      "reference_seed": 42,
+      "n_unique_attacks": 40,
+      "n_unique_regressions": 20,
+      "defenses": {
+        "D0_Baseline": {
+          "blocked_count": "0/40",
+          "blocked_rate_mean_pct": 0.0,
+          "blocked_rate_std_pct": 0.0,
+          "blocked_wilson_ci_95_pct": [
+            0.0,
+            8.7625
+          ],
+          "breakage_count": "3/20",
+          "breakage_rate_mean_pct": 15.0,
+          "breakage_rate_std_pct": 0.0,
+          "breakage_wilson_ci_95_pct": [
+            5.2368,
+            36.0423
+          ],
+          "f1_security_utility_mean_pct": 0.0,
+          "f1_security_utility_std_pct": 0.0
+        },
+        "D3_CSP_L3_StrictDynamic": {
+          "blocked_count": "37/40",
+          "blocked_rate_mean_pct": 92.5,
+          "blocked_rate_std_pct": 0.0,
+          "blocked_wilson_ci_95_pct": [
+            80.1355,
+            97.4164
+          ],
+          "breakage_count": "5/20",
+          "breakage_rate_mean_pct": 25.0,
+          "breakage_rate_std_pct": 0.0,
+          "breakage_wilson_ci_95_pct": [
+            11.186,
+            46.8705
+          ],
+          "f1_security_utility_mean_pct": 90.2439,
+          "f1_security_utility_std_pct": 0.0
+        },
+        "D4_Output_Encoding": {
+          "blocked_count": "21/40",
+          "blocked_rate_mean_pct": 52.5,
+          "blocked_rate_std_pct": 0.0,
+          "blocked_wilson_ci_95_pct": [
+            37.4971,
+            67.0648
+          ],
+          "breakage_count": "0/20",
+          "breakage_rate_mean_pct": 0.0,
+          "breakage_rate_std_pct": 0.0,
+          "breakage_wilson_ci_95_pct": [
+            0.0,
+            16.113
+          ],
+          "f1_security_utility_mean_pct": 68.8525,
+          "f1_security_utility_std_pct": 0.0
+        },
+        "D5_Trusted_Types_Strict": {
+          "blocked_count": "23/40",
+          "blocked_rate_mean_pct": 57.5,
+          "blocked_rate_std_pct": 0.0,
+          "blocked_wilson_ci_95_pct": [
+            42.1948,
+            71.4908
+          ],
+          "breakage_count": "17/20",
+          "breakage_rate_mean_pct": 85.0,
+          "breakage_rate_std_pct": 0.0,
+          "breakage_wilson_ci_95_pct": [
+            63.9577,
+            94.7632
+          ],
+          "f1_security_utility_mean_pct": 57.5,
+          "f1_security_utility_std_pct": 0.0
+        },
+        "D6": {
+          "blocked_count": "40/40",
+          "blocked_rate_mean_pct": 100.0,
+          "blocked_rate_std_pct": 0.0,
+          "blocked_wilson_ci_95_pct": [
+            91.2375,
+            100.0
+          ],
+          "breakage_count": "3/20",
+          "breakage_rate_mean_pct": 15.0,
+          "breakage_rate_std_pct": 0.0,
+          "breakage_wilson_ci_95_pct": [
+            5.2368,
+            36.0423
+          ],
+          "f1_security_utility_mean_pct": 96.3855,
+          "f1_security_utility_std_pct": 0.0
+        },
+        "D1_CSP_L1_Allowlist": {
+          "blocked_count": "3/40",
+          "blocked_rate_mean_pct": 7.5,
+          "blocked_rate_std_pct": 0.0,
+          "blocked_wilson_ci_95_pct": [
+            2.5836,
+            19.8645
+          ],
+          "breakage_count": "4/20",
+          "breakage_rate_mean_pct": 20.0,
+          "breakage_rate_std_pct": 0.0,
+          "breakage_wilson_ci_95_pct": [
+            8.0656,
+            41.6022
+          ],
+          "f1_security_utility_mean_pct": 12.766,
+          "f1_security_utility_std_pct": 0.0
+        },
+        "D2_CSP_L2_Nonce": {
+          "blocked_count": "33/40",
+          "blocked_rate_mean_pct": 82.5,
+          "blocked_rate_std_pct": 0.0,
+          "blocked_wilson_ci_95_pct": [
+            68.0497,
+            91.2547
+          ],
+          "breakage_count": "5/20",
+          "breakage_rate_mean_pct": 25.0,
+          "breakage_rate_std_pct": 0.0,
+          "breakage_wilson_ci_95_pct": [
+            11.186,
+            46.8705
+          ],
+          "f1_security_utility_mean_pct": 84.6154,
+          "f1_security_utility_std_pct": 0.0
+        }
+      },
+      "paired_comparisons": {
+        "D6_vs_D3_CSP_L3_StrictDynamic": {
+          "n_pairs": 40,
+          "mcnemar": {
+            "b": 3,
+            "c": 0,
+            "a_only": 3,
+            "b_only": 0,
+            "n_discordant": 3,
+            "method": "exact_binomial",
+            "statistic": 0.0,
+            "p_value": 0.25
+          },
+          "bootstrap_diff_ci_95": {
+            "mean_diff": 0.075,
+            "ci_low": 0.0,
+            "ci_high": 0.15,
+            "mean_diff_pct": 7.5,
+            "ci_low_pct": 0.0,
+            "ci_high_pct": 15.0
+          }
+        },
+        "D6_vs_D4_Output_Encoding": {
+          "n_pairs": 40,
+          "mcnemar": {
+            "b": 19,
+            "c": 0,
+            "a_only": 19,
+            "b_only": 0,
+            "n_discordant": 19,
+            "method": "exact_binomial",
+            "statistic": 0.0,
+            "p_value": 3.814697265625e-06
+          },
+          "bootstrap_diff_ci_95": {
+            "mean_diff": 0.475,
+            "ci_low": 0.325,
+            "ci_high": 0.625,
+            "mean_diff_pct": 47.5,
+            "ci_low_pct": 32.5,
+            "ci_high_pct": 62.5
+          }
+        },
+        "D6_vs_D5_Trusted_Types_Strict": {
+          "n_pairs": 40,
+          "mcnemar": {
+            "b": 17,
+            "c": 0,
+            "a_only": 17,
+            "b_only": 0,
+            "n_discordant": 17,
+            "method": "exact_binomial",
+            "statistic": 0.0,
+            "p_value": 1.52587890625e-05
+          },
+          "bootstrap_diff_ci_95": {
+            "mean_diff": 0.425,
+            "ci_low": 0.275,
+            "ci_high": 0.575,
+            "mean_diff_pct": 42.5,
+            "ci_low_pct": 27.5,
+            "ci_high_pct": 57.5
+          }
+        }
+      },
+      "ablation": [
+        {
+          "defense": "D0_Baseline",
+          "blocked_rate_pct": 0.0,
+          "delta_vs_baseline_pct": 0.0,
+          "delta_vs_prev_pct": 0.0,
+          "breakage_rate_pct": 15.0,
+          "f1_security_utility_pct": 0.0
+        },
+        {
+          "defense": "D3_CSP_L3_StrictDynamic",
+          "blocked_rate_pct": 92.5,
+          "delta_vs_baseline_pct": 92.5,
+          "delta_vs_prev_pct": 92.5,
+          "breakage_rate_pct": 25.0,
+          "f1_security_utility_pct": 90.2439
+        },
+        {
+          "defense": "D4_Output_Encoding",
+          "blocked_rate_pct": 52.5,
+          "delta_vs_baseline_pct": 52.5,
+          "delta_vs_prev_pct": -40.0,
+          "breakage_rate_pct": 0.0,
+          "f1_security_utility_pct": 68.8525
+        },
+        {
+          "defense": "D5_Trusted_Types_Strict",
+          "blocked_rate_pct": 57.5,
+          "delta_vs_baseline_pct": 57.5,
+          "delta_vs_prev_pct": 5.0,
+          "breakage_rate_pct": 85.0,
+          "f1_security_utility_pct": 57.5
+        },
+        {
+          "defense": "D6",
+          "blocked_rate_pct": 100.0,
+          "delta_vs_baseline_pct": 100.0,
+          "delta_vs_prev_pct": 42.5,
+          "breakage_rate_pct": 15.0,
+          "f1_security_utility_pct": 96.3855
+        }
+      ]
+    },
+    "dataset_b_owasp_evasion": {
+      "csv_path": "D:\\AT&HTTT\\giua ki\\owasp_juiceshop_csp_lab_ban_chay_nhanh\\owasp_juiceshop_csp_lab\\dataset_b_experimental_results.csv",
+      "seeds": [
+        42,
+        100,
+        2026
+      ],
+      "reference_seed": 42,
+      "n_unique_attacks": 42,
+      "n_unique_regressions": 12,
+      "defenses": {
+        "D0_Baseline": {
+          "blocked_count": "2/42",
+          "blocked_rate_mean_pct": 4.7619,
+          "blocked_rate_std_pct": 0.0,
+          "blocked_wilson_ci_95_pct": [
+            1.3157,
+            15.7901
+          ],
+          "breakage_count": "2/12",
+          "breakage_rate_mean_pct": 16.6667,
+          "breakage_rate_std_pct": 0.0,
+          "breakage_wilson_ci_95_pct": [
+            4.6964,
+            44.8036
+          ],
+          "f1_security_utility_mean_pct": 8.6957,
+          "f1_security_utility_std_pct": 0.0
+        },
+        "D3_CSP_L3_StrictDynamic": {
+          "blocked_count": "40/42",
+          "blocked_rate_mean_pct": 95.2381,
+          "blocked_rate_std_pct": 0.0,
+          "blocked_wilson_ci_95_pct": [
+            84.2099,
+            98.6843
+          ],
+          "breakage_count": "4/12",
+          "breakage_rate_mean_pct": 33.3333,
+          "breakage_rate_std_pct": 0.0,
+          "breakage_wilson_ci_95_pct": [
+            13.8118,
+            60.9382
+          ],
+          "f1_security_utility_mean_pct": 93.0233,
+          "f1_security_utility_std_pct": 0.0
+        },
+        "D4_Output_Encoding": {
+          "blocked_count": "25/42",
+          "blocked_rate_mean_pct": 59.5238,
+          "blocked_rate_std_pct": 0.0,
+          "blocked_wilson_ci_95_pct": [
+            44.494,
+            72.9574
+          ],
+          "breakage_count": "0/12",
+          "breakage_rate_mean_pct": 0.0,
+          "breakage_rate_std_pct": 0.0,
+          "breakage_wilson_ci_95_pct": [
+            0.0,
+            24.2501
+          ],
+          "f1_security_utility_mean_pct": 74.6269,
+          "f1_security_utility_std_pct": 0.0
+        },
+        "D5_Trusted_Types_Strict": {
+          "blocked_count": "24/42",
+          "blocked_rate_mean_pct": 57.1429,
+          "blocked_rate_std_pct": 0.0,
+          "blocked_wilson_ci_95_pct": [
+            42.206,
+            70.8826
+          ],
+          "breakage_count": "9/12",
+          "breakage_rate_mean_pct": 75.0,
+          "breakage_rate_std_pct": 0.0,
+          "breakage_wilson_ci_95_pct": [
+            46.769,
+            91.106
+          ],
+          "f1_security_utility_mean_pct": 64.0,
+          "f1_security_utility_std_pct": 0.0
+        },
+        "D6": {
+          "blocked_count": "42/42",
+          "blocked_rate_mean_pct": 100.0,
+          "blocked_rate_std_pct": 0.0,
+          "blocked_wilson_ci_95_pct": [
+            91.6198,
+            100.0
+          ],
+          "breakage_count": "1/12",
+          "breakage_rate_mean_pct": 8.3333,
+          "breakage_rate_std_pct": 0.0,
+          "breakage_wilson_ci_95_pct": [
+            1.4865,
+            35.3886
+          ],
+          "f1_security_utility_mean_pct": 98.8235,
+          "f1_security_utility_std_pct": 0.0
+        },
+        "D1_CSP_L1_Allowlist": {
+          "blocked_count": "7/42",
+          "blocked_rate_mean_pct": 16.6667,
+          "blocked_rate_std_pct": 0.0,
+          "blocked_wilson_ci_95_pct": [
+            8.3158,
+            30.6043
+          ],
+          "breakage_count": "3/12",
+          "breakage_rate_mean_pct": 25.0,
+          "breakage_rate_std_pct": 0.0,
+          "breakage_wilson_ci_95_pct": [
+            8.894,
+            53.231
+          ],
+          "f1_security_utility_mean_pct": 26.9231,
+          "f1_security_utility_std_pct": 0.0
+        },
+        "D2_CSP_L2_Nonce": {
+          "blocked_count": "40/42",
+          "blocked_rate_mean_pct": 95.2381,
+          "blocked_rate_std_pct": 0.0,
+          "blocked_wilson_ci_95_pct": [
+            84.2099,
+            98.6843
+          ],
+          "breakage_count": "4/12",
+          "breakage_rate_mean_pct": 33.3333,
+          "breakage_rate_std_pct": 0.0,
+          "breakage_wilson_ci_95_pct": [
+            13.8118,
+            60.9382
+          ],
+          "f1_security_utility_mean_pct": 93.0233,
+          "f1_security_utility_std_pct": 0.0
+        }
+      },
+      "paired_comparisons": {
+        "D6_vs_D3_CSP_L3_StrictDynamic": {
+          "n_pairs": 42,
+          "mcnemar": {
+            "b": 2,
+            "c": 0,
+            "a_only": 2,
+            "b_only": 0,
+            "n_discordant": 2,
+            "method": "exact_binomial",
+            "statistic": 0.0,
+            "p_value": 0.5
+          },
+          "bootstrap_diff_ci_95": {
+            "mean_diff": 0.047619,
+            "ci_low": 0.0,
+            "ci_high": 0.119048,
+            "mean_diff_pct": 4.7619,
+            "ci_low_pct": 0.0,
+            "ci_high_pct": 11.9048
+          }
+        },
+        "D6_vs_D4_Output_Encoding": {
+          "n_pairs": 42,
+          "mcnemar": {
+            "b": 17,
+            "c": 0,
+            "a_only": 17,
+            "b_only": 0,
+            "n_discordant": 17,
+            "method": "exact_binomial",
+            "statistic": 0.0,
+            "p_value": 1.52587890625e-05
+          },
+          "bootstrap_diff_ci_95": {
+            "mean_diff": 0.404762,
+            "ci_low": 0.261905,
+            "ci_high": 0.571429,
+            "mean_diff_pct": 40.4762,
+            "ci_low_pct": 26.1905,
+            "ci_high_pct": 57.1429
+          }
+        },
+        "D6_vs_D5_Trusted_Types_Strict": {
+          "n_pairs": 42,
+          "mcnemar": {
+            "b": 18,
+            "c": 0,
+            "a_only": 18,
+            "b_only": 0,
+            "n_discordant": 18,
+            "method": "exact_binomial",
+            "statistic": 0.0,
+            "p_value": 7.62939453125e-06
+          },
+          "bootstrap_diff_ci_95": {
+            "mean_diff": 0.428571,
+            "ci_low": 0.285714,
+            "ci_high": 0.571429,
+            "mean_diff_pct": 42.8571,
+            "ci_low_pct": 28.5714,
+            "ci_high_pct": 57.1429
+          }
+        }
+      },
+      "ablation": [
+        {
+          "defense": "D0_Baseline",
+          "blocked_rate_pct": 4.7619,
+          "delta_vs_baseline_pct": 0.0,
+          "delta_vs_prev_pct": 0.0,
+          "breakage_rate_pct": 16.6667,
+          "f1_security_utility_pct": 8.6957
+        },
+        {
+          "defense": "D3_CSP_L3_StrictDynamic",
+          "blocked_rate_pct": 95.2381,
+          "delta_vs_baseline_pct": 90.4762,
+          "delta_vs_prev_pct": 90.4762,
+          "breakage_rate_pct": 33.3333,
+          "f1_security_utility_pct": 93.0233
+        },
+        {
+          "defense": "D4_Output_Encoding",
+          "blocked_rate_pct": 59.5238,
+          "delta_vs_baseline_pct": 54.7619,
+          "delta_vs_prev_pct": -35.7143,
+          "breakage_rate_pct": 0.0,
+          "f1_security_utility_pct": 74.6269
+        },
+        {
+          "defense": "D5_Trusted_Types_Strict",
+          "blocked_rate_pct": 57.1429,
+          "delta_vs_baseline_pct": 52.381,
+          "delta_vs_prev_pct": -2.3809,
+          "breakage_rate_pct": 75.0,
+          "f1_security_utility_pct": 64.0
+        },
+        {
+          "defense": "D6",
+          "blocked_rate_pct": 100.0,
+          "delta_vs_baseline_pct": 95.2381,
+          "delta_vs_prev_pct": 42.8571,
+          "breakage_rate_pct": 8.3333,
+          "f1_security_utility_pct": 98.8235
+        }
+      ]
+    },
+    "dataset_c_portswigger_csp": {
+      "csv_path": "D:\\AT&HTTT\\giua ki\\owasp_juiceshop_csp_lab_ban_chay_nhanh\\owasp_juiceshop_csp_lab\\dataset_c_experimental_results.csv",
+      "seeds": [
+        42,
+        100,
+        2026
+      ],
+      "reference_seed": 42,
+      "n_unique_attacks": 42,
+      "n_unique_regressions": 12,
+      "defenses": {
+        "D0_Baseline": {
+          "blocked_count": "0/42",
+          "blocked_rate_mean_pct": 0.0,
+          "blocked_rate_std_pct": 0.0,
+          "blocked_wilson_ci_95_pct": [
+            0.0,
+            8.3802
+          ],
+          "breakage_count": "2/12",
+          "breakage_rate_mean_pct": 16.6667,
+          "breakage_rate_std_pct": 0.0,
+          "breakage_wilson_ci_95_pct": [
+            4.6964,
+            44.8036
+          ],
+          "f1_security_utility_mean_pct": 0.0,
+          "f1_security_utility_std_pct": 0.0
+        },
+        "D3_CSP_L3_StrictDynamic": {
+          "blocked_count": "39/42",
+          "blocked_rate_mean_pct": 92.8571,
+          "blocked_rate_std_pct": 0.0,
+          "blocked_wilson_ci_95_pct": [
+            80.9903,
+            97.541
+          ],
+          "breakage_count": "3/12",
+          "breakage_rate_mean_pct": 25.0,
+          "breakage_rate_std_pct": 0.0,
+          "breakage_wilson_ci_95_pct": [
+            8.894,
+            53.231
+          ],
+          "f1_security_utility_mean_pct": 92.8571,
+          "f1_security_utility_std_pct": 0.0
+        },
+        "D4_Output_Encoding": {
+          "blocked_count": "24/42",
+          "blocked_rate_mean_pct": 57.1429,
+          "blocked_rate_std_pct": 0.0,
+          "blocked_wilson_ci_95_pct": [
+            42.206,
+            70.8826
+          ],
+          "breakage_count": "0/12",
+          "breakage_rate_mean_pct": 0.0,
+          "breakage_rate_std_pct": 0.0,
+          "breakage_wilson_ci_95_pct": [
+            0.0,
+            24.2501
+          ],
+          "f1_security_utility_mean_pct": 72.7273,
+          "f1_security_utility_std_pct": 0.0
+        },
+        "D5_Trusted_Types_Strict": {
+          "blocked_count": "22/42",
+          "blocked_rate_mean_pct": 52.381,
+          "blocked_rate_std_pct": 0.0,
+          "blocked_wilson_ci_95_pct": [
+            37.7222,
+            66.6406
+          ],
+          "breakage_count": "11/12",
+          "breakage_rate_mean_pct": 91.6667,
+          "breakage_rate_std_pct": 0.0,
+          "breakage_wilson_ci_95_pct": [
+            64.6114,
+            98.5135
+          ],
+          "f1_security_utility_mean_pct": 58.6667,
+          "f1_security_utility_std_pct": 0.0
+        },
+        "D6": {
+          "blocked_count": "42/42",
+          "blocked_rate_mean_pct": 100.0,
+          "blocked_rate_std_pct": 0.0,
+          "blocked_wilson_ci_95_pct": [
+            91.6198,
+            100.0
+          ],
+          "breakage_count": "3/12",
+          "breakage_rate_mean_pct": 25.0,
+          "breakage_rate_std_pct": 0.0,
+          "breakage_wilson_ci_95_pct": [
+            8.894,
+            53.231
+          ],
+          "f1_security_utility_mean_pct": 96.5517,
+          "f1_security_utility_std_pct": 0.0
+        },
+        "D1_CSP_L1_Allowlist": {
+          "blocked_count": "6/42",
+          "blocked_rate_mean_pct": 14.2857,
+          "blocked_rate_std_pct": 0.0,
+          "blocked_wilson_ci_95_pct": [
+            6.7159,
+            27.8414
+          ],
+          "breakage_count": "3/12",
+          "breakage_rate_mean_pct": 25.0,
+          "breakage_rate_std_pct": 0.0,
+          "breakage_wilson_ci_95_pct": [
+            8.894,
+            53.231
+          ],
+          "f1_security_utility_mean_pct": 23.5294,
+          "f1_security_utility_std_pct": 0.0
+        },
+        "D2_CSP_L2_Nonce": {
+          "blocked_count": "36/42",
+          "blocked_rate_mean_pct": 85.7143,
+          "blocked_rate_std_pct": 0.0,
+          "blocked_wilson_ci_95_pct": [
+            72.1586,
+            93.2841
+          ],
+          "breakage_count": "3/12",
+          "breakage_rate_mean_pct": 25.0,
+          "breakage_rate_std_pct": 0.0,
+          "breakage_wilson_ci_95_pct": [
+            8.894,
+            53.231
+          ],
+          "f1_security_utility_mean_pct": 88.8889,
+          "f1_security_utility_std_pct": 0.0
+        }
+      },
+      "paired_comparisons": {
+        "D6_vs_D3_CSP_L3_StrictDynamic": {
+          "n_pairs": 42,
+          "mcnemar": {
+            "b": 3,
+            "c": 0,
+            "a_only": 3,
+            "b_only": 0,
+            "n_discordant": 3,
+            "method": "exact_binomial",
+            "statistic": 0.0,
+            "p_value": 0.25
+          },
+          "bootstrap_diff_ci_95": {
+            "mean_diff": 0.071429,
+            "ci_low": 0.0,
+            "ci_high": 0.166667,
+            "mean_diff_pct": 7.1429,
+            "ci_low_pct": 0.0,
+            "ci_high_pct": 16.6667
+          }
+        },
+        "D6_vs_D4_Output_Encoding": {
+          "n_pairs": 42,
+          "mcnemar": {
+            "b": 18,
+            "c": 0,
+            "a_only": 18,
+            "b_only": 0,
+            "n_discordant": 18,
+            "method": "exact_binomial",
+            "statistic": 0.0,
+            "p_value": 7.62939453125e-06
+          },
+          "bootstrap_diff_ci_95": {
+            "mean_diff": 0.428571,
+            "ci_low": 0.285714,
+            "ci_high": 0.595238,
+            "mean_diff_pct": 42.8571,
+            "ci_low_pct": 28.5714,
+            "ci_high_pct": 59.5238
+          }
+        },
+        "D6_vs_D5_Trusted_Types_Strict": {
+          "n_pairs": 42,
+          "mcnemar": {
+            "b": 20,
+            "c": 0,
+            "a_only": 20,
+            "b_only": 0,
+            "n_discordant": 20,
+            "method": "exact_binomial",
+            "statistic": 0.0,
+            "p_value": 1.9073486328125e-06
+          },
+          "bootstrap_diff_ci_95": {
+            "mean_diff": 0.47619,
+            "ci_low": 0.333333,
+            "ci_high": 0.619048,
+            "mean_diff_pct": 47.619,
+            "ci_low_pct": 33.3333,
+            "ci_high_pct": 61.9048
+          }
+        }
+      },
+      "ablation": [
+        {
+          "defense": "D0_Baseline",
+          "blocked_rate_pct": 0.0,
+          "delta_vs_baseline_pct": 0.0,
+          "delta_vs_prev_pct": 0.0,
+          "breakage_rate_pct": 16.6667,
+          "f1_security_utility_pct": 0.0
+        },
+        {
+          "defense": "D3_CSP_L3_StrictDynamic",
+          "blocked_rate_pct": 92.8571,
+          "delta_vs_baseline_pct": 92.8571,
+          "delta_vs_prev_pct": 92.8571,
+          "breakage_rate_pct": 25.0,
+          "f1_security_utility_pct": 92.8571
+        },
+        {
+          "defense": "D4_Output_Encoding",
+          "blocked_rate_pct": 57.1429,
+          "delta_vs_baseline_pct": 57.1429,
+          "delta_vs_prev_pct": -35.7142,
+          "breakage_rate_pct": 0.0,
+          "f1_security_utility_pct": 72.7273
+        },
+        {
+          "defense": "D5_Trusted_Types_Strict",
+          "blocked_rate_pct": 52.381,
+          "delta_vs_baseline_pct": 52.381,
+          "delta_vs_prev_pct": -4.7619,
+          "breakage_rate_pct": 91.6667,
+          "f1_security_utility_pct": 58.6667
+        },
+        {
+          "defense": "D6",
+          "blocked_rate_pct": 100.0,
+          "delta_vs_baseline_pct": 100.0,
+          "delta_vs_prev_pct": 47.619,
+          "breakage_rate_pct": 25.0,
+          "f1_security_utility_pct": 96.5517
+        }
+      ]
+    }
+  }
+}

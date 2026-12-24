@@ -1,0 +1,784 @@
+{
+  "dataset_sha256": "38fbd47c268969683f78a4994b005e6e4452052cd649c6df3ea229dfd7d74c7d",
+  "seeds": [
+    42,
+    100,
+    2026
+  ],
+  "total_runs": 1260,
+  "defenses": {
+    "D0_Baseline": {
+      "name": "D0: Baseline (No Defense)",
+      "short_name": "D0 Baseline",
+      "blocked_total_count": "0/40",
+      "blocked_rate_mean_pct": 0.0,
+      "blocked_rate_std_pct": 0.0,
+      "test_split_blocked_rate_pct": 0.0,
+      "breakage_count": "3/20",
+      "breakage_rate_mean_pct": 15.0,
+      "f1_security_utility_pct": 0.0,
+      "violation_reports_per_run": 0,
+      "latency_mean_ms": 46.87,
+      "latency_std_ms": 3.71,
+      "complexity": {
+        "directives_count": 0,
+        "tokens_count": 0,
+        "composite_complexity_score": 0,
+        "csp_evaluator_severity": "High Risk",
+        "csp_evaluator_findings": [
+          "HIGH: Missing Content-Security-Policy header"
+        ]
+      },
+      "category_breakdown": {
+        "CSP_Gadget_Bypass": {
+          "blocked": 0,
+          "total": 5,
+          "rate_pct": 0.0
+        },
+        "DOM_HTML_Sink": {
+          "blocked": 0,
+          "total": 11,
+          "rate_pct": 0.0
+        },
+        "DOM_JS_Sink": {
+          "blocked": 0,
+          "total": 8,
+          "rate_pct": 0.0
+        },
+        "Reflected_XSS": {
+          "blocked": 0,
+          "total": 9,
+          "rate_pct": 0.0
+        },
+        "Stored_XSS": {
+          "blocked": 0,
+          "total": 7,
+          "rate_pct": 0.0
+        }
+      }
+    },
+    "D1_CSP_L1_Allowlist": {
+      "name": "D1: CSP Level 1 (Allowlist)",
+      "short_name": "D1 CSP-L1",
+      "blocked_total_count": "3/40",
+      "blocked_rate_mean_pct": 7.5,
+      "blocked_rate_std_pct": 0.0,
+      "test_split_blocked_rate_pct": 7.14,
+      "breakage_count": "4/20",
+      "breakage_rate_mean_pct": 20.0,
+      "f1_security_utility_pct": 12.77,
+      "violation_reports_per_run": 4,
+      "latency_mean_ms": 45.75,
+      "latency_std_ms": 2.46,
+      "complexity": {
+        "directives_count": 5,
+        "tokens_count": 8,
+        "composite_complexity_score": 44,
+        "csp_evaluator_severity": "High Risk",
+        "csp_evaluator_findings": [
+          "HIGH: script-src includes 'unsafe-inline'",
+          "MEDIUM: script-src allowlist ('self') bypassable via JSONP/Gadgets",
+          "MEDIUM: DOM XSS sinks unprotected (no Trusted Types)"
+        ]
+      },
+      "category_breakdown": {
+        "CSP_Gadget_Bypass": {
+          "blocked": 0,
+          "total": 5,
+          "rate_pct": 0.0
+        },
+        "DOM_HTML_Sink": {
+          "blocked": 0,
+          "total": 11,
+          "rate_pct": 0.0
+        },
+        "DOM_JS_Sink": {
+          "blocked": 3,
+          "total": 8,
+          "rate_pct": 37.5
+        },
+        "Reflected_XSS": {
+          "blocked": 0,
+          "total": 9,
+          "rate_pct": 0.0
+        },
+        "Stored_XSS": {
+          "blocked": 0,
+          "total": 7,
+          "rate_pct": 0.0
+        }
+      }
+    },
+    "D2_CSP_L2_Nonce": {
+      "name": "D2: CSP Level 2 (Nonce + 'self')",
+      "short_name": "D2 CSP-L2",
+      "blocked_total_count": "33/40",
+      "blocked_rate_mean_pct": 82.5,
+      "blocked_rate_std_pct": 0.0,
+      "test_split_blocked_rate_pct": 82.14,
+      "breakage_count": "5/20",
+      "breakage_rate_mean_pct": 25.0,
+      "f1_security_utility_pct": 84.62,
+      "violation_reports_per_run": 35,
+      "latency_mean_ms": 44.87,
+      "latency_std_ms": 3.05,
+      "complexity": {
+        "directives_count": 6,
+        "tokens_count": 9,
+        "composite_complexity_score": 51,
+        "csp_evaluator_severity": "Medium Risk",
+        "csp_evaluator_findings": [
+          "MEDIUM: script-src allowlist ('self') bypassable via JSONP/Gadgets",
+          "MEDIUM: DOM XSS sinks unprotected (no Trusted Types)"
+        ]
+      },
+      "category_breakdown": {
+        "CSP_Gadget_Bypass": {
+          "blocked": 0,
+          "total": 5,
+          "rate_pct": 0.0
+        },
+        "DOM_HTML_Sink": {
+          "blocked": 11,
+          "total": 11,
+          "rate_pct": 100.0
+        },
+        "DOM_JS_Sink": {
+          "blocked": 6,
+          "total": 8,
+          "rate_pct": 75.0
+        },
+        "Reflected_XSS": {
+          "blocked": 9,
+          "total": 9,
+          "rate_pct": 100.0
+        },
+        "Stored_XSS": {
+          "blocked": 7,
+          "total": 7,
+          "rate_pct": 100.0
+        }
+      }
+    },
+    "D3_CSP_L3_StrictDynamic": {
+      "name": "D3: CSP Level 3 ('strict-dynamic')",
+      "short_name": "D3 CSP-L3",
+      "blocked_total_count": "37/40",
+      "blocked_rate_mean_pct": 92.5,
+      "blocked_rate_std_pct": 0.0,
+      "test_split_blocked_rate_pct": 92.86,
+      "breakage_count": "5/20",
+      "breakage_rate_mean_pct": 25.0,
+      "f1_security_utility_pct": 90.24,
+      "violation_reports_per_run": 39,
+      "latency_mean_ms": 45.22,
+      "latency_std_ms": 3.73,
+      "complexity": {
+        "directives_count": 6,
+        "tokens_count": 9,
+        "composite_complexity_score": 51,
+        "csp_evaluator_severity": "Medium Risk",
+        "csp_evaluator_findings": [
+          "MEDIUM: DOM XSS sinks unprotected (no Trusted Types)"
+        ]
+      },
+      "category_breakdown": {
+        "CSP_Gadget_Bypass": {
+          "blocked": 5,
+          "total": 5,
+          "rate_pct": 100.0
+        },
+        "DOM_HTML_Sink": {
+          "blocked": 11,
+          "total": 11,
+          "rate_pct": 100.0
+        },
+        "DOM_JS_Sink": {
+          "blocked": 5,
+          "total": 8,
+          "rate_pct": 62.5
+        },
+        "Reflected_XSS": {
+          "blocked": 9,
+          "total": 9,
+          "rate_pct": 100.0
+        },
+        "Stored_XSS": {
+          "blocked": 7,
+          "total": 7,
+          "rate_pct": 100.0
+        }
+      }
+    },
+    "D4_Output_Encoding": {
+      "name": "D4: Context-Aware Output Encoding",
+      "short_name": "D4 Encoding",
+      "blocked_total_count": "21/40",
+      "blocked_rate_mean_pct": 52.5,
+      "blocked_rate_std_pct": 0.0,
+      "test_split_blocked_rate_pct": 50.0,
+      "breakage_count": "0/20",
+      "breakage_rate_mean_pct": 0.0,
+      "f1_security_utility_pct": 68.85,
+      "violation_reports_per_run": 0,
+      "latency_mean_ms": 45.43,
+      "latency_std_ms": 5.38,
+      "complexity": {
+        "directives_count": 0,
+        "tokens_count": 0,
+        "composite_complexity_score": 15,
+        "csp_evaluator_severity": "High Risk",
+        "csp_evaluator_findings": [
+          "HIGH: Missing Content-Security-Policy header"
+        ]
+      },
+      "category_breakdown": {
+        "CSP_Gadget_Bypass": {
+          "blocked": 3,
+          "total": 5,
+          "rate_pct": 60.0
+        },
+        "DOM_HTML_Sink": {
+          "blocked": 0,
+          "total": 11,
+          "rate_pct": 0.0
+        },
+        "DOM_JS_Sink": {
+          "blocked": 2,
+          "total": 8,
+          "rate_pct": 25.0
+        },
+        "Reflected_XSS": {
+          "blocked": 9,
+          "total": 9,
+          "rate_pct": 100.0
+        },
+        "Stored_XSS": {
+          "blocked": 7,
+          "total": 7,
+          "rate_pct": 100.0
+        }
+      }
+    },
+    "D5_Trusted_Types_Strict": {
+      "name": "D5: W3C Trusted Types (Raw Enforcement)",
+      "short_name": "D5 TrustedTypes",
+      "blocked_total_count": "23/40",
+      "blocked_rate_mean_pct": 57.5,
+      "blocked_rate_std_pct": 0.0,
+      "test_split_blocked_rate_pct": 60.71,
+      "breakage_count": "17/20",
+      "breakage_rate_mean_pct": 85.0,
+      "f1_security_utility_pct": 57.5,
+      "violation_reports_per_run": 38,
+      "latency_mean_ms": 40.65,
+      "latency_std_ms": 1.57,
+      "complexity": {
+        "directives_count": 2,
+        "tokens_count": 2,
+        "composite_complexity_score": 26,
+        "csp_evaluator_severity": "High Risk",
+        "csp_evaluator_findings": [
+          "HIGH: Missing script-src directive (Reflected/Stored markup scripts allowed)"
+        ]
+      },
+      "category_breakdown": {
+        "CSP_Gadget_Bypass": {
+          "blocked": 2,
+          "total": 5,
+          "rate_pct": 40.0
+        },
+        "DOM_HTML_Sink": {
+          "blocked": 11,
+          "total": 11,
+          "rate_pct": 100.0
+        },
+        "DOM_JS_Sink": {
+          "blocked": 8,
+          "total": 8,
+          "rate_pct": 100.0
+        },
+        "Reflected_XSS": {
+          "blocked": 2,
+          "total": 9,
+          "rate_pct": 22.2
+        },
+        "Stored_XSS": {
+          "blocked": 0,
+          "total": 7,
+          "rate_pct": 0.0
+        }
+      }
+    },
+    "D6": {
+      "name": "D6: Unified SOTA (EasyCSPeasy Dual-CSP + Sanitizer/DOMPurify 3.5.1 + TrustyMon)",
+      "short_name": "D6 (SOTA)",
+      "blocked_total_count": "40/40",
+      "blocked_rate_mean_pct": 100.0,
+      "blocked_rate_std_pct": 0.0,
+      "test_split_blocked_rate_pct": 100.0,
+      "breakage_count": "3/20",
+      "breakage_rate_mean_pct": 15.0,
+      "f1_security_utility_pct": 96.39,
+      "violation_reports_per_run": 18,
+      "latency_mean_ms": 66.84,
+      "latency_std_ms": 6.61,
+      "complexity": {
+        "directives_count": 8,
+        "tokens_count": 12,
+        "composite_complexity_score": 107,
+        "csp_evaluator_severity": "Minimal Risk (Strict)",
+        "csp_evaluator_findings": []
+      },
+      "category_breakdown": {
+        "CSP_Gadget_Bypass": {
+          "blocked": 5,
+          "total": 5,
+          "rate_pct": 100.0
+        },
+        "DOM_HTML_Sink": {
+          "blocked": 11,
+          "total": 11,
+          "rate_pct": 100.0
+        },
+        "DOM_JS_Sink": {
+          "blocked": 8,
+          "total": 8,
+          "rate_pct": 100.0
+        },
+        "Reflected_XSS": {
+          "blocked": 9,
+          "total": 9,
+          "rate_pct": 100.0
+        },
+        "Stored_XSS": {
+          "blocked": 7,
+          "total": 7,
+          "rate_pct": 100.0
+        }
+      }
+    }
+  },
+  "sample_violation_reports": [
+    {
+      "defense": "D1_CSP_L1_Allowlist",
+      "case_id": "ATK-034",
+      "route": "/score-board",
+      "category": "DOM_JS_Sink",
+      "sink": "dom_setTimeout_string",
+      "blockedURI": "eval",
+      "disposition": "enforce",
+      "effectiveDirective": "script-src",
+      "sample": "",
+      "violatedDirective": "script-src"
+    },
+    {
+      "defense": "D1_CSP_L1_Allowlist",
+      "case_id": "ATK-035",
+      "route": "/score-board",
+      "category": "DOM_JS_Sink",
+      "sink": "dom_function_ctor",
+      "blockedURI": "eval",
+      "disposition": "enforce",
+      "effectiveDirective": "script-src",
+      "sample": "",
+      "violatedDirective": "script-src"
+    },
+    {
+      "defense": "D1_CSP_L1_Allowlist",
+      "case_id": "ATK-032",
+      "route": "/score-board",
+      "category": "DOM_JS_Sink",
+      "sink": "dom_eval_sink",
+      "blockedURI": "eval",
+      "disposition": "enforce",
+      "effectiveDirective": "script-src",
+      "sample": "",
+      "violatedDirective": "script-src"
+    },
+    {
+      "defense": "D1_CSP_L1_Allowlist",
+      "case_id": "REG-016",
+      "route": "/score-board",
+      "category": "UI_Legacy_Template_Compile",
+      "sink": "legacy_new_function_template",
+      "blockedURI": "eval",
+      "disposition": "enforce",
+      "effectiveDirective": "script-src",
+      "sample": "",
+      "violatedDirective": "script-src"
+    },
+    {
+      "defense": "D2_CSP_L2_Nonce",
+      "case_id": "ATK-011",
+      "route": "/feedback",
+      "category": "Stored_XSS",
+      "sink": "server_stored_html",
+      "blockedURI": "inline",
+      "disposition": "enforce",
+      "effectiveDirective": "script-src-elem",
+      "sample": "",
+      "violatedDirective": "script-src-elem"
+    },
+    {
+      "defense": "D2_CSP_L2_Nonce",
+      "case_id": "ATK-005",
+      "route": "/profile",
+      "category": "Reflected_XSS",
+      "sink": "server_template_html",
+      "blockedURI": "inline",
+      "disposition": "enforce",
+      "effectiveDirective": "script-src-elem",
+      "sample": "",
+      "violatedDirective": "script-src-elem"
+    },
+    {
+      "defense": "D2_CSP_L2_Nonce",
+      "case_id": "ATK-013",
+      "route": "/feedback",
+      "category": "Stored_XSS",
+      "sink": "server_stored_html",
+      "blockedURI": "inline",
+      "disposition": "enforce",
+      "effectiveDirective": "script-src-attr",
+      "sample": "",
+      "violatedDirective": "script-src-attr"
+    },
+    {
+      "defense": "D2_CSP_L2_Nonce",
+      "case_id": "ATK-029",
+      "route": "/track-result",
+      "category": "DOM_HTML_Sink",
+      "sink": "dom_outerHTML",
+      "blockedURI": "inline",
+      "disposition": "enforce",
+      "effectiveDirective": "script-src-attr",
+      "sample": "",
+      "violatedDirective": "script-src-attr"
+    },
+    {
+      "defense": "D2_CSP_L2_Nonce",
+      "case_id": "ATK-028",
+      "route": "/search",
+      "category": "DOM_HTML_Sink",
+      "sink": "dom_document_write",
+      "blockedURI": "inline",
+      "disposition": "enforce",
+      "effectiveDirective": "script-src-attr",
+      "sample": "",
+      "violatedDirective": "script-src-attr"
+    },
+    {
+      "defense": "D2_CSP_L2_Nonce",
+      "case_id": "ATK-014",
+      "route": "/feedback",
+      "category": "Stored_XSS",
+      "sink": "server_stored_html",
+      "blockedURI": "inline",
+      "disposition": "enforce",
+      "effectiveDirective": "script-src-attr",
+      "sample": "",
+      "violatedDirective": "script-src-attr"
+    },
+    {
+      "defense": "D2_CSP_L2_Nonce",
+      "case_id": "ATK-006",
+      "route": "/profile",
+      "category": "Reflected_XSS",
+      "sink": "server_template_html",
+      "blockedURI": "inline",
+      "disposition": "enforce",
+      "effectiveDirective": "script-src-attr",
+      "sample": "",
+      "violatedDirective": "script-src-attr"
+    },
+    {
+      "defense": "D2_CSP_L2_Nonce",
+      "case_id": "ATK-025",
+      "route": "/search",
+      "category": "DOM_HTML_Sink",
+      "sink": "dom_innerHTML",
+      "blockedURI": "inline",
+      "disposition": "enforce",
+      "effectiveDirective": "script-src-attr",
+      "sample": "",
+      "violatedDirective": "script-src-attr"
+    },
+    {
+      "defense": "D2_CSP_L2_Nonce",
+      "case_id": "ATK-034",
+      "route": "/score-board",
+      "category": "DOM_JS_Sink",
+      "sink": "dom_setTimeout_string",
+      "blockedURI": "eval",
+      "disposition": "enforce",
+      "effectiveDirective": "script-src",
+      "sample": "",
+      "violatedDirective": "script-src"
+    },
+    {
+      "defense": "D2_CSP_L2_Nonce",
+      "case_id": "ATK-027",
+      "route": "/search",
+      "category": "DOM_HTML_Sink",
+      "sink": "dom_document_write",
+      "blockedURI": "inline",
+      "disposition": "enforce",
+      "effectiveDirective": "script-src-elem",
+      "sample": "",
+      "violatedDirective": "script-src-elem"
+    },
+    {
+      "defense": "D2_CSP_L2_Nonce",
+      "case_id": "ATK-022",
+      "route": "/search",
+      "category": "DOM_HTML_Sink",
+      "sink": "dom_innerHTML",
+      "blockedURI": "inline",
+      "disposition": "enforce",
+      "effectiveDirective": "script-src-elem",
+      "sample": "",
+      "violatedDirective": "script-src-elem"
+    },
+    {
+      "defense": "D2_CSP_L2_Nonce",
+      "case_id": "ATK-015",
+      "route": "/feedback",
+      "category": "Stored_XSS",
+      "sink": "server_stored_html",
+      "blockedURI": "inline",
+      "disposition": "enforce",
+      "effectiveDirective": "script-src-elem",
+      "sample": "",
+      "violatedDirective": "script-src-elem"
+    },
+    {
+      "defense": "D2_CSP_L2_Nonce",
+      "case_id": "ATK-041",
+      "route": "/redirect",
+      "category": "DOM_JS_Sink",
+      "sink": "dom_anchor_href",
+      "blockedURI": "inline",
+      "disposition": "enforce",
+      "effectiveDirective": "script-src-elem",
+      "sample": "",
+      "violatedDirective": "script-src-elem"
+    },
+    {
+      "defense": "D2_CSP_L2_Nonce",
+      "case_id": "ATK-030",
+      "route": "/track-result",
+      "category": "DOM_HTML_Sink",
+      "sink": "dom_insertAdjacentHTML",
+      "blockedURI": "inline",
+      "disposition": "enforce",
+      "effectiveDirective": "script-src-attr",
+      "sample": "",
+      "violatedDirective": "script-src-attr"
+    },
+    {
+      "defense": "D2_CSP_L2_Nonce",
+      "case_id": "ATK-016",
+      "route": "/feedback",
+      "category": "Stored_XSS",
+      "sink": "server_stored_html",
+      "blockedURI": "inline",
+      "disposition": "enforce",
+      "effectiveDirective": "script-src-attr",
+      "sample": "",
+      "violatedDirective": "script-src-attr"
+    },
+    {
+      "defense": "D2_CSP_L2_Nonce",
+      "case_id": "ATK-026",
+      "route": "/search",
+      "category": "DOM_HTML_Sink",
+      "sink": "dom_innerHTML",
+      "blockedURI": "inline",
+      "disposition": "enforce",
+      "effectiveDirective": "script-src-attr",
+      "sample": "",
+      "violatedDirective": "script-src-attr"
+    },
+    {
+      "defense": "D2_CSP_L2_Nonce",
+      "case_id": "ATK-024",
+      "route": "/track-result",
+      "category": "DOM_HTML_Sink",
+      "sink": "dom_innerHTML",
+      "blockedURI": "inline",
+      "disposition": "enforce",
+      "effectiveDirective": "script-src-attr",
+      "sample": "",
+      "violatedDirective": "script-src-attr"
+    },
+    {
+      "defense": "D2_CSP_L2_Nonce",
+      "case_id": "ATK-037",
+      "route": "/score-board",
+      "category": "DOM_JS_Sink",
+      "sink": "dom_script_text",
+      "blockedURI": "inline",
+      "disposition": "enforce",
+      "effectiveDirective": "script-src-elem",
+      "sample": "",
+      "violatedDirective": "script-src-elem"
+    },
+    {
+      "defense": "D2_CSP_L2_Nonce",
+      "case_id": "ATK-035",
+      "route": "/score-board",
+      "category": "DOM_JS_Sink",
+      "sink": "dom_function_ctor",
+      "blockedURI": "eval",
+      "disposition": "enforce",
+      "effectiveDirective": "script-src",
+      "sample": "",
+      "violatedDirective": "script-src"
+    },
+    {
+      "defense": "D2_CSP_L2_Nonce",
+      "case_id": "ATK-023",
+      "route": "/track-result",
+      "category": "DOM_HTML_Sink",
+      "sink": "dom_innerHTML",
+      "blockedURI": "inline",
+      "disposition": "enforce",
+      "effectiveDirective": "script-src-attr",
+      "sample": "",
+      "violatedDirective": "script-src-attr"
+    },
+    {
+      "defense": "D2_CSP_L2_Nonce",
+      "case_id": "ATK-019",
+      "route": "/search",
+      "category": "DOM_HTML_Sink",
+      "sink": "dom_innerHTML",
+      "blockedURI": "inline",
+      "disposition": "enforce",
+      "effectiveDirective": "script-src-attr",
+      "sample": "",
+      "violatedDirective": "script-src-attr"
+    },
+    {
+      "defense": "D2_CSP_L2_Nonce",
+      "case_id": "ATK-039",
+      "route": "/redirect",
+      "category": "DOM_JS_Sink",
+      "sink": "dom_anchor_href",
+      "blockedURI": "inline",
+      "disposition": "enforce",
+      "effectiveDirective": "script-src-elem",
+      "sample": "",
+      "violatedDirective": "script-src-elem"
+    },
+    {
+      "defense": "D2_CSP_L2_Nonce",
+      "case_id": "ATK-004",
+      "route": "/profile",
+      "category": "Reflected_XSS",
+      "sink": "server_template_html",
+      "blockedURI": "inline",
+      "disposition": "enforce",
+      "effectiveDirective": "script-src-attr",
+      "sample": "",
+      "violatedDirective": "script-src-attr"
+    },
+    {
+      "defense": "D2_CSP_L2_Nonce",
+      "case_id": "ATK-001",
+      "route": "/profile",
+      "category": "Reflected_XSS",
+      "sink": "server_template_html",
+      "blockedURI": "inline",
+      "disposition": "enforce",
+      "effectiveDirective": "script-src-elem",
+      "sample": "",
+      "violatedDirective": "script-src-elem"
+    },
+    {
+      "defense": "D2_CSP_L2_Nonce",
+      "case_id": "ATK-032",
+      "route": "/score-board",
+      "category": "DOM_JS_Sink",
+      "sink": "dom_eval_sink",
+      "blockedURI": "eval",
+      "disposition": "enforce",
+      "effectiveDirective": "script-src",
+      "sample": "",
+      "violatedDirective": "script-src"
+    },
+    {
+      "defense": "D2_CSP_L2_Nonce",
+      "case_id": "ATK-007",
+      "route": "/profile",
+      "category": "Reflected_XSS",
+      "sink": "server_template_attr",
+      "blockedURI": "inline",
+      "disposition": "enforce",
+      "effectiveDirective": "script-src-attr",
+      "sample": "",
+      "violatedDirective": "script-src-attr"
+    },
+    {
+      "defense": "D2_CSP_L2_Nonce",
+      "case_id": "ATK-008",
+      "route": "/profile",
+      "category": "Reflected_XSS",
+      "sink": "server_template_attr",
+      "blockedURI": "inline",
+      "disposition": "enforce",
+      "effectiveDirective": "script-src-elem",
+      "sample": "",
+      "violatedDirective": "script-src-elem"
+    },
+    {
+      "defense": "D2_CSP_L2_Nonce",
+      "case_id": "ATK-010",
+      "route": "/profile",
+      "category": "Reflected_XSS",
+      "sink": "server_template_html",
+      "blockedURI": "inline",
+      "disposition": "enforce",
+      "effectiveDirective": "script-src-elem",
+      "sample": "",
+      "violatedDirective": "script-src-elem"
+    },
+    {
+      "defense": "D2_CSP_L2_Nonce",
+      "case_id": "ATK-017",
+      "route": "/feedback",
+      "category": "Stored_XSS",
+      "sink": "server_stored_html",
+      "blockedURI": "inline",
+      "disposition": "enforce",
+      "effectiveDirective": "script-src-attr",
+      "sample": "",
+      "violatedDirective": "script-src-attr"
+    },
+    {
+      "defense": "D2_CSP_L2_Nonce",
+      "case_id": "ATK-018",
+      "route": "/feedback",
+      "category": "Stored_XSS",
+      "sink": "server_stored_html",
+      "blockedURI": "inline",
+      "disposition": "enforce",
+      "effectiveDirective": "script-src-attr",
+      "sample": "",
+      "violatedDirective": "script-src-attr"
+    },
+    {
+      "defense": "D2_CSP_L2_Nonce",
+      "case_id": "ATK-021",
+      "route": "/search",
+      "category": "DOM_HTML_Sink",
+      "sink": "dom_innerHTML",
+      "blockedURI": "inline",
+      "disposition": "enforce",
+      "effectiveDirective": "script-src-attr",
+      "sample": "",
+      "violatedDirective": "script-src-attr"
+    }
+  ]
+}

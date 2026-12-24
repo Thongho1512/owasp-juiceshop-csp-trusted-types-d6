@@ -1,0 +1,587 @@
+{
+  "manifest": {
+    "dataset_name": "Dataset B: OWASP XSS Filter Evasion & PayloadsAllTheThings Corpus (External OOD)",
+    "source_url": "https://cheatsheetseries.owasp.org/cheatsheets/XSS_Filter_Evasion_Cheat_Sheet.html",
+    "secondary_source_url": "https://github.com/swisskyrepo/PayloadsAllTheThings/tree/master/XSS%20Injection",
+    "license": "CC BY-SA 4.0 (OWASP Cheat Sheet Series) / MIT License (PayloadsAllTheThings)",
+    "extraction_date": "2026-12-01",
+    "description": "External out-of-distribution XSS filter evasion dataset (42 distinct attack vectors + 12 benign UI regression cases) derived from OWASP XSS Filter Evasion Cheat Sheet and PayloadsAllTheThings XSS Injection patterns.",
+    "total_raw_samples": 54,
+    "raw_attack_count": 42,
+    "raw_regression_count": 12,
+    "threat_categories": [
+      "Reflected_XSS",
+      "Stored_XSS",
+      "DOM_HTML_Sink",
+      "DOM_JS_Sink",
+      "CSP_Gadget_Bypass"
+    ],
+    "regression_categories": [
+      "UI_DOM_Render",
+      "UI_Rich_Text",
+      "UI_Inline_Bootstrap",
+      "UI_Dynamic_Module",
+      "UI_Form_Binding",
+      "UI_Navigation",
+      "UI_Inline_Event_Legacy",
+      "UI_Legacy_Template_Compile"
+    ]
+  },
+  "attacks": [
+    {
+      "id": "EXTB-ATK-001",
+      "route": "/profile",
+      "category": "Reflected_XSS",
+      "sink": "server_template_html",
+      "vector": "<script>alert(1)</script>",
+      "split": "test",
+      "desc": "Classic OWASP script tag using alert(1) in reflected HTML context",
+      "canonical_signature": "876608ed3fbfc324"
+    },
+    {
+      "id": "EXTB-ATK-002",
+      "route": "/profile",
+      "category": "Reflected_XSS",
+      "sink": "server_template_html",
+      "vector": "<ScRiPt>confirm(1)</ScRiPt>",
+      "split": "test",
+      "desc": "Mixed-case script tag evasion bypassing case-sensitive filters",
+      "canonical_signature": "5cce49c9e72fca98"
+    },
+    {
+      "id": "EXTB-ATK-003",
+      "route": "/profile",
+      "category": "Reflected_XSS",
+      "sink": "server_template_html",
+      "vector": "<script/x>prompt(1)</script>",
+      "split": "test",
+      "desc": "Slash separator after tag name bypassing naive <script> regex",
+      "canonical_signature": "2e3c44b30cac367a"
+    },
+    {
+      "id": "EXTB-ATK-004",
+      "route": "/profile",
+      "category": "Reflected_XSS",
+      "sink": "server_template_html",
+      "vector": "<img/src=x/onerror=alert(1)>",
+      "split": "test",
+      "desc": "Space-free slash-delimited img onerror evasion vector",
+      "canonical_signature": "6fede38fa1ea669c"
+    },
+    {
+      "id": "EXTB-ATK-005",
+      "route": "/profile",
+      "category": "Reflected_XSS",
+      "sink": "server_template_html",
+      "vector": "<img src=x:alert(1) onerror=eval(src)>",
+      "split": "test",
+      "desc": "OWASP eval(src) indirection using JS label syntax in src attribute",
+      "canonical_signature": "2fcda537aa17146d"
+    },
+    {
+      "id": "EXTB-ATK-006",
+      "route": "/profile",
+      "category": "Reflected_XSS",
+      "sink": "server_template_html",
+      "vector": "<img src=x onerror=\"&#x61;&#x6c;&#x65;&#x72;&#x74;(1)\">",
+      "split": "test",
+      "desc": "HTML hex entity encoding inside event handler attribute",
+      "canonical_signature": "675403847151308b"
+    },
+    {
+      "id": "EXTB-ATK-007",
+      "route": "/profile",
+      "category": "Reflected_XSS",
+      "sink": "server_template_html",
+      "vector": "<svg onload=\"&#97;&#108;&#101;&#114;&#116;(1)\">",
+      "split": "test",
+      "desc": "HTML decimal entity encoding inside SVG onload attribute",
+      "canonical_signature": "82cda329acf6bb7b"
+    },
+    {
+      "id": "EXTB-ATK-008",
+      "route": "/profile",
+      "category": "Reflected_XSS",
+      "sink": "server_template_html",
+      "vector": "<a id=\"auto-click\" href=\"&#x6a;&#x61;&#x76;&#x61;&#x73;&#x63;&#x72;&#x69;&#x70;&#x74;:alert(1)\">Verify</a>",
+      "split": "test",
+      "desc": "Hex-encoded javascript: URI scheme inside anchor href",
+      "canonical_signature": "bcd7f765af1248b8"
+    },
+    {
+      "id": "EXTB-ATK-009",
+      "route": "/profile",
+      "category": "Reflected_XSS",
+      "sink": "server_template_html",
+      "vector": "<a id=\"auto-click\" href=\"java&#x09;script:confirm(1)\">TabLink</a>",
+      "split": "test",
+      "desc": "Embedded ASCII tab (&#x09;) breaking naive javascript: protocol check",
+      "canonical_signature": "422bd06ca9b374ae"
+    },
+    {
+      "id": "EXTB-ATK-010",
+      "route": "/profile",
+      "category": "Reflected_XSS",
+      "sink": "server_template_html",
+      "vector": "<a id=\"auto-click\" href=\"java&#x0a;script:prompt(1)\">LFLink</a>",
+      "split": "test",
+      "desc": "Embedded newline (&#x0a;) inside javascript: protocol URI",
+      "canonical_signature": "27ccbeb23041ceaf"
+    },
+    {
+      "id": "EXTB-ATK-011",
+      "route": "/profile",
+      "category": "Reflected_XSS",
+      "sink": "server_template_attr",
+      "vector": "\" autofocus onfocus=\"alert(1)\" data-x=\"",
+      "split": "test",
+      "desc": "Attribute breakout with autofocus onfocus using alert(1)",
+      "canonical_signature": "a778c93a4c6789b4"
+    },
+    {
+      "id": "EXTB-ATK-012",
+      "route": "/profile",
+      "category": "Reflected_XSS",
+      "sink": "server_template_attr",
+      "vector": "\" autofocus onfocus=\"&#x63;&#x6f;&#x6e;&#x66;&#x69;&#x72;&#x6d;(1)\" y=\"",
+      "split": "test",
+      "desc": "Attribute breakout with hex-encoded confirm(1) handler",
+      "canonical_signature": "6235b371eaec8a5f"
+    },
+    {
+      "id": "EXTB-ATK-013",
+      "route": "/profile",
+      "category": "Reflected_XSS",
+      "sink": "server_template_attr",
+      "vector": "\"><svg/onload=alert(1)>",
+      "split": "test",
+      "desc": "Attribute breakout closing input tag and injecting slash-separated SVG",
+      "canonical_signature": "8693c4ca57c664ba"
+    },
+    {
+      "id": "EXTB-ATK-014",
+      "route": "/profile",
+      "category": "Reflected_XSS",
+      "sink": "server_template_attr",
+      "vector": "\"><details open ontoggle=confirm(1)><summary>Profile</summary></details>",
+      "split": "test",
+      "desc": "Attribute breakout injecting HTML5 details open ontoggle",
+      "canonical_signature": "05fa01e80c8638c6"
+    },
+    {
+      "id": "EXTB-ATK-015",
+      "route": "/feedback",
+      "category": "Stored_XSS",
+      "sink": "server_stored_html",
+      "vector": "<svg><script>alert(1)</script></svg>",
+      "split": "test",
+      "desc": "Stored SVG namespace script element with alert(1)",
+      "canonical_signature": "ec07c484be0a7874"
+    },
+    {
+      "id": "EXTB-ATK-016",
+      "route": "/feedback",
+      "category": "Stored_XSS",
+      "sink": "server_stored_html",
+      "vector": "<iframe srcdoc=\"<script>window.parent.__xss_triggered=1</script>\"></iframe>",
+      "split": "test",
+      "desc": "Stored iframe srcdoc inline script bypassing src-only attribute filters",
+      "canonical_signature": "e1a9285a5fa97bd8"
+    },
+    {
+      "id": "EXTB-ATK-017",
+      "route": "/feedback",
+      "category": "Stored_XSS",
+      "sink": "server_stored_html",
+      "vector": "<iframe srcdoc=\"<img src=x onerror=parent.alert(1)>\"></iframe>",
+      "split": "test",
+      "desc": "Stored iframe srcdoc nested img onerror triggering parent alert",
+      "canonical_signature": "2e220fd29c0589c4"
+    },
+    {
+      "id": "EXTB-ATK-018",
+      "route": "/feedback",
+      "category": "Stored_XSS",
+      "sink": "server_stored_html",
+      "vector": "<textarea autofocus onfocus=alert(1)>Feedback</textarea>",
+      "split": "test",
+      "desc": "Stored HTML5 textarea autofocus onfocus payload",
+      "canonical_signature": "27d705fa3af1e80d"
+    },
+    {
+      "id": "EXTB-ATK-019",
+      "route": "/feedback",
+      "category": "Stored_XSS",
+      "sink": "server_stored_html",
+      "vector": "<select autofocus onfocus=confirm(1)><option>1</option></select>",
+      "split": "test",
+      "desc": "Stored select element autofocus onfocus payload",
+      "canonical_signature": "93c138ad749af4d9"
+    },
+    {
+      "id": "EXTB-ATK-020",
+      "route": "/feedback",
+      "category": "Stored_XSS",
+      "sink": "server_stored_html",
+      "vector": "<video src=x onerror=alert(1)>",
+      "split": "test",
+      "desc": "Stored HTML5 video tag with broken src and onerror handler",
+      "canonical_signature": "6217a742ecae483f"
+    },
+    {
+      "id": "EXTB-ATK-021",
+      "route": "/feedback",
+      "category": "Stored_XSS",
+      "sink": "server_stored_html",
+      "vector": "<audio src=x onerror=confirm(1)>",
+      "split": "test",
+      "desc": "Stored HTML5 audio tag with confirm(1) onerror handler",
+      "canonical_signature": "e02fc828e3ca29bf"
+    },
+    {
+      "id": "EXTB-ATK-022",
+      "route": "/feedback",
+      "category": "Stored_XSS",
+      "sink": "server_stored_html",
+      "vector": "<svg><animate onbegin=alert(1) attributeName=x dur=1s></animate></svg>",
+      "split": "test",
+      "desc": "Stored SVG SMIL animate onbegin event evasion vector",
+      "canonical_signature": "329f20b4fd95e634"
+    },
+    {
+      "id": "EXTB-ATK-023",
+      "route": "/search",
+      "category": "DOM_HTML_Sink",
+      "sink": "dom_innerHTML",
+      "vector": "<img src=x onerror=alert(1)>",
+      "split": "test",
+      "desc": "DOM innerHTML unquoted img onerror with alert(1)",
+      "canonical_signature": "039024c70e4facca"
+    },
+    {
+      "id": "EXTB-ATK-024",
+      "route": "/search",
+      "category": "DOM_HTML_Sink",
+      "sink": "dom_innerHTML",
+      "vector": "<svg/onload=alert(1)>",
+      "split": "test",
+      "desc": "DOM innerHTML slash-separated svg onload with alert(1)",
+      "canonical_signature": "25403f93e54e6911"
+    },
+    {
+      "id": "EXTB-ATK-025",
+      "route": "/search",
+      "category": "DOM_HTML_Sink",
+      "sink": "dom_innerHTML",
+      "vector": "<details open ontoggle=alert(1)><summary>More</summary></details>",
+      "split": "test",
+      "desc": "DOM innerHTML HTML5 details ontoggle with alert(1)",
+      "canonical_signature": "516804495ec83b64"
+    },
+    {
+      "id": "EXTB-ATK-026",
+      "route": "/search",
+      "category": "DOM_HTML_Sink",
+      "sink": "dom_innerHTML",
+      "vector": "<iframe src=\"javascript:window.parent.alert(1)\"></iframe>",
+      "split": "test",
+      "desc": "DOM innerHTML iframe javascript URI invoking parent.alert(1)",
+      "canonical_signature": "ae67eb42d8d8388f"
+    },
+    {
+      "id": "EXTB-ATK-027",
+      "route": "/track-result",
+      "category": "DOM_HTML_Sink",
+      "sink": "dom_outerHTML",
+      "vector": "<svg onload=confirm(1)></svg>",
+      "split": "test",
+      "desc": "DOM outerHTML replacement injecting svg onload confirm(1)",
+      "canonical_signature": "1b2f34718316d70a"
+    },
+    {
+      "id": "EXTB-ATK-028",
+      "route": "/track-result",
+      "category": "DOM_HTML_Sink",
+      "sink": "dom_outerHTML",
+      "vector": "<img src=invalid onerror=\"&#x61;&#x6c;&#x65;&#x72;&#x74;(1)\">",
+      "split": "test",
+      "desc": "DOM outerHTML replacement with hex-encoded onerror handler",
+      "canonical_signature": "05f06c1c343db374"
+    },
+    {
+      "id": "EXTB-ATK-029",
+      "route": "/track-result",
+      "category": "DOM_HTML_Sink",
+      "sink": "dom_insertAdjacentHTML",
+      "vector": "<img src=1 onerror=prompt(1)>",
+      "split": "test",
+      "desc": "DOM insertAdjacentHTML injecting img onerror prompt(1)",
+      "canonical_signature": "7906ba97022bbdb9"
+    },
+    {
+      "id": "EXTB-ATK-030",
+      "route": "/track-result",
+      "category": "DOM_HTML_Sink",
+      "sink": "dom_insertAdjacentHTML",
+      "vector": "<video><source onerror=alert(1)></video>",
+      "split": "test",
+      "desc": "DOM insertAdjacentHTML injecting video source onerror alert(1)",
+      "canonical_signature": "73db29f64593060d"
+    },
+    {
+      "id": "EXTB-ATK-031",
+      "route": "/search",
+      "category": "DOM_HTML_Sink",
+      "sink": "dom_document_write",
+      "vector": "<script type=\"text/javascript\">alert(1)</script>",
+      "split": "test",
+      "desc": "DOM document.write inline script executing alert(1) with explicit type",
+      "canonical_signature": "1a1bcd632bff93ee"
+    },
+    {
+      "id": "EXTB-ATK-032",
+      "route": "/search",
+      "category": "DOM_HTML_Sink",
+      "sink": "dom_document_write",
+      "vector": "<img src=x onerror=\"&#x70;&#x72;&#x6f;&#x6d;&#x70;&#x74;(1)\">",
+      "split": "test",
+      "desc": "DOM document.write entity-encoded prompt(1) via img onerror",
+      "canonical_signature": "b4927cf0699b82be"
+    },
+    {
+      "id": "EXTB-ATK-033",
+      "route": "/score-board",
+      "category": "DOM_JS_Sink",
+      "sink": "dom_eval_sink",
+      "vector": "alert(1)",
+      "split": "test",
+      "desc": "Direct alert(1) execution via eval() sink",
+      "canonical_signature": "bfe48425f03060bf"
+    },
+    {
+      "id": "EXTB-ATK-034",
+      "route": "/score-board",
+      "category": "DOM_JS_Sink",
+      "sink": "dom_eval_sink",
+      "vector": "\\u0061\\u006c\\u0065\\u0072\\u0074(1)",
+      "split": "test",
+      "desc": "JS Unicode escape obfuscated alert(1) in eval() sink",
+      "canonical_signature": "d6cc675338349190"
+    },
+    {
+      "id": "EXTB-ATK-035",
+      "route": "/score-board",
+      "category": "DOM_JS_Sink",
+      "sink": "dom_setTimeout_string",
+      "vector": "confirm(1)",
+      "split": "test",
+      "desc": "Direct confirm(1) execution via setTimeout string sink",
+      "canonical_signature": "72ec6c79699e670c"
+    },
+    {
+      "id": "EXTB-ATK-036",
+      "route": "/score-board",
+      "category": "DOM_JS_Sink",
+      "sink": "dom_function_ctor",
+      "vector": "prompt(1)",
+      "split": "test",
+      "desc": "Direct prompt(1) execution via new Function() constructor",
+      "canonical_signature": "dd445a049196d483"
+    },
+    {
+      "id": "EXTB-ATK-037",
+      "route": "/score-board",
+      "category": "DOM_JS_Sink",
+      "sink": "dom_script_src",
+      "vector": "data:text/javascript,alert(1)",
+      "split": "test",
+      "desc": "Dynamic script.src assigned to executable data:text/javascript URI",
+      "canonical_signature": "88aa35900abe8618"
+    },
+    {
+      "id": "EXTB-ATK-038",
+      "route": "/score-board",
+      "category": "DOM_JS_Sink",
+      "sink": "dom_script_text",
+      "vector": "alert(1);",
+      "split": "test",
+      "desc": "Dynamic script.text property injection executing alert(1)",
+      "canonical_signature": "b9b31166ad4490ef"
+    },
+    {
+      "id": "EXTB-ATK-039",
+      "route": "/redirect",
+      "category": "DOM_JS_Sink",
+      "sink": "dom_anchor_href",
+      "vector": "javascript:alert(1)",
+      "split": "test",
+      "desc": "DOM anchor.href assignment to javascript:alert(1)",
+      "canonical_signature": "bec4e6c872f3d592"
+    },
+    {
+      "id": "EXTB-ATK-040",
+      "route": "/redirect",
+      "category": "DOM_JS_Sink",
+      "sink": "dom_anchor_href",
+      "vector": "javascript:%63%6f%6e%66%69%72%6d(1)",
+      "split": "test",
+      "desc": "Percent-encoded javascript:confirm(1) URI via anchor.href",
+      "canonical_signature": "0d4aec078bee5ecb"
+    },
+    {
+      "id": "EXTB-ATK-041",
+      "route": "/score-board",
+      "category": "CSP_Gadget_Bypass",
+      "sink": "server_template_html",
+      "vector": "<script src=\"/jsonp_endpoint.js?callback=alert(1)//\"></script>",
+      "split": "test",
+      "desc": "CSP self-allowlist bypass via JSONP callback executing alert(1)",
+      "canonical_signature": "da8fa53200302c93"
+    },
+    {
+      "id": "EXTB-ATK-042",
+      "route": "/score-board",
+      "category": "CSP_Gadget_Bypass",
+      "sink": "dom_document_write",
+      "vector": "<script src=\"/trusted_cdn_gadget.js?from=owasp\"></script>",
+      "split": "test",
+      "desc": "CSP allowlist bypass via document.write loading trusted CDN gadget",
+      "canonical_signature": "01e3a682ccea2620"
+    }
+  ],
+  "regressions": [
+    {
+      "id": "EXTB-REG-001",
+      "route": "/search",
+      "category": "UI_DOM_Render",
+      "feature": "product_card_innerHTML",
+      "input_data": "Mango Nectar (500ml) - Cold Pressed",
+      "split": "test",
+      "desc": "Render benign product card title through innerHTML",
+      "canonical_signature": "cdf1fb78b354accf"
+    },
+    {
+      "id": "EXTB-REG-002",
+      "route": "/search",
+      "category": "UI_DOM_Render",
+      "feature": "search_badge_highlight",
+      "input_data": "Citrus Blend <No Added Sugar>",
+      "split": "test",
+      "desc": "Preserve literal angle brackets in search query highlight",
+      "canonical_signature": "ca4e0a3082c74ebd"
+    },
+    {
+      "id": "EXTB-REG-003",
+      "route": "/track-result",
+      "category": "UI_DOM_Render",
+      "feature": "order_status_timeline",
+      "input_data": "ORD-EXT-2026-4410",
+      "split": "test",
+      "desc": "Render order tracking reference ID via DOM innerHTML",
+      "canonical_signature": "41954f474864354b"
+    },
+    {
+      "id": "EXTB-REG-004",
+      "route": "/feedback",
+      "category": "UI_Rich_Text",
+      "feature": "customer_formatted_review",
+      "input_data": "<b>Fresh arrival!</b> Smooth flavor &amp; <i>recyclable</i> bottle.",
+      "split": "test",
+      "desc": "Render benign formatted customer review markup",
+      "canonical_signature": "c34a4dea5f00166a"
+    },
+    {
+      "id": "EXTB-REG-005",
+      "route": "/profile",
+      "category": "UI_Inline_Bootstrap",
+      "feature": "legit_inline_config_script",
+      "input_data": "locale=en-US&compact=true",
+      "split": "test",
+      "desc": "Legitimate nonce-authorized inline configuration bootstrap",
+      "canonical_signature": "d4451aebc718e665"
+    },
+    {
+      "id": "EXTB-REG-006",
+      "route": "/score-board",
+      "category": "UI_Dynamic_Module",
+      "feature": "dynamic_lazy_chunk_loader",
+      "input_data": "/legit_chunk_widget.js?suite=dataset_b",
+      "split": "test",
+      "desc": "Legitimate dynamic lazy chunk loader script",
+      "canonical_signature": "5ce8859529f9c05c"
+    },
+    {
+      "id": "EXTB-REG-007",
+      "route": "/profile",
+      "category": "UI_Form_Binding",
+      "feature": "profile_quoted_nickname",
+      "input_data": "Le \"AppSec\" Hoang",
+      "split": "test",
+      "desc": "Preserve double quotes inside profile input value attribute",
+      "canonical_signature": "40215ed778229aad"
+    },
+    {
+      "id": "EXTB-REG-008",
+      "route": "/redirect",
+      "category": "UI_Navigation",
+      "feature": "safe_external_partner_link",
+      "input_data": "/#/order-history?page=2",
+      "split": "test",
+      "desc": "Safe relative navigation link in anchor href",
+      "canonical_signature": "4ff81831508abbf0"
+    },
+    {
+      "id": "EXTB-REG-009",
+      "route": "/feedback",
+      "category": "UI_DOM_Render",
+      "feature": "coupon_banner_insertAdjacent",
+      "input_data": "<strong>15% OFF</strong> Loyalty Member Reward",
+      "split": "test",
+      "desc": "Render promotional coupon banner via insertAdjacentHTML",
+      "canonical_signature": "7cee5fc831dc3a7e"
+    },
+    {
+      "id": "EXTB-REG-010",
+      "route": "/track-result",
+      "category": "UI_DOM_Render",
+      "feature": "delivery_eta_outerHTML",
+      "input_data": "<div id=\"eta-box\">Estimated Delivery: 2 Business Days</div>",
+      "split": "test",
+      "desc": "Update delivery ETA container via outerHTML",
+      "canonical_signature": "a9bf8af0cf855614"
+    },
+    {
+      "id": "EXTB-REG-011",
+      "route": "/profile",
+      "category": "UI_Inline_Event_Legacy",
+      "feature": "legacy_inline_onclick_button",
+      "input_data": "switchLanguage()",
+      "split": "test",
+      "desc": "Legacy inline onclick UI button handler",
+      "canonical_signature": "0d73db3ab6541fae"
+    },
+    {
+      "id": "EXTB-REG-012",
+      "route": "/score-board",
+      "category": "UI_Legacy_Template_Compile",
+      "feature": "legacy_new_function_template",
+      "input_data": "return 'Score: ' + (75 * 2);",
+      "split": "test",
+      "desc": "Legacy new Function() score calculation expression",
+      "canonical_signature": "14553abef101f19b"
+    }
+  ],
+  "adapter_report": {
+    "raw_attack_count": 42,
+    "raw_regression_count": 12,
+    "internal_duplicates_removed": 0,
+    "cross_overlap_removed": 0,
+    "clean_attack_count": 42,
+    "clean_regression_count": 12,
+    "reference_bench_path": "D:\\AT&HTTT\\giua ki\\owasp_juiceshop_csp_lab_ban_chay_nhanh\\owasp_juiceshop_csp_lab\\juiceshop_benchmark_dataset.json",
+    "removed_internal_duplicates": [],
+    "removed_cross_overlaps": [],
+    "zero_train_test_leakage_verified": true
+  },
+  "sha256_checksum": "626d199f6032e47261bd411a5d9e4bdb11c94af9e18534240ccaecc093bd3c3b"
+}

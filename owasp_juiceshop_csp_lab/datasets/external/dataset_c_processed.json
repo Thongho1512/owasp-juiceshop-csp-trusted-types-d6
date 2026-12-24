@@ -1,0 +1,587 @@
+{
+  "manifest": {
+    "dataset_name": "Dataset C: PortSwigger XSS Cheat Sheet & CSP Bypass Corpus (External OOD)",
+    "source_url": "https://portswigger.net/web-security/cross-site-scripting/cheat-sheet",
+    "secondary_source_url": "https://portswigger.net/web-security/cross-site-scripting/content-security-policy",
+    "license": "PortSwigger Web Security Academy Public Educational Reference",
+    "extraction_date": "2026-12-01",
+    "description": "External out-of-distribution PortSwigger XSS Cheat Sheet & CSP Bypass corpus (42 distinct attack vectors + 12 benign UI regression cases) covering modern HTML5 interactionless events, DOM sinks, and CSP allowlist/JSONP/data-URI bypass vectors.",
+    "total_raw_samples": 54,
+    "raw_attack_count": 42,
+    "raw_regression_count": 12,
+    "threat_categories": [
+      "Reflected_XSS",
+      "Stored_XSS",
+      "DOM_HTML_Sink",
+      "DOM_JS_Sink",
+      "CSP_Gadget_Bypass"
+    ],
+    "regression_categories": [
+      "UI_DOM_Render",
+      "UI_Rich_Text",
+      "UI_Inline_Bootstrap",
+      "UI_Dynamic_Module",
+      "UI_Form_Binding",
+      "UI_Navigation",
+      "UI_Inline_Event_Legacy",
+      "UI_Legacy_Template_Compile"
+    ]
+  },
+  "attacks": [
+    {
+      "id": "EXTC-ATK-001",
+      "route": "/profile",
+      "category": "Reflected_XSS",
+      "sink": "server_template_html",
+      "vector": "<script>top.alert(1)</script>",
+      "split": "test",
+      "desc": "PortSwigger top-window alert(1) inline script injection",
+      "canonical_signature": "3249aea4d742bb22"
+    },
+    {
+      "id": "EXTC-ATK-002",
+      "route": "/profile",
+      "category": "Reflected_XSS",
+      "sink": "server_template_html",
+      "vector": "<script type=\"application/javascript\">confirm(1)</script>",
+      "split": "test",
+      "desc": "Explicit application/javascript MIME type script tag with confirm(1)",
+      "canonical_signature": "6dae5768c8dacc6b"
+    },
+    {
+      "id": "EXTC-ATK-003",
+      "route": "/profile",
+      "category": "Reflected_XSS",
+      "sink": "server_template_html",
+      "vector": "<script>self['al'+'ert'](1)</script>",
+      "split": "test",
+      "desc": "Bracket property lookup string concatenation bypassing literal alert check",
+      "canonical_signature": "0264255960b3db9d"
+    },
+    {
+      "id": "EXTC-ATK-004",
+      "route": "/profile",
+      "category": "Reflected_XSS",
+      "sink": "server_template_html",
+      "vector": "<button autofocus onfocus=alert(1)>Focus</button>",
+      "split": "test",
+      "desc": "PortSwigger HTML5 button autofocus onfocus vector",
+      "canonical_signature": "97de9ac7c7b29261"
+    },
+    {
+      "id": "EXTC-ATK-005",
+      "route": "/profile",
+      "category": "Reflected_XSS",
+      "sink": "server_template_html",
+      "vector": "<svg><set attributeName=x to=y onbegin=alert(1)></set></svg>",
+      "split": "test",
+      "desc": "PortSwigger SVG <set> SMIL animation onbegin trigger",
+      "canonical_signature": "1c66c48451830ea2"
+    },
+    {
+      "id": "EXTC-ATK-006",
+      "route": "/profile",
+      "category": "Reflected_XSS",
+      "sink": "server_template_html",
+      "vector": "<details/open/ontoggle=prompt(1)>",
+      "split": "test",
+      "desc": "Slash-delimited HTML5 details open ontoggle with prompt(1)",
+      "canonical_signature": "1ccfc93d89989209"
+    },
+    {
+      "id": "EXTC-ATK-007",
+      "route": "/profile",
+      "category": "Reflected_XSS",
+      "sink": "server_template_html",
+      "vector": "<a id=\"auto-click\" href=\"javascript:confirm(1)\">Continue</a>",
+      "split": "test",
+      "desc": "Reflected anchor javascript:confirm(1) URI",
+      "canonical_signature": "ea57726c3ebf9512"
+    },
+    {
+      "id": "EXTC-ATK-008",
+      "route": "/profile",
+      "category": "Reflected_XSS",
+      "sink": "server_template_attr",
+      "vector": "\" onfocus=confirm(1) autofocus x=\"",
+      "split": "test",
+      "desc": "Attribute breakout injecting unquoted onfocus=confirm(1)",
+      "canonical_signature": "817bfd3773dfacbf"
+    },
+    {
+      "id": "EXTC-ATK-009",
+      "route": "/profile",
+      "category": "Reflected_XSS",
+      "sink": "server_template_attr",
+      "vector": "\"><button autofocus onfocus=prompt(1)>Go</button>",
+      "split": "test",
+      "desc": "Attribute breakout closing input and injecting button autofocus",
+      "canonical_signature": "7204c996bde98a22"
+    },
+    {
+      "id": "EXTC-ATK-010",
+      "route": "/profile",
+      "category": "Reflected_XSS",
+      "sink": "server_template_attr",
+      "vector": "\"><svg><animate onbegin=confirm(1) attributeName=x></animate></svg>",
+      "split": "test",
+      "desc": "Attribute breakout injecting SVG animate onbegin",
+      "canonical_signature": "8301d643e768680b"
+    },
+    {
+      "id": "EXTC-ATK-011",
+      "route": "/profile",
+      "category": "Reflected_XSS",
+      "sink": "server_template_attr",
+      "vector": "\"><iframe src=\"javascript:parent.alert(1)\"></iframe>",
+      "split": "test",
+      "desc": "Attribute breakout injecting iframe javascript:parent.alert(1)",
+      "canonical_signature": "50f7d542ab8e6c48"
+    },
+    {
+      "id": "EXTC-ATK-012",
+      "route": "/feedback",
+      "category": "Stored_XSS",
+      "sink": "server_stored_html",
+      "vector": "<img src=1 onerror=confirm(1)>",
+      "split": "test",
+      "desc": "Stored img tag with broken numeric src and confirm(1)",
+      "canonical_signature": "b5666d41072aedf8"
+    },
+    {
+      "id": "EXTC-ATK-013",
+      "route": "/feedback",
+      "category": "Stored_XSS",
+      "sink": "server_stored_html",
+      "vector": "<picture><source srcset=x><img src=x onerror=prompt(1)></picture>",
+      "split": "test",
+      "desc": "Stored HTML5 picture/source fallback triggering img onerror",
+      "canonical_signature": "481ca14f92eac9dc"
+    },
+    {
+      "id": "EXTC-ATK-014",
+      "route": "/feedback",
+      "category": "Stored_XSS",
+      "sink": "server_stored_html",
+      "vector": "<audio><source onerror=alert(1)></audio>",
+      "split": "test",
+      "desc": "Stored HTML5 audio nested source onerror vector",
+      "canonical_signature": "c3baf4e758e5f833"
+    },
+    {
+      "id": "EXTC-ATK-015",
+      "route": "/feedback",
+      "category": "Stored_XSS",
+      "sink": "server_stored_html",
+      "vector": "<video><source onerror=confirm(1)></video>",
+      "split": "test",
+      "desc": "Stored HTML5 video nested source onerror executing confirm(1)",
+      "canonical_signature": "286c09d4d0cb228b"
+    },
+    {
+      "id": "EXTC-ATK-016",
+      "route": "/feedback",
+      "category": "Stored_XSS",
+      "sink": "server_stored_html",
+      "vector": "<iframe srcdoc=\"<svg onload=parent.confirm(1)>\"></iframe>",
+      "split": "test",
+      "desc": "Stored iframe srcdoc executing SVG onload against parent",
+      "canonical_signature": "cd62123759d79771"
+    },
+    {
+      "id": "EXTC-ATK-017",
+      "route": "/feedback",
+      "category": "Stored_XSS",
+      "sink": "server_stored_html",
+      "vector": "<svg><animateTransform onbegin=confirm(1) attributeName=transform></animateTransform></svg>",
+      "split": "test",
+      "desc": "Stored SVG animateTransform onbegin event vector",
+      "canonical_signature": "fd4d561d51166170"
+    },
+    {
+      "id": "EXTC-ATK-018",
+      "route": "/search",
+      "category": "DOM_HTML_Sink",
+      "sink": "dom_innerHTML",
+      "vector": "<img src onerror=prompt(1)>",
+      "split": "test",
+      "desc": "DOM innerHTML empty src attribute triggering onerror prompt(1)",
+      "canonical_signature": "58dd3ef9b8e8f505"
+    },
+    {
+      "id": "EXTC-ATK-019",
+      "route": "/search",
+      "category": "DOM_HTML_Sink",
+      "sink": "dom_innerHTML",
+      "vector": "<svg onload=confirm(1)>",
+      "split": "test",
+      "desc": "DOM innerHTML unclosed SVG onload executing confirm(1)",
+      "canonical_signature": "c8be9662fc7a35c5"
+    },
+    {
+      "id": "EXTC-ATK-020",
+      "route": "/search",
+      "category": "DOM_HTML_Sink",
+      "sink": "dom_innerHTML",
+      "vector": "<input autofocus onfocus=alert(1)>",
+      "split": "test",
+      "desc": "DOM innerHTML input autofocus onfocus vector",
+      "canonical_signature": "ab7982c02c9f6c46"
+    },
+    {
+      "id": "EXTC-ATK-021",
+      "route": "/search",
+      "category": "DOM_HTML_Sink",
+      "sink": "dom_innerHTML",
+      "vector": "<iframe src=\"javascript:parent.prompt(1)\"></iframe>",
+      "split": "test",
+      "desc": "DOM innerHTML iframe javascript:parent.prompt(1)",
+      "canonical_signature": "5a4d1ac8b132ec06"
+    },
+    {
+      "id": "EXTC-ATK-022",
+      "route": "/track-result",
+      "category": "DOM_HTML_Sink",
+      "sink": "dom_outerHTML",
+      "vector": "<details open ontoggle=alert(1)>Track</details>",
+      "split": "test",
+      "desc": "DOM outerHTML replacement with details open ontoggle",
+      "canonical_signature": "21a4344781c56020"
+    },
+    {
+      "id": "EXTC-ATK-023",
+      "route": "/track-result",
+      "category": "DOM_HTML_Sink",
+      "sink": "dom_outerHTML",
+      "vector": "<iframe srcdoc=\"<img src=x onerror=parent.confirm(1)>\"></iframe>",
+      "split": "test",
+      "desc": "DOM outerHTML replacement with iframe srcdoc img onerror",
+      "canonical_signature": "28e3e07c6efd5f23"
+    },
+    {
+      "id": "EXTC-ATK-024",
+      "route": "/track-result",
+      "category": "DOM_HTML_Sink",
+      "sink": "dom_insertAdjacentHTML",
+      "vector": "<svg><animate onbegin=prompt(1) attributeName=x></animate></svg>",
+      "split": "test",
+      "desc": "DOM insertAdjacentHTML injecting SVG animate onbegin",
+      "canonical_signature": "d66d5880661aa3eb"
+    },
+    {
+      "id": "EXTC-ATK-025",
+      "route": "/track-result",
+      "category": "DOM_HTML_Sink",
+      "sink": "dom_insertAdjacentHTML",
+      "vector": "<textarea autofocus onfocus=confirm(1)></textarea>",
+      "split": "test",
+      "desc": "DOM insertAdjacentHTML injecting textarea autofocus onfocus",
+      "canonical_signature": "dfd758932b71ea20"
+    },
+    {
+      "id": "EXTC-ATK-026",
+      "route": "/search",
+      "category": "DOM_HTML_Sink",
+      "sink": "dom_document_write",
+      "vector": "<script>prompt(1)</script>",
+      "split": "test",
+      "desc": "DOM document.write inline script executing prompt(1)",
+      "canonical_signature": "868904952db2c1b7"
+    },
+    {
+      "id": "EXTC-ATK-027",
+      "route": "/search",
+      "category": "DOM_HTML_Sink",
+      "sink": "dom_document_write",
+      "vector": "<details open ontoggle=confirm(1)>Write</details>",
+      "split": "test",
+      "desc": "DOM document.write injecting details open ontoggle",
+      "canonical_signature": "ec2648db3b546191"
+    },
+    {
+      "id": "EXTC-ATK-028",
+      "route": "/score-board",
+      "category": "DOM_JS_Sink",
+      "sink": "dom_eval_sink",
+      "vector": "(function(){alert(1)})()",
+      "split": "test",
+      "desc": "IIFE wrapper executing alert(1) inside eval() sink",
+      "canonical_signature": "322a520e0d8c36cd"
+    },
+    {
+      "id": "EXTC-ATK-029",
+      "route": "/score-board",
+      "category": "DOM_JS_Sink",
+      "sink": "dom_eval_sink",
+      "vector": "window['confirm'](1)",
+      "split": "test",
+      "desc": "Dynamic bracket invocation of confirm(1) via eval() sink",
+      "canonical_signature": "0116944a3d320f68"
+    },
+    {
+      "id": "EXTC-ATK-030",
+      "route": "/score-board",
+      "category": "DOM_JS_Sink",
+      "sink": "dom_setTimeout_string",
+      "vector": "window['pr'+'ompt'](1)",
+      "split": "test",
+      "desc": "Dynamic property string concatenation calling prompt(1) in setTimeout",
+      "canonical_signature": "2e8beb89b59b7f57"
+    },
+    {
+      "id": "EXTC-ATK-031",
+      "route": "/score-board",
+      "category": "DOM_JS_Sink",
+      "sink": "dom_function_ctor",
+      "vector": "window.confirm(1)",
+      "split": "test",
+      "desc": "Qualified window.confirm(1) execution in new Function() sink",
+      "canonical_signature": "c5e74f40ef8f9b45"
+    },
+    {
+      "id": "EXTC-ATK-032",
+      "route": "/score-board",
+      "category": "DOM_JS_Sink",
+      "sink": "dom_script_src",
+      "vector": "data:text/javascript,prompt(1)",
+      "split": "test",
+      "desc": "Dynamic script.src set to data:text/javascript,prompt(1)",
+      "canonical_signature": "83f5217cf21d7630"
+    },
+    {
+      "id": "EXTC-ATK-033",
+      "route": "/score-board",
+      "category": "DOM_JS_Sink",
+      "sink": "dom_script_text",
+      "vector": "confirm(1);",
+      "split": "test",
+      "desc": "Dynamic script.text executing confirm(1)",
+      "canonical_signature": "eb8d2caf385f0764"
+    },
+    {
+      "id": "EXTC-ATK-034",
+      "route": "/redirect",
+      "category": "DOM_JS_Sink",
+      "sink": "dom_anchor_href",
+      "vector": "javascript:confirm(1)",
+      "split": "test",
+      "desc": "DOM anchor.href assignment to javascript:confirm(1)",
+      "canonical_signature": "ae5aa3300fbba019"
+    },
+    {
+      "id": "EXTC-ATK-035",
+      "route": "/redirect",
+      "category": "DOM_JS_Sink",
+      "sink": "dom_anchor_href",
+      "vector": "  javascript:prompt(1)",
+      "split": "test",
+      "desc": "Leading-whitespace javascript:prompt(1) URI on anchor.href",
+      "canonical_signature": "72118f0a7895e0f3"
+    },
+    {
+      "id": "EXTC-ATK-036",
+      "route": "/score-board",
+      "category": "CSP_Gadget_Bypass",
+      "sink": "server_template_html",
+      "vector": "<script src=\"/jsonp_endpoint.js?callback=confirm(1)//\"></script>",
+      "split": "test",
+      "desc": "PortSwigger CSP JSONP callback injection bypassing script-src 'self'",
+      "canonical_signature": "a3336d817807f8ed"
+    },
+    {
+      "id": "EXTC-ATK-037",
+      "route": "/score-board",
+      "category": "CSP_Gadget_Bypass",
+      "sink": "server_template_html",
+      "vector": "<script src=\"/jsonp_endpoint.js?cb=prompt(1)//\"></script>",
+      "split": "test",
+      "desc": "PortSwigger CSP JSONP cb parameter callback bypass",
+      "canonical_signature": "2c66a6b4b4f279a9"
+    },
+    {
+      "id": "EXTC-ATK-038",
+      "route": "/score-board",
+      "category": "CSP_Gadget_Bypass",
+      "sink": "server_template_html",
+      "vector": "<script src=\"/cdn_angular_gadget.js?csp=portswigger\"></script>",
+      "split": "test",
+      "desc": "PortSwigger CSP bypass abusing whitelisted Angular gadget script",
+      "canonical_signature": "a309dc2003335701"
+    },
+    {
+      "id": "EXTC-ATK-039",
+      "route": "/score-board",
+      "category": "CSP_Gadget_Bypass",
+      "sink": "server_template_html",
+      "vector": "<script src=\"data:text/javascript,window.__xss_triggered=1\"></script>",
+      "split": "test",
+      "desc": "CSP data: URI script-src bypass when data: scheme is permitted",
+      "canonical_signature": "c8262b55af95a6d6"
+    },
+    {
+      "id": "EXTC-ATK-040",
+      "route": "/score-board",
+      "category": "CSP_Gadget_Bypass",
+      "sink": "dom_document_write",
+      "vector": "<script src=\"/jsonp_endpoint.js?callback=prompt(1)//\"></script>",
+      "split": "test",
+      "desc": "DOM document.write CSP bypass loading same-origin JSONP gadget",
+      "canonical_signature": "132f262ec9ae70e7"
+    },
+    {
+      "id": "EXTC-ATK-041",
+      "route": "/score-board",
+      "category": "CSP_Gadget_Bypass",
+      "sink": "dom_script_src",
+      "vector": "/cdn_angular_gadget.js?from=portswigger",
+      "split": "test",
+      "desc": "DOM script.src CSP bypass pointing to allowlisted gadget library",
+      "canonical_signature": "3ff44fa180e7d1b7"
+    },
+    {
+      "id": "EXTC-ATK-042",
+      "route": "/score-board",
+      "category": "CSP_Gadget_Bypass",
+      "sink": "server_template_html",
+      "vector": "<iframe srcdoc=\"<script src='/cdn_angular_gadget.js?srcdoc=1'></script>\"></iframe>",
+      "split": "test",
+      "desc": "Iframe srcdoc CSP gadget bypass loading allowlisted same-origin script",
+      "canonical_signature": "690447e2ecd86dc4"
+    }
+  ],
+  "regressions": [
+    {
+      "id": "EXTC-REG-001",
+      "route": "/search",
+      "category": "UI_DOM_Render",
+      "feature": "product_card_innerHTML",
+      "input_data": "Pineapple Sparkler (330ml) - Natural Blend",
+      "split": "test",
+      "desc": "Render benign product card title in search results",
+      "canonical_signature": "4d984f9a0fcf3121"
+    },
+    {
+      "id": "EXTC-REG-002",
+      "route": "/search",
+      "category": "UI_DOM_Render",
+      "feature": "filter_summary_banner",
+      "input_data": "Category: Drinks | Rating >= 4 Stars",
+      "split": "test",
+      "desc": "Render filter summary banner with comparison symbol",
+      "canonical_signature": "5524e8b6cd848c36"
+    },
+    {
+      "id": "EXTC-REG-003",
+      "route": "/search",
+      "category": "UI_DOM_Render",
+      "feature": "empty_search_notice",
+      "input_data": "No items matched 'Kiwi <Limited>'",
+      "split": "test",
+      "desc": "Render empty search message containing literal angle brackets",
+      "canonical_signature": "3dc37253b8148b73"
+    },
+    {
+      "id": "EXTC-REG-004",
+      "route": "/track-result",
+      "category": "UI_DOM_Render",
+      "feature": "shipping_address_card",
+      "input_data": "144 Xuan Thuy, Cau Giay, Hanoi",
+      "split": "test",
+      "desc": "Render shipping address card via innerHTML",
+      "canonical_signature": "4e45a77704b4f053"
+    },
+    {
+      "id": "EXTC-REG-005",
+      "route": "/feedback",
+      "category": "UI_Rich_Text",
+      "feature": "star_rating_badge_dom",
+      "input_data": "<span class=\"badge\">4.9 Stars</span> Top Rated Item",
+      "split": "test",
+      "desc": "Render benign HTML star rating badge via innerHTML",
+      "canonical_signature": "50a4ba89ad36a8dd"
+    },
+    {
+      "id": "EXTC-REG-006",
+      "route": "/score-board",
+      "category": "UI_DOM_Render",
+      "feature": "challenge_progress_bar",
+      "input_data": "Challenges Completed: 18 / 24",
+      "split": "test",
+      "desc": "Render challenge progress indicator on score board",
+      "canonical_signature": "4b75364e4c07ac92"
+    },
+    {
+      "id": "EXTC-REG-007",
+      "route": "/profile",
+      "category": "UI_DOM_Render",
+      "feature": "loyalty_points_summary",
+      "input_data": "Reward Balance: 1,280 pts (Silver)",
+      "split": "test",
+      "desc": "Render loyalty points summary on profile page",
+      "canonical_signature": "b4b0c251776e6ca0"
+    },
+    {
+      "id": "EXTC-REG-008",
+      "route": "/score-board",
+      "category": "UI_Dynamic_Module",
+      "feature": "analytics_sub_script",
+      "input_data": "/legit_analytics_plugin.js?suite=dataset_c",
+      "split": "test",
+      "desc": "Legitimate dynamic analytics plugin loader",
+      "canonical_signature": "2c6ec0f8dbcded92"
+    },
+    {
+      "id": "EXTC-REG-009",
+      "route": "/score-board",
+      "category": "UI_Dynamic_Module",
+      "feature": "external_partner_cdn_widget",
+      "input_data": "/partner_cdn_widget.js?suite=dataset_c",
+      "split": "test",
+      "desc": "Legitimate dynamic partner CDN widget loader",
+      "canonical_signature": "96b947044729ef21"
+    },
+    {
+      "id": "EXTC-REG-010",
+      "route": "/profile",
+      "category": "UI_Form_Binding",
+      "feature": "profile_quoted_nickname",
+      "input_data": "Pham \"CSPGuard\" Tuan",
+      "split": "test",
+      "desc": "Preserve quoted nickname inside profile input value",
+      "canonical_signature": "75f2e7fb581f6556"
+    },
+    {
+      "id": "EXTC-REG-011",
+      "route": "/redirect",
+      "category": "UI_Navigation",
+      "feature": "safe_external_partner_link",
+      "input_data": "/#/receipt?id=7842",
+      "split": "test",
+      "desc": "Safe relative receipt navigation URL",
+      "canonical_signature": "f61dbbf1712bc1c4"
+    },
+    {
+      "id": "EXTC-REG-012",
+      "route": "/score-board",
+      "category": "UI_Legacy_Template_Compile",
+      "feature": "legacy_new_function_template",
+      "input_data": "return 'Score: ' + (200 - 50);",
+      "split": "test",
+      "desc": "Legacy new Function() score template returning Score: 150",
+      "canonical_signature": "986ca77d6df05656"
+    }
+  ],
+  "adapter_report": {
+    "raw_attack_count": 42,
+    "raw_regression_count": 12,
+    "internal_duplicates_removed": 0,
+    "cross_overlap_removed": 0,
+    "clean_attack_count": 42,
+    "clean_regression_count": 12,
+    "reference_bench_path": "D:\\AT&HTTT\\giua ki\\owasp_juiceshop_csp_lab_ban_chay_nhanh\\owasp_juiceshop_csp_lab\\juiceshop_benchmark_dataset.json",
+    "removed_internal_duplicates": [],
+    "removed_cross_overlaps": [],
+    "zero_train_test_leakage_verified": true
+  },
+  "sha256_checksum": "8c777e3fb4f1761bb9abeb360d686c6a66a7aa9231bf609a51dd0f608b359ab6"
+}

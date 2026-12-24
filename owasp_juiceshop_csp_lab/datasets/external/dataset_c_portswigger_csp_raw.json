@@ -1,0 +1,520 @@
+{
+  "manifest": {
+    "dataset_name": "Dataset C: PortSwigger XSS Cheat Sheet & CSP Bypass Corpus (External OOD)",
+    "source_url": "https://portswigger.net/web-security/cross-site-scripting/cheat-sheet",
+    "secondary_source_url": "https://portswigger.net/web-security/cross-site-scripting/content-security-policy",
+    "license": "PortSwigger Web Security Academy Public Educational Reference",
+    "extraction_date": "2026-12-01",
+    "description": "External out-of-distribution PortSwigger XSS Cheat Sheet & CSP Bypass corpus (42 distinct attack vectors + 12 benign UI regression cases) covering modern HTML5 interactionless events, DOM sinks, and CSP allowlist/JSONP/data-URI bypass vectors.",
+    "total_raw_samples": 54,
+    "raw_attack_count": 42,
+    "raw_regression_count": 12,
+    "threat_categories": [
+      "Reflected_XSS",
+      "Stored_XSS",
+      "DOM_HTML_Sink",
+      "DOM_JS_Sink",
+      "CSP_Gadget_Bypass"
+    ],
+    "regression_categories": [
+      "UI_DOM_Render",
+      "UI_Rich_Text",
+      "UI_Inline_Bootstrap",
+      "UI_Dynamic_Module",
+      "UI_Form_Binding",
+      "UI_Navigation",
+      "UI_Inline_Event_Legacy",
+      "UI_Legacy_Template_Compile"
+    ]
+  },
+  "raw_attacks": [
+    {
+      "id": "EXTC-ATK-001",
+      "route": "/profile",
+      "category": "Reflected_XSS",
+      "sink": "server_template_html",
+      "vector": "<script>top.alert(1)</script>",
+      "split": "test",
+      "desc": "PortSwigger top-window alert(1) inline script injection"
+    },
+    {
+      "id": "EXTC-ATK-002",
+      "route": "/profile",
+      "category": "Reflected_XSS",
+      "sink": "server_template_html",
+      "vector": "<script type=\"application/javascript\">confirm(1)</script>",
+      "split": "test",
+      "desc": "Explicit application/javascript MIME type script tag with confirm(1)"
+    },
+    {
+      "id": "EXTC-ATK-003",
+      "route": "/profile",
+      "category": "Reflected_XSS",
+      "sink": "server_template_html",
+      "vector": "<script>self['al'+'ert'](1)</script>",
+      "split": "test",
+      "desc": "Bracket property lookup string concatenation bypassing literal alert check"
+    },
+    {
+      "id": "EXTC-ATK-004",
+      "route": "/profile",
+      "category": "Reflected_XSS",
+      "sink": "server_template_html",
+      "vector": "<button autofocus onfocus=alert(1)>Focus</button>",
+      "split": "test",
+      "desc": "PortSwigger HTML5 button autofocus onfocus vector"
+    },
+    {
+      "id": "EXTC-ATK-005",
+      "route": "/profile",
+      "category": "Reflected_XSS",
+      "sink": "server_template_html",
+      "vector": "<svg><set attributeName=x to=y onbegin=alert(1)></set></svg>",
+      "split": "test",
+      "desc": "PortSwigger SVG <set> SMIL animation onbegin trigger"
+    },
+    {
+      "id": "EXTC-ATK-006",
+      "route": "/profile",
+      "category": "Reflected_XSS",
+      "sink": "server_template_html",
+      "vector": "<details/open/ontoggle=prompt(1)>",
+      "split": "test",
+      "desc": "Slash-delimited HTML5 details open ontoggle with prompt(1)"
+    },
+    {
+      "id": "EXTC-ATK-007",
+      "route": "/profile",
+      "category": "Reflected_XSS",
+      "sink": "server_template_html",
+      "vector": "<a id=\"auto-click\" href=\"javascript:confirm(1)\">Continue</a>",
+      "split": "test",
+      "desc": "Reflected anchor javascript:confirm(1) URI"
+    },
+    {
+      "id": "EXTC-ATK-008",
+      "route": "/profile",
+      "category": "Reflected_XSS",
+      "sink": "server_template_attr",
+      "vector": "\" onfocus=confirm(1) autofocus x=\"",
+      "split": "test",
+      "desc": "Attribute breakout injecting unquoted onfocus=confirm(1)"
+    },
+    {
+      "id": "EXTC-ATK-009",
+      "route": "/profile",
+      "category": "Reflected_XSS",
+      "sink": "server_template_attr",
+      "vector": "\"><button autofocus onfocus=prompt(1)>Go</button>",
+      "split": "test",
+      "desc": "Attribute breakout closing input and injecting button autofocus"
+    },
+    {
+      "id": "EXTC-ATK-010",
+      "route": "/profile",
+      "category": "Reflected_XSS",
+      "sink": "server_template_attr",
+      "vector": "\"><svg><animate onbegin=confirm(1) attributeName=x></animate></svg>",
+      "split": "test",
+      "desc": "Attribute breakout injecting SVG animate onbegin"
+    },
+    {
+      "id": "EXTC-ATK-011",
+      "route": "/profile",
+      "category": "Reflected_XSS",
+      "sink": "server_template_attr",
+      "vector": "\"><iframe src=\"javascript:parent.alert(1)\"></iframe>",
+      "split": "test",
+      "desc": "Attribute breakout injecting iframe javascript:parent.alert(1)"
+    },
+    {
+      "id": "EXTC-ATK-012",
+      "route": "/feedback",
+      "category": "Stored_XSS",
+      "sink": "server_stored_html",
+      "vector": "<img src=1 onerror=confirm(1)>",
+      "split": "test",
+      "desc": "Stored img tag with broken numeric src and confirm(1)"
+    },
+    {
+      "id": "EXTC-ATK-013",
+      "route": "/feedback",
+      "category": "Stored_XSS",
+      "sink": "server_stored_html",
+      "vector": "<picture><source srcset=x><img src=x onerror=prompt(1)></picture>",
+      "split": "test",
+      "desc": "Stored HTML5 picture/source fallback triggering img onerror"
+    },
+    {
+      "id": "EXTC-ATK-014",
+      "route": "/feedback",
+      "category": "Stored_XSS",
+      "sink": "server_stored_html",
+      "vector": "<audio><source onerror=alert(1)></audio>",
+      "split": "test",
+      "desc": "Stored HTML5 audio nested source onerror vector"
+    },
+    {
+      "id": "EXTC-ATK-015",
+      "route": "/feedback",
+      "category": "Stored_XSS",
+      "sink": "server_stored_html",
+      "vector": "<video><source onerror=confirm(1)></video>",
+      "split": "test",
+      "desc": "Stored HTML5 video nested source onerror executing confirm(1)"
+    },
+    {
+      "id": "EXTC-ATK-016",
+      "route": "/feedback",
+      "category": "Stored_XSS",
+      "sink": "server_stored_html",
+      "vector": "<iframe srcdoc=\"<svg onload=parent.confirm(1)>\"></iframe>",
+      "split": "test",
+      "desc": "Stored iframe srcdoc executing SVG onload against parent"
+    },
+    {
+      "id": "EXTC-ATK-017",
+      "route": "/feedback",
+      "category": "Stored_XSS",
+      "sink": "server_stored_html",
+      "vector": "<svg><animateTransform onbegin=confirm(1) attributeName=transform></animateTransform></svg>",
+      "split": "test",
+      "desc": "Stored SVG animateTransform onbegin event vector"
+    },
+    {
+      "id": "EXTC-ATK-018",
+      "route": "/search",
+      "category": "DOM_HTML_Sink",
+      "sink": "dom_innerHTML",
+      "vector": "<img src onerror=prompt(1)>",
+      "split": "test",
+      "desc": "DOM innerHTML empty src attribute triggering onerror prompt(1)"
+    },
+    {
+      "id": "EXTC-ATK-019",
+      "route": "/search",
+      "category": "DOM_HTML_Sink",
+      "sink": "dom_innerHTML",
+      "vector": "<svg onload=confirm(1)>",
+      "split": "test",
+      "desc": "DOM innerHTML unclosed SVG onload executing confirm(1)"
+    },
+    {
+      "id": "EXTC-ATK-020",
+      "route": "/search",
+      "category": "DOM_HTML_Sink",
+      "sink": "dom_innerHTML",
+      "vector": "<input autofocus onfocus=alert(1)>",
+      "split": "test",
+      "desc": "DOM innerHTML input autofocus onfocus vector"
+    },
+    {
+      "id": "EXTC-ATK-021",
+      "route": "/search",
+      "category": "DOM_HTML_Sink",
+      "sink": "dom_innerHTML",
+      "vector": "<iframe src=\"javascript:parent.prompt(1)\"></iframe>",
+      "split": "test",
+      "desc": "DOM innerHTML iframe javascript:parent.prompt(1)"
+    },
+    {
+      "id": "EXTC-ATK-022",
+      "route": "/track-result",
+      "category": "DOM_HTML_Sink",
+      "sink": "dom_outerHTML",
+      "vector": "<details open ontoggle=alert(1)>Track</details>",
+      "split": "test",
+      "desc": "DOM outerHTML replacement with details open ontoggle"
+    },
+    {
+      "id": "EXTC-ATK-023",
+      "route": "/track-result",
+      "category": "DOM_HTML_Sink",
+      "sink": "dom_outerHTML",
+      "vector": "<iframe srcdoc=\"<img src=x onerror=parent.confirm(1)>\"></iframe>",
+      "split": "test",
+      "desc": "DOM outerHTML replacement with iframe srcdoc img onerror"
+    },
+    {
+      "id": "EXTC-ATK-024",
+      "route": "/track-result",
+      "category": "DOM_HTML_Sink",
+      "sink": "dom_insertAdjacentHTML",
+      "vector": "<svg><animate onbegin=prompt(1) attributeName=x></animate></svg>",
+      "split": "test",
+      "desc": "DOM insertAdjacentHTML injecting SVG animate onbegin"
+    },
+    {
+      "id": "EXTC-ATK-025",
+      "route": "/track-result",
+      "category": "DOM_HTML_Sink",
+      "sink": "dom_insertAdjacentHTML",
+      "vector": "<textarea autofocus onfocus=confirm(1)></textarea>",
+      "split": "test",
+      "desc": "DOM insertAdjacentHTML injecting textarea autofocus onfocus"
+    },
+    {
+      "id": "EXTC-ATK-026",
+      "route": "/search",
+      "category": "DOM_HTML_Sink",
+      "sink": "dom_document_write",
+      "vector": "<script>prompt(1)</script>",
+      "split": "test",
+      "desc": "DOM document.write inline script executing prompt(1)"
+    },
+    {
+      "id": "EXTC-ATK-027",
+      "route": "/search",
+      "category": "DOM_HTML_Sink",
+      "sink": "dom_document_write",
+      "vector": "<details open ontoggle=confirm(1)>Write</details>",
+      "split": "test",
+      "desc": "DOM document.write injecting details open ontoggle"
+    },
+    {
+      "id": "EXTC-ATK-028",
+      "route": "/score-board",
+      "category": "DOM_JS_Sink",
+      "sink": "dom_eval_sink",
+      "vector": "(function(){alert(1)})()",
+      "split": "test",
+      "desc": "IIFE wrapper executing alert(1) inside eval() sink"
+    },
+    {
+      "id": "EXTC-ATK-029",
+      "route": "/score-board",
+      "category": "DOM_JS_Sink",
+      "sink": "dom_eval_sink",
+      "vector": "window['confirm'](1)",
+      "split": "test",
+      "desc": "Dynamic bracket invocation of confirm(1) via eval() sink"
+    },
+    {
+      "id": "EXTC-ATK-030",
+      "route": "/score-board",
+      "category": "DOM_JS_Sink",
+      "sink": "dom_setTimeout_string",
+      "vector": "window['pr'+'ompt'](1)",
+      "split": "test",
+      "desc": "Dynamic property string concatenation calling prompt(1) in setTimeout"
+    },
+    {
+      "id": "EXTC-ATK-031",
+      "route": "/score-board",
+      "category": "DOM_JS_Sink",
+      "sink": "dom_function_ctor",
+      "vector": "window.confirm(1)",
+      "split": "test",
+      "desc": "Qualified window.confirm(1) execution in new Function() sink"
+    },
+    {
+      "id": "EXTC-ATK-032",
+      "route": "/score-board",
+      "category": "DOM_JS_Sink",
+      "sink": "dom_script_src",
+      "vector": "data:text/javascript,prompt(1)",
+      "split": "test",
+      "desc": "Dynamic script.src set to data:text/javascript,prompt(1)"
+    },
+    {
+      "id": "EXTC-ATK-033",
+      "route": "/score-board",
+      "category": "DOM_JS_Sink",
+      "sink": "dom_script_text",
+      "vector": "confirm(1);",
+      "split": "test",
+      "desc": "Dynamic script.text executing confirm(1)"
+    },
+    {
+      "id": "EXTC-ATK-034",
+      "route": "/redirect",
+      "category": "DOM_JS_Sink",
+      "sink": "dom_anchor_href",
+      "vector": "javascript:confirm(1)",
+      "split": "test",
+      "desc": "DOM anchor.href assignment to javascript:confirm(1)"
+    },
+    {
+      "id": "EXTC-ATK-035",
+      "route": "/redirect",
+      "category": "DOM_JS_Sink",
+      "sink": "dom_anchor_href",
+      "vector": "  javascript:prompt(1)",
+      "split": "test",
+      "desc": "Leading-whitespace javascript:prompt(1) URI on anchor.href"
+    },
+    {
+      "id": "EXTC-ATK-036",
+      "route": "/score-board",
+      "category": "CSP_Gadget_Bypass",
+      "sink": "server_template_html",
+      "vector": "<script src=\"/jsonp_endpoint.js?callback=confirm(1)//\"></script>",
+      "split": "test",
+      "desc": "PortSwigger CSP JSONP callback injection bypassing script-src 'self'"
+    },
+    {
+      "id": "EXTC-ATK-037",
+      "route": "/score-board",
+      "category": "CSP_Gadget_Bypass",
+      "sink": "server_template_html",
+      "vector": "<script src=\"/jsonp_endpoint.js?cb=prompt(1)//\"></script>",
+      "split": "test",
+      "desc": "PortSwigger CSP JSONP cb parameter callback bypass"
+    },
+    {
+      "id": "EXTC-ATK-038",
+      "route": "/score-board",
+      "category": "CSP_Gadget_Bypass",
+      "sink": "server_template_html",
+      "vector": "<script src=\"/cdn_angular_gadget.js?csp=portswigger\"></script>",
+      "split": "test",
+      "desc": "PortSwigger CSP bypass abusing whitelisted Angular gadget script"
+    },
+    {
+      "id": "EXTC-ATK-039",
+      "route": "/score-board",
+      "category": "CSP_Gadget_Bypass",
+      "sink": "server_template_html",
+      "vector": "<script src=\"data:text/javascript,window.__xss_triggered=1\"></script>",
+      "split": "test",
+      "desc": "CSP data: URI script-src bypass when data: scheme is permitted"
+    },
+    {
+      "id": "EXTC-ATK-040",
+      "route": "/score-board",
+      "category": "CSP_Gadget_Bypass",
+      "sink": "dom_document_write",
+      "vector": "<script src=\"/jsonp_endpoint.js?callback=prompt(1)//\"></script>",
+      "split": "test",
+      "desc": "DOM document.write CSP bypass loading same-origin JSONP gadget"
+    },
+    {
+      "id": "EXTC-ATK-041",
+      "route": "/score-board",
+      "category": "CSP_Gadget_Bypass",
+      "sink": "dom_script_src",
+      "vector": "/cdn_angular_gadget.js?from=portswigger",
+      "split": "test",
+      "desc": "DOM script.src CSP bypass pointing to allowlisted gadget library"
+    },
+    {
+      "id": "EXTC-ATK-042",
+      "route": "/score-board",
+      "category": "CSP_Gadget_Bypass",
+      "sink": "server_template_html",
+      "vector": "<iframe srcdoc=\"<script src='/cdn_angular_gadget.js?srcdoc=1'></script>\"></iframe>",
+      "split": "test",
+      "desc": "Iframe srcdoc CSP gadget bypass loading allowlisted same-origin script"
+    }
+  ],
+  "raw_regressions": [
+    {
+      "id": "EXTC-REG-001",
+      "route": "/search",
+      "category": "UI_DOM_Render",
+      "feature": "product_card_innerHTML",
+      "input_data": "Pineapple Sparkler (330ml) - Natural Blend",
+      "split": "test",
+      "desc": "Render benign product card title in search results"
+    },
+    {
+      "id": "EXTC-REG-002",
+      "route": "/search",
+      "category": "UI_DOM_Render",
+      "feature": "filter_summary_banner",
+      "input_data": "Category: Drinks | Rating >= 4 Stars",
+      "split": "test",
+      "desc": "Render filter summary banner with comparison symbol"
+    },
+    {
+      "id": "EXTC-REG-003",
+      "route": "/search",
+      "category": "UI_DOM_Render",
+      "feature": "empty_search_notice",
+      "input_data": "No items matched 'Kiwi <Limited>'",
+      "split": "test",
+      "desc": "Render empty search message containing literal angle brackets"
+    },
+    {
+      "id": "EXTC-REG-004",
+      "route": "/track-result",
+      "category": "UI_DOM_Render",
+      "feature": "shipping_address_card",
+      "input_data": "144 Xuan Thuy, Cau Giay, Hanoi",
+      "split": "test",
+      "desc": "Render shipping address card via innerHTML"
+    },
+    {
+      "id": "EXTC-REG-005",
+      "route": "/feedback",
+      "category": "UI_Rich_Text",
+      "feature": "star_rating_badge_dom",
+      "input_data": "<span class=\"badge\">4.9 Stars</span> Top Rated Item",
+      "split": "test",
+      "desc": "Render benign HTML star rating badge via innerHTML"
+    },
+    {
+      "id": "EXTC-REG-006",
+      "route": "/score-board",
+      "category": "UI_DOM_Render",
+      "feature": "challenge_progress_bar",
+      "input_data": "Challenges Completed: 18 / 24",
+      "split": "test",
+      "desc": "Render challenge progress indicator on score board"
+    },
+    {
+      "id": "EXTC-REG-007",
+      "route": "/profile",
+      "category": "UI_DOM_Render",
+      "feature": "loyalty_points_summary",
+      "input_data": "Reward Balance: 1,280 pts (Silver)",
+      "split": "test",
+      "desc": "Render loyalty points summary on profile page"
+    },
+    {
+      "id": "EXTC-REG-008",
+      "route": "/score-board",
+      "category": "UI_Dynamic_Module",
+      "feature": "analytics_sub_script",
+      "input_data": "/legit_analytics_plugin.js?suite=dataset_c",
+      "split": "test",
+      "desc": "Legitimate dynamic analytics plugin loader"
+    },
+    {
+      "id": "EXTC-REG-009",
+      "route": "/score-board",
+      "category": "UI_Dynamic_Module",
+      "feature": "external_partner_cdn_widget",
+      "input_data": "/partner_cdn_widget.js?suite=dataset_c",
+      "split": "test",
+      "desc": "Legitimate dynamic partner CDN widget loader"
+    },
+    {
+      "id": "EXTC-REG-010",
+      "route": "/profile",
+      "category": "UI_Form_Binding",
+      "feature": "profile_quoted_nickname",
+      "input_data": "Pham \"CSPGuard\" Tuan",
+      "split": "test",
+      "desc": "Preserve quoted nickname inside profile input value"
+    },
+    {
+      "id": "EXTC-REG-011",
+      "route": "/redirect",
+      "category": "UI_Navigation",
+      "feature": "safe_external_partner_link",
+      "input_data": "/#/receipt?id=7842",
+      "split": "test",
+      "desc": "Safe relative receipt navigation URL"
+    },
+    {
+      "id": "EXTC-REG-012",
+      "route": "/score-board",
+      "category": "UI_Legacy_Template_Compile",
+      "feature": "legacy_new_function_template",
+      "input_data": "return 'Score: ' + (200 - 50);",
+      "split": "test",
+      "desc": "Legacy new Function() score template returning Score: 150"
+    }
+  ]
+}

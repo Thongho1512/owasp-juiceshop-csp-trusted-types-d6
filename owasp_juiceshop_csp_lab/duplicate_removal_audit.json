@@ -1,0 +1,78 @@
+{
+  "title": "Báo cáo Kiểm toán Lọc Trùng Lặp Dữ Liệu (Data Deduplication Audit Trail)",
+  "total_duplicates_removed": 6,
+  "audit_records": [
+    {
+      "duplicate_id": "ATK-002",
+      "original_id": "ATK-001",
+      "route": "/profile",
+      "sink": "server_template_html",
+      "category": "Reflected_XSS",
+      "duplicate_vector": "<SCRIPT>window.__xss_triggered=1;</SCRIPT>",
+      "original_vector": "<script>window.__xss_triggered=1;</script>",
+      "deduplication_technique": "Biến thể chữ hoa/thường (Case Variation)",
+      "reason": "Duplicate biến thể chữ hoa của ATK-001 (bị loại bỏ khi chuẩn hóa)",
+      "action_taken": "LOẠI BỎ (DROPPED)"
+    },
+    {
+      "duplicate_id": "ATK-012",
+      "original_id": "ATK-011",
+      "route": "/feedback",
+      "sink": "server_stored_html",
+      "category": "Stored_XSS",
+      "duplicate_vector": "  <script>window.__xss_triggered=1;</script>  ",
+      "original_vector": "<script>window.__xss_triggered=1;</script>",
+      "deduplication_technique": "Biến thể khoảng trắng thừa (Whitespace Padding)",
+      "reason": "Duplicate khoảng trắng của ATK-011 (bị loại bỏ khi chuẩn hóa)",
+      "action_taken": "LOẠI BỎ (DROPPED)"
+    },
+    {
+      "duplicate_id": "ATK-020",
+      "original_id": "ATK-019",
+      "route": "/search",
+      "sink": "dom_innerHTML",
+      "category": "DOM_HTML_Sink",
+      "duplicate_vector": "<IMG SRC=x ONERROR=\"window.__xss_triggered=1\">",
+      "original_vector": "<img src=x onerror=\"window.__xss_triggered=1\">",
+      "deduplication_technique": "Biến thể chữ hoa/thường (Case Variation)",
+      "reason": "Duplicate biến thể chữ hoa của ATK-019 (bị loại bỏ khi chuẩn hóa)",
+      "action_taken": "LOẠI BỎ (DROPPED)"
+    },
+    {
+      "duplicate_id": "ATK-031",
+      "original_id": "ATK-030",
+      "route": "/track-result",
+      "sink": "dom_insertAdjacentHTML",
+      "category": "DOM_HTML_Sink",
+      "duplicate_vector": "<SVG ONLOAD=\"window.__xss_triggered=1\"></SVG>",
+      "original_vector": "<svg onload=\"window.__xss_triggered=1\"></svg>",
+      "deduplication_technique": "Biến thể chữ hoa/thường (Case Variation)",
+      "reason": "Duplicate chữ hoa của ATK-030 (bị loại bỏ khi chuẩn hóa)",
+      "action_taken": "LOẠI BỎ (DROPPED)"
+    },
+    {
+      "duplicate_id": "ATK-033",
+      "original_id": "ATK-032",
+      "route": "/score-board",
+      "sink": "dom_eval_sink",
+      "category": "DOM_JS_Sink",
+      "duplicate_vector": "  window.__xss_triggered=1  ",
+      "original_vector": "window.__xss_triggered=1",
+      "deduplication_technique": "Biến thể khoảng trắng thừa (Whitespace Padding)",
+      "reason": "Duplicate khoảng trắng của ATK-032 (bị loại bỏ khi chuẩn hóa)",
+      "action_taken": "LOẠI BỎ (DROPPED)"
+    },
+    {
+      "duplicate_id": "ATK-040",
+      "original_id": "ATK-039",
+      "route": "/redirect",
+      "sink": "dom_anchor_href",
+      "category": "DOM_JS_Sink",
+      "duplicate_vector": "JAVASCRIPT:window.__xss_triggered=1",
+      "original_vector": "javascript:window.__xss_triggered=1",
+      "deduplication_technique": "Biến thể chữ hoa/thường (Case Variation)",
+      "reason": "Duplicate chữ hoa của ATK-039 (bị loại bỏ khi chuẩn hóa)",
+      "action_taken": "LOẠI BỎ (DROPPED)"
+    }
+  ]
+}

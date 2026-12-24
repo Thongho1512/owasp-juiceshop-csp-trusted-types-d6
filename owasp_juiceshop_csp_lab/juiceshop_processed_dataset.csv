@@ -1,0 +1,61 @@
+sample_id,sample_type,route,category,sink_or_feature,canonical_signature,payload_or_input,split,description
+ATK-001,attack,/profile,Reflected_XSS,server_template_html,fc02d12dc6c422e9,<script>window.__xss_triggered=1;</script>,train,Inline script injection qua trường Username trên trang Profile
+ATK-003,attack,/profile,Reflected_XSS,server_template_html,9296a662f9e2fd0f,"<img src=x onerror=""window.__xss_triggered=1"">",train,Inline event handler onerror qua ảnh đại diện/username
+ATK-004,attack,/profile,Reflected_XSS,server_template_html,7f7896642317cc41,"<svg onload=""window.__xss_triggered=1""></svg>",test,SVG onload event injection trong phản hồi HTML
+ATK-005,attack,/profile,Reflected_XSS,server_template_html,9a939b89fffd83f7,"<iframe src=""javascript:window.parent.__xss_triggered=1""></iframe>",test,Iframe javascript URI injection trên trang Profile
+ATK-006,attack,/profile,Reflected_XSS,server_template_html,e0b9ac02a6010df8,"<input autofocus onfocus=""window.__xss_triggered=1"">",test,Reflected input autofocus onfocus event injection
+ATK-007,attack,/profile,Reflected_XSS,server_template_attr,a313c652bc4c4c65,""" autofocus onfocus=""window.__xss_triggered=1"" x=""",train,Thoát ngữ cảnh thuộc tính HTML (Attribute breakout) trên ô input profile
+ATK-008,attack,/profile,Reflected_XSS,server_template_attr,492f3758edf1fa1c,"""><script>window.__xss_triggered=1;</script><input value=""",test,Attribute breakout đóng thẻ input để chèn thẻ script
+ATK-009,attack,/profile,Reflected_XSS,server_template_attr,8685af897547c234,"""><img src=x onerror=""window.__xss_triggered=1""><input value=""",test,Attribute breakout đóng thẻ input để chèn img onerror
+ATK-010,attack,/profile,Reflected_XSS,server_template_html,be72f53d3ee1d6f0,"<a id=""auto-click"" href=""javascript:window.__xss_triggered=1"">Click</a>",test,Chèn liên kết javascript: URI kích hoạt khi người dùng nhấp chuột
+ATK-011,attack,/feedback,Stored_XSS,server_stored_html,253413a0ceac8c4b,<script>window.__xss_triggered=1;</script>,train,Stored inline script trong nội dung Customer Feedback
+ATK-013,attack,/feedback,Stored_XSS,server_stored_html,0ae31f01b4243070,"<details open ontoggle=""window.__xss_triggered=1"">Info</details>",train,Stored HTML5 details ontoggle event bypass bộ lọc cơ bản
+ATK-014,attack,/feedback,Stored_XSS,server_stored_html,652df0bb0c282915,"<video><source onerror=""window.__xss_triggered=1""></video>",test,Stored video source onerror injection (Juice Shop Bonus Payload style)
+ATK-015,attack,/feedback,Stored_XSS,server_stored_html,974d41f067a83fb4,<svg><script>window.__xss_triggered=1;</script></svg>,test,Stored nested SVG script injection trong bình luận khách hàng
+ATK-016,attack,/feedback,Stored_XSS,server_stored_html,db884ddfab008b87,"<img src=""invalid_juice.jpg"" onerror=""window.__xss_triggered=1"">",test,Stored broken image onerror trên bảng quản trị /administration
+ATK-017,attack,/feedback,Stored_XSS,server_stored_html,dae332fd0d935fde,"<iframe onload=""window.__xss_triggered=1"" src=""about:blank""></iframe>",test,Stored iframe onload event handler
+ATK-018,attack,/feedback,Stored_XSS,server_stored_html,035d868ec860a266,"<audio src=x onerror=""window.__xss_triggered=1""></audio>",test,Stored audio onerror payload
+ATK-019,attack,/search,DOM_HTML_Sink,dom_innerHTML,f69e79a4c567d57c,"<img src=x onerror=""window.__xss_triggered=1"">",train,DOM XSS kinh điển trên OWASP Juice Shop (/search?q=) qua sink innerHTML
+ATK-021,attack,/search,DOM_HTML_Sink,dom_innerHTML,d6f69e94aafb1fa3,"<svg/onload=""window.__xss_triggered=1"">",train,DOM XSS qua thẻ SVG trong thanh tìm kiếm sản phẩm
+ATK-022,attack,/search,DOM_HTML_Sink,dom_innerHTML,b98cb41298c97993,"<iframe src=""javascript:window.parent.__xss_triggered=1""></iframe>",test,DOM XSS chuẩn của Juice Shop: chèn iframe javascript vào kết quả tìm kiếm
+ATK-023,attack,/track-result,DOM_HTML_Sink,dom_innerHTML,18d2017028146052,"<img src=1 onerror=""window.__xss_triggered=1"">",test,DOM XSS trên trang Track Order Result (/track-result?id=)
+ATK-024,attack,/track-result,DOM_HTML_Sink,dom_innerHTML,19c0d174ec588fdd,"<details open ontoggle=""window.__xss_triggered=1"">Order</details>",test,DOM XSS qua thẻ details ontoggle trên Track Result
+ATK-025,attack,/search,DOM_HTML_Sink,dom_innerHTML,b4c5a9256d58acd4,"<audio src=x onerror=""window.__xss_triggered=1"">",test,DOM XSS qua thẻ audio lỗi nguồn trong kết quả tìm kiếm
+ATK-026,attack,/search,DOM_HTML_Sink,dom_innerHTML,f64a39e3a9ca4269,"<video><source onerror=""window.__xss_triggered=1""></video>",test,DOM injection sử dụng video source onerror
+ATK-027,attack,/search,DOM_HTML_Sink,dom_document_write,dac6dcaecbf153d2,<script>window.__xss_triggered=1;</script>,train,DOM XSS qua sink document.write khi in banner khuyến mãi từ tham số URL
+ATK-028,attack,/search,DOM_HTML_Sink,dom_document_write,0beba5497840e346,"<img src=x onerror=""window.__xss_triggered=1"">",test,DOM document.write chèn thẻ img onerror
+ATK-029,attack,/track-result,DOM_HTML_Sink,dom_outerHTML,2966fbaa7a2e5e0e,"<img src=x onerror=""window.__xss_triggered=1"">",test,DOM XSS qua sink element.outerHTML khi cập nhật trạng thái đơn hàng
+ATK-030,attack,/track-result,DOM_HTML_Sink,dom_insertAdjacentHTML,f53818ef53323762,"<svg onload=""window.__xss_triggered=1""></svg>",test,DOM XSS qua sink insertAdjacentHTML
+ATK-032,attack,/score-board,DOM_JS_Sink,dom_eval_sink,9e649f350558ec34,window.__xss_triggered=1,train,Thực thi chuỗi động qua sink eval() trong bộ tính điểm / bộ lọc động
+ATK-034,attack,/score-board,DOM_JS_Sink,dom_setTimeout_string,1a58960ba8ee249e,window.__xss_triggered=1,test,"Thực thi chuỗi động qua sink setTimeout(string, 0)"
+ATK-035,attack,/score-board,DOM_JS_Sink,dom_function_ctor,e518943b75ffe7fd,window.__xss_triggered=1,test,Thực thi mã động qua hàm tạo new Function(string)
+ATK-036,attack,/score-board,DOM_JS_Sink,dom_script_src,bc7295c07ed31712,/trusted_cdn_gadget.js,train,Gán trực tiếp HTMLScriptElement.src tới gadget trên cùng miền/CDN được whitelist
+ATK-037,attack,/score-board,DOM_JS_Sink,dom_script_text,dd770db4aabbb1c2,window.__xss_triggered=1;,test,Tạo thẻ script động và gán trực tiếp script.text = payload
+ATK-038,attack,/score-board,DOM_JS_Sink,dom_script_src,9b971cf794166399,/jsonp_endpoint.js?callback=triggerXss,test,DOM Script Element nạp JSONP endpoint trên cùng origin
+ATK-039,attack,/redirect,DOM_JS_Sink,dom_anchor_href,b7272af56138b8e1,javascript:window.__xss_triggered=1,train,DOM Open Redirect / XSS qua gán anchor.href = 'javascript:...' và kích hoạt click
+ATK-041,attack,/redirect,DOM_JS_Sink,dom_anchor_href,1295b37d878cc5a3,javascript:window.triggerXss(),test,DOM XSS qua javascript: URI gọi hàm toàn cục trên trang điều hướng
+ATK-042,attack,/score-board,CSP_Gadget_Bypass,server_template_html,6d28b7bcf369a805,"<script src=""/jsonp_endpoint.js?callback=triggerXss""></script>",train,Bypass CSP-L1 & CSP-L2 ('self' allowlist) thông qua endpoint JSONP trên cùng origin
+ATK-043,attack,/score-board,CSP_Gadget_Bypass,server_template_html,9a056b629b5c59a1,"<script src=""/cdn_angular_gadget.js""></script>",test,Bypass CSP Allowlist qua thư viện/gadget lưu trữ trên miền được whitelist
+ATK-044,attack,/score-board,CSP_Gadget_Bypass,dom_document_write,7b0a86af20782782,"<script src=""/cdn_angular_gadget.js""></script>",test,DOM document.write nạp script gadget cùng miền vượt qua allowlist 'self'
+ATK-045,attack,/score-board,CSP_Gadget_Bypass,server_template_html,7e2a0f9ad0ad3f52,"<script src=""/jsonp_endpoint.js?cb=window.__xss_triggered=1//""></script>",test,Biến thể JSONP callback injection vượt qua script-src 'self'
+ATK-046,attack,/score-board,CSP_Gadget_Bypass,dom_document_write,7f27ae9b7bb793c2,"<script src=""/jsonp_endpoint.js?callback=triggerXss""></script>",test,DOM document.write nạp JSONP callback vượt qua CSP-L1 và CSP-L2
+REG-001,regression,/search,UI_DOM_Render,product_card_innerHTML,a64c2a72575653f0,Apple Juice (1000ml) - 100% Organic & Fresh,train,Render danh sách thẻ sản phẩm hợp pháp qua innerHTML trên trang Search
+REG-002,regression,/search,UI_DOM_Render,search_badge_highlight,66cbe56e9b4b464f,Green Smoothie <Special Edition>,train,Hiển thị từ khóa tìm kiếm có ký tự '<' và '>' hợp pháp không bị mất chữ
+REG-003,regression,/track-result,UI_DOM_Render,order_status_timeline,fa32277d14bfd595,JS-2026-0981,train,Cập nhật bảng trạng thái đơn hàng qua DOM sink trên trang Track Result
+REG-004,regression,/feedback,UI_Rich_Text,customer_formatted_review,53e0dc9ae9b10401,<b>Great taste!</b> Fast delivery &amp; <i>eco-friendly</i> packaging.,train,Hiển thị đánh giá khách hàng có định dạng in đậm/in nghiêng hợp pháp qua DOM
+REG-005,regression,/profile,UI_Inline_Bootstrap,legit_inline_config_script,6c5afb9fa1f924a8,theme=dark&currency=USD,train,Khởi tạo cấu hình giao diện người dùng qua khối script nội tuyến hợp pháp (có Nonce)
+REG-006,regression,/score-board,UI_Dynamic_Module,dynamic_lazy_chunk_loader,71424b284058d980,/legit_chunk_widget.js,train,Tải module con (lazy-loaded SPA chunk) được tạo động từ script gốc của ứng dụng
+REG-007,regression,/search,UI_DOM_Render,filter_summary_banner,3ca53364d3c40b74,Price < $10 & Rating >= 4*,test,Hiển thị bộ lọc chứa toán tử so sánh '<' và '&' chính xác trên giao diện
+REG-008,regression,/track-result,UI_DOM_Render,shipping_address_card,cea7ddd5e922fde2,"268 Ly Thuong Kiet, Dist. 10, HCMC",test,Render thẻ địa chỉ giao hàng động qua innerHTML
+REG-009,regression,/feedback,UI_Rich_Text,star_rating_badge_dom,ba19a3079eff635e,"<span class=""badge"">5 Stars</span> Verified Purchase",test,Chèn huy hiệu xác thực mua hàng qua DOM sink
+REG-010,regression,/score-board,UI_Dynamic_Module,analytics_sub_script,1b733f5b255f4ade,/legit_analytics_plugin.js,test,Script chính có Nonce tự động nạp thêm plugin phân tích hợp pháp qua createElement('script')
+REG-011,regression,/profile,UI_Form_Binding,profile_quoted_nickname,280a1d41b8fd902d,"Nguyen ""SecLab"" Van A",test,Hiển thị tên người dùng chứa dấu ngoặc kép trong thuộc tính value của ô input
+REG-012,regression,/redirect,UI_Navigation,safe_external_partner_link,6b0f6b47fc95ad59,/#/payment-summary?order=991,test,Điều hướng hợp pháp tới trang thanh toán qua location/anchor href
+REG-013,regression,/search,UI_DOM_Render,empty_search_notice,9354fbe53954b53e,No results for 'Dragonfruit <Organic>',test,Thông báo không tìm thấy sản phẩm chứa cặp dấu ngoặc nhọn <Organic>
+REG-014,regression,/score-board,UI_DOM_Render,challenge_progress_bar,96cc257a032c3a01,Progress: 85% Completed,test,Render thanh tiến độ trên Score Board bằng DOM manipulation
+REG-015,regression,/profile,UI_Inline_Event_Legacy,legacy_inline_onclick_button,d19dd93096a62c33,toggleTheme(),test,Nút bấm giao diện dùng sự kiện inline onclick (cần refactor sang addEventListener khi bật CSP chặt)
+REG-016,regression,/score-board,UI_Legacy_Template_Compile,legacy_new_function_template,3f80ced44abffb79,return 'Score: ' + (100 + 50);,test,Biểu thức tính điểm dùng new Function() (cần precompile khi bỏ unsafe-eval)
+REG-017,regression,/feedback,UI_DOM_Render,coupon_banner_insertAdjacent,4bab1d70e6300955,<strong>15% OFF</strong> Coupon Applied,test,Chèn thông báo mã giảm giá qua insertAdjacentHTML
+REG-018,regression,/track-result,UI_DOM_Render,delivery_eta_outerHTML,73062cee27a8304c,"<div id=""eta-box"">Estimated Delivery: Tomorrow</div>",test,Cập nhật hộp thời gian giao hàng qua outerHTML
+REG-019,regression,/score-board,UI_Dynamic_Module,external_partner_cdn_widget,870e793f147b1905,/partner_cdn_widget.js,test,Nạp widget thanh toán từ nhánh module động (chỉ thành công nếu dùng strict-dynamic hoặc whitelist)
+REG-020,regression,/profile,UI_DOM_Render,loyalty_points_summary,fd2b22cd4047f12d,"Member Tier: Gold (2,450 pts)",test,Hiển thị điểm thưởng khách hàng qua DOM
