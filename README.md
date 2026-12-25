@@ -99,12 +99,6 @@ python run_pipeline.py --skip-benchmarks
 cd owasp_juiceshop_csp_lab
 python run_pipeline.py
 # Hoặc trên Windows: chạy run_all.bat
-```
-
-### Bước 4: Sinh lại bộ slide PowerPoint 30 trang
-```bash
-python scripts/generate_30slides_presentation.py
-```
 
 ---
 
